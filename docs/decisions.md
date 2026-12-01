@@ -232,3 +232,33 @@ Návrh, zatím neimplementováno. Otázka: pomáhá postup brainstorm -> OLAP ->
 6. **Vztah k literatuře:** ChartInsighter porovnává celý postup se samotným GPT-4 (míra halucinací 0,14 proti 0,48, C7). Hledáním v plném textu (`ablation`, `without the`, `w/o`) se ablace po krocích nenašla; ověřit při čtení článku.
 
 **Otevřené:** jak varianty namapovat na graf agenta (`investigate`), velikost rozpočtu dotazů, realistický způsob vkládání anomálií, kolik modelů experiment pokryje.
+
+## 2026-12-01 – rozhodnutí pro kapitolu Návrh
+
+Uzavírá otevřené body ze záznamů 2026-11-13 (dva záznamy), 2026-11-21 a z poznámek v kapitole Návrh.
+
+1. **Databáze časových řad: InfluxDB 3.**
+   - Minutová data (`fact_hive_minute`, 36 mil. řádků) v InfluxDB 3, hodinové a hrubší agregáty, dimenze a kontext v DuckDB.
+   - Důvody: nerelační databáze časových řad vedle relační DuckDB (zadání, vedoucí), BeeObserver sám ukládal do InfluxDB (Senger 2024 C3), úspora místa proti PostgreSQL (John C3: 69 vs. 787 MB).
+   - TimescaleDB zamítnuto: je to rozšíření relační databáze (PostgreSQL), takže by nevznikla dvojice relační + nerelační.
+   - Priorita beze změny: implementace až po agentovi nad DuckDB.
+2. **Když backend operaci neumí, engine ji dopočítá v DuckDB.**
+   - Každý backend má v kódu tabulku schopností (např. ASOF join, ROLLUP, doplnění mezer, selektory).
+   - Engine před překladem zkontroluje, zda backend potřebné operace umí. Pokud ne, vytáhne z backendu jen filtrovaný a agregovaný výběr a zbytek spočítá v DuckDB.
+   - Provenance uvádí, která část dotazu běžela ve kterém backendu.
+3. **Schéma tabulek pro Ibis u InfluxDB 3 se načte z `information_schema.columns`.** Sémantická vrstva u tabulky uvádí jen backend, typy sloupců se nepíší dvakrát.
+4. **UI: Chainlit připojený do FastAPI aplikace** (jeden proces). API zůstává pro evaluační skripty a další klienty; graf jako vlastní element s Vega-Lite (viz 2026-11-21).
+5. **Rozpočet smyčky vyšetřování: 6 volání nástrojů a 2 opravy.** Konfigurační parametr, stejný pro všechny modely; výslednou hodnotu určí měření (ablační vyhodnocení používá stejný rozpočet pro varianty B–E).
+6. **Míra ověření tvrzení se zobrazí v UI nenápadným označením** (ikona nebo barva podle zdroje: engine / volné SQL / nativní dotaz); detail dotazu v provenance po rozkliknutí.
+7. **Doptání uživatele ve třech úrovních podle typu nejednoznačnosti** (upraveno týž den po rešerši; vzor COOL, Francia et al. 2022 C5):
+   - **Implicitně:** existuje jediné možné řešení (ze sémantické vrstvy nebo z předchozího dotazu session), agent ho použije bez ptaní.
+   - **Neblokující doptání:** existuje rozumná výchozí hodnota (např. časový rozsah, varianta míry, granularita podle délky období). Agent pokračuje, předpoklad uvede v odpovědi i v provenance a nabídne alternativy jako tlačítka (`cl.Action` -> operátor nad session). Vzor DataTone (Gao et al. 2015): volba systému viditelná u grafu, oprava uživatele jako omezení pro další dotazy.
+   - **Blokující doptání: přerušení grafu (LangGraph `interrupt`).** Bez odpovědi nelze sestavit správný dotaz: chybí povinná část bez výchozí hodnoty, název odpovídá více členům, pojem odpovídá více mírám s různým významem, agregace by porušila sumarizovatelnost. Graf se zastaví a po odpovědi pokračuje ze stejného místa (`Command(resume=...)`); checkpointer už v `graph.py` je (`InMemorySaver`).
+   - **O úrovni rozhoduje typ chyby z validace enginu, ne jazykový model.** Opakovatelné a férové pro srovnání modelů; model jen formuluje otázku. Opora: modely nejednoznačnost samy špatně rozpoznávají (AMBROSIA, Saparina & Lapata 2024) a samy se skoro nedoptávají (CLAM, Kuhn et al. 2023); dialog jen u klíčových nejistot kvůli ceně vyrušení (Horvitz 1999).
+   - **Nový dotaz místo odpovědi na doptání:** uzel po obnovení ověří, zda odpověď nejednoznačnost řeší; pokud ne, přerušení zahodí a zprávu zpracuje jako nový tah.
+   - **Dopad na kontrakt:** výchozí hodnoty v sémantické vrstvě (časový rozsah, výchozí varianta míry) = změna `schema.py` a testů (kód uživatele). Odhad implementace celkem 3–4 dny.
+   - **Evaluace:** podíl blokujících doptání, kolikrát byl předpoklad správný a kolikrát ho uživatel opravil (COOL C7: 79 % nejednoznačností vyřešeno automaticky správně).
+   - Literatura: Horvitz 1999 a DataTone přidány do `literature/seznam.md` (125, 126); Setlur et al. 2019, CLAM, Zhang & Choi 2025, AMBROSIA jen zmíněny, ve vaultu nejsou.
+8. **Specifikace grafu:** potvrzeno rozhodnutí 2026-11-21, vzniká deterministicky z výsledku dotazu, ne od jazykového modelu.
+
+**Otevřené:** jestli sqlglot umí dialekt DataFusion (ověřit); jak popsat InfluxDB 3 v sémantické vrstvě (measurement, tagy, fields → dimenze a míry); výčet typů nejednoznačností a jejich přiřazení k úrovni (v enginu).
