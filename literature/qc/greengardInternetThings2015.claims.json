@@ -6,7 +6,7 @@
       "evidence": [
         {
           "page": 14,
-          "quote": "the Internet of Things quite literally means “things” or “objects” that connect to the Internet—and each other."
+          "quote": "By now it should be clear that the Internet of Things quite literally means “things” or “objects” that connect to the Internet—and each other."
         },
         {
           "page": 14,
@@ -14,7 +14,7 @@
         },
         {
           "page": 14,
-          "quote": "These objects connect via cords, wires and wireless technology, including satellites, cellular networks, Wi-Fi, and Bluetooth."
+          "quote": "They use built-in electronic circuitry as well as radio frequency identification (RFID) or near-field communications (NFC) capabilities that are added later via chips and tags."
         },
         {
           "page": 14,
@@ -23,7 +23,7 @@
       ],
       "note": "",
       "fix": "",
-      "claim_sha": "9899a37eb67c"
+      "claim_sha": "5f4f94956557"
     },
     "C2": {
       "verdict": "supported",
@@ -38,11 +38,11 @@
         },
         {
           "page": 15,
-          "quote": "Within the Industrial Internet, communication typically takes place in three different ways: machine to machine (M2M), human to machine (H2M), and machine to smartphone (M2S) or other device"
+          "quote": "Within the Industrial Internet, communication typically takes place in three different ways: machine to machine (M2M), human to machine (H2M), and machine to smartphone (M2S) or other device, such as a tablet."
         },
         {
           "page": 15,
-          "quote": "The sum of all this is the Internet of Everything (IoE), a term created by networking firm Cisco Systems."
+          "quote": "The sum of all this is the Internet of Everything (IoE), a term created by networking firm Cisco Systems. It represents a more evolved and advanced state where physical and digital worlds are blended into a single space."
         }
       ],
       "note": "",
@@ -50,7 +50,7 @@
       "claim_sha": "9b16fa0cf90f"
     },
     "C3": {
-      "verdict": "partial",
+      "verdict": "supported",
       "evidence": [
         {
           "page": 15,
@@ -61,17 +61,17 @@
           "quote": "As early as 1997, he had pondered the possibility of using RFID to help manage the supply chain at consumer products firm P&G"
         },
         {
-          "page": 15,
-          "quote": "At the time, researchers viewed RFID as a necessary precursor to the Internet of Things."
+          "page": 16,
+          "quote": "As Ashton pointed out in a 2009 RFID Journal article, the Internet of Things or IoT, alters the equation from human-based data input to both human- and machine-based data input."
         },
         {
           "page": 16,
-          "quote": "As Ashton pointed out in a 2009 RFID Journal article, the Internet of Things or IoT, alters the equation from human-based data input to both human- and machine-based data input."
+          "quote": "The problem is, people have limited time, attention and accuracy—all of which means they are not very good at capturing data about things in the real world."
         }
       ],
-      "note": "„Z čistě lidského“ přehání: kniha píše „human-based“ a citovaný Ashton výslovně „almost wholly dependent on human beings“ (s. 16), tedy převážně, ne čistě; ostatní části sedí.",
-      "fix": "Myšlenka propojených zařízení se podle autora objevila na začátku devadesátých let ve výzkumu Auto-ID Center na MIT. Termín „Internet of Things“ zavedl v roce 1999 Kevin Ashton, spoluzakladatel Auto-ID Center, který už v roce 1997 zvažoval RFID pro dodavatelský řetězec firmy P&G. RFID tehdy výzkumníci považovali za nutného předchůdce IoT. Ashton v článku pro RFID Journal (2009) uvádí, že IoT mění vstup dat z lidského na lidský i strojový: počítače dnes téměř zcela závisejí na datech od lidí, kteří mají omezený čas, pozornost a přesnost, a proto musí umět sbírat informace o světě samy. (s. 15–16, §Defining the Terms)",
-      "claim_sha": "a793342e0308"
+      "note": "",
+      "fix": "",
+      "claim_sha": "637ede7d6b1e"
     },
     "C4": {
       "verdict": "supported",
@@ -81,19 +81,19 @@
           "quote": "Although it’s impossible to identify a single happening that sparked this revolution, it’s safe to say that Apple’s introduction of the iPhone in 2007 was a crystalizing event."
         },
         {
-          "page": 9,
-          "quote": "While it will someday serve as the practical framework for life and business, it now resides somewhere between the innovator and early adopter phases."
-        },
-        {
           "page": 10,
           "quote": "The Internet serves as the electrical wiring for the IoT. It makes real-time communication and data sharing possible on a mass scale."
+        },
+        {
+          "page": 12,
+          "quote": "Then, in 1995, after years of discussion, the Internet and World Wide Web were commercialized."
         },
         {
           "page": 13,
           "quote": "Credit the 2007 introduction of the iPhone and the 2010 introduction of the iPad with changing the stakes and lighting the fire for today’s emerging IoT."
         }
       ],
-      "note": "Další části ověřeny: komercializace internetu a WWW v roce 1995 (s. 12), Bohlen, Beal a Rogers 1957 (s. 9), každé zařízení dostává IP adresu a IP je standardní kanál (s. 13).",
+      "note": "Ověřeno i zbytek: Bohlen, Beal, Rogers 1957 a IoT mezi fázemi innovator a early adopter (s. 9), IP adresa pro každé zařízení a IP jako „standard conduit“ (s. 13).",
       "fix": "",
       "claim_sha": "659b1c388b3c"
     },
@@ -130,7 +130,7 @@
         },
         {
           "page": 16,
-          "quote": "identifying ways to embed sensors in everything from clothing to machinery, perfecting miniaturization, developing better algorithms to sort through all the data and keep the signal-to-noise ratio low"
+          "quote": "developing better algorithms to sort through all the data and keep the signal-to-noise ratio low, and developing standards and platforms that enable data sharing and widespread compatibility."
         },
         {
           "page": 17,
@@ -146,11 +146,11 @@
       "claim_sha": "a5cd31fc1120"
     },
     "C7": {
-      "verdict": "partial",
+      "verdict": "supported",
       "evidence": [
         {
           "page": 20,
-          "quote": "One thing that distinguishes connected devices is that they can continuously report about usage, operating behavior, conditions, and other information."
+          "quote": "they can continuously report about usage, operating behavior, conditions, and other information. Simply put: they generate a lot of data that can be analyzed and acted upon."
         },
         {
           "page": 20,
@@ -162,19 +162,19 @@
         },
         {
           "page": 21,
-          "quote": "it essentially refers to a distributed computing environment that operates over an extended network, such as the Internet."
+          "quote": "This software allows different devices and systems to speak with each other—even when they rely on different standards or protocols."
         }
       ],
-      "note": "Kniha píše „virtually impossible“ (s. 21), tvrzení tuto výhradu vypouští a říká kategoricky, že by to žádná organizace ani vláda nedokázala; ostatní části (s. 20–21) sedí.",
-      "fix": "Připojená zařízení podle autora průběžně hlásí využití, provozní chování, stav a další informace, takže vytvářejí velké množství dat, která lze analyzovat a podle nich jednat. Samotná mobilní zařízení a sítě by ale IoT nevytvořily. Teprve propojení mobility s cloudem, sociálními médii a big data vytváří silnější platformu. Cloud autor popisuje jako distribuované výpočetní prostředí běžící přes rozsáhlou síť, jako je internet. Podle něj by pro jakoukoli jednotlivou organizaci či vládu bylo prakticky nemožné vybudovat úložnou infrastrukturu pro IoT. API umožňují zařízením a systémům komunikovat, i když používají různé standardy nebo protokoly. (s. 20, §How Mobile Technology Changes Everything; s. 21, §A Clearer View through Clouds)",
-      "claim_sha": "32ab669f622c"
+      "note": "Ověřeno i propojení mobility s cloudem, sociálními médii a big data jako silnější platforma (s. 20) a definice cloudu jako distribuovaného prostředí (s. 21).",
+      "fix": "",
+      "claim_sha": "48cefb4bf203"
     },
     "C8": {
       "verdict": "supported",
       "evidence": [
         {
           "page": 22,
-          "quote": "Overall, data volumes are expanding at somewhere between 50 and 60 percent annually while mobile data traffic is growing at an annual rate of about 61 percent"
+          "quote": "data volumes are expanding at somewhere between 50 and 60 percent annually while mobile data traffic is growing at an annual rate of about 61 percent"
         },
         {
           "page": 22,
@@ -182,17 +182,17 @@
         },
         {
           "page": 23,
-          "quote": "He argued that it has three primary components: volume, velocity, and variety."
+          "quote": "Doug Laney, now an analyst with Gartner, provided a short but effective explanation of big data back in 2001. He argued that it has three primary components: volume, velocity, and variety."
         },
         {
           "page": 23,
           "quote": "The IoT exponentially increases the number of data sources along with the volume, velocity, and variety of data."
         }
       ],
-      "note": "",
+      "note": "Ověřeno i „anything that can stream data to clouds and real-time analytics systems“ a výzva najít správná data (s. 23).",
       "fix": "",
       "claim_sha": "dc3d4c7c68f9"
     }
   },
-  "stamped": "2026-10-30"
+  "stamped": "2026-12-01"
 }

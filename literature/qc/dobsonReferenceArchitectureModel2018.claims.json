@@ -10,11 +10,11 @@
         },
         {
           "page": 1,
-          "quote": "we mean that it must be possible to retrieve the details of the sensors, their installation and operation, as well as simply their data"
+          "quote": "By “contextualised” we mean that it must be possible to retrieve the details of the sensors, their installation and operation, as well as simply their data"
         },
         {
           "page": 1,
-          "quote": "both through mechanical ageing and (in many cases) chemical and physical changes in the transducer itself, both of which lead to decalibration"
+          "quote": "all of which will affect its behavior, and so the values in the time series dataset"
         },
         {
           "page": 2,
@@ -42,7 +42,7 @@
         },
         {
           "page": 5,
-          "quote": "provides OLAP processing on top of these (and other) storage and processing solutions. In particular, it is the first engine in the Hadoop ecosystem natively optimized for OLAP workload"
+          "quote": "Apache Kylin6 provides OLAP processing on top of these (and other) storage and processing solutions."
         }
       ],
       "note": "",
@@ -58,15 +58,15 @@
         },
         {
           "page": 6,
-          "quote": "Figure 3 uses the Dimensional Fact Model (DFM) to show the four multidimensional schemata derived from the domain model presented in section III-B."
-        },
-        {
-          "page": 6,
           "quote": "those whose dynamic nature makes them suitable to be modeled as facts are Measurement, Maintenance Operation, Status Check, and Message."
         },
         {
           "page": 7,
           "quote": "Each measurement event is described by two measures and is defined by six dimensions. The two measures are Value and Accuracy"
+        },
+        {
+          "page": 7,
+          "quote": "The remaining dimensions define where the measurement has been taken (Location), who took it (Agent), and what kind of processing has been applied to it (Transformation)."
         }
       ],
       "note": "",
@@ -90,7 +90,7 @@
         },
         {
           "page": 10,
-          "quote": "deployed on a rockslide in central Italy, gathered both operational data (e.g., communication statistics) and measurements of natural phenomena (e.g., ground movement) in the time period from February to October 2013."
+          "quote": "The network, deployed on a rockslide in central Italy, gathered both operational data (e.g., communication statistics) and measurements of natural phenomena (e.g., ground movement) in the time period from February to October 2013."
         }
       ],
       "note": "",
@@ -98,21 +98,29 @@
       "claim_sha": "9423742e8dbb"
     },
     "C5": {
-      "verdict": "partial",
+      "verdict": "supported",
       "evidence": [
         {
+          "page": 2,
+          "quote": "We exercise the model in Section V with two case studies, which we then use in Section VI to draw some conclusions and future directions."
+        },
+        {
+          "page": 8,
+          "quote": "These two examples have been chosen due to their rich and varied requirements"
+        },
+        {
           "page": 9,
-          "quote": "Figure 4 shows a basic star schema implementation of the multidimensional schemata proposed in section IV accompanied by a (fictitious) sample of data."
+          "quote": "accompanied by a (fictitious) sample of data"
         },
         {
           "page": 11,
           "quote": "We intend in future work to validate these ideas more thoroughly against real-world deployments."
         }
       ],
-      "note": "Obsah sedí, ale tvrzení o dvou případových studiích nemá oporu na citovaných s. 9 ani 11; je na necitované s. 2 (§I), resp. s. 8 (§V).",
-      "fix": "C5: Model je ilustrován na dvou případových studiích; ukázková data ve scénáři kvality ovzduší jsou podle autorů fiktivní a autoři chtějí v budoucnu myšlenky důkladněji ověřit na reálných nasazeních. (s. 2, §I; s. 9, §V-A; s. 11, §VI)",
-      "claim_sha": "e2101f099f40"
+      "note": "",
+      "fix": "",
+      "claim_sha": "3feae820ccfd"
     }
   },
-  "stamped": "2026-11-05"
+  "stamped": "2026-12-01"
 }

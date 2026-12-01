@@ -1,0 +1,150 @@
+{
+  "citekey": "knaflicStorytellingDataData2015",
+  "claims": {
+    "C1": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 82,
+          "quote": "Secondary y‐axis: generally not a good idea"
+        },
+        {
+          "page": 83,
+          "quote": "it takes some time and reading to understand which data should be read against which axis. Because of this, you should avoid the use of a secondary or right‐hand y‐axis."
+        },
+        {
+          "page": 83,
+          "quote": "Don’t show the second y‐axis. Instead, label the data points that belong on this axis directly."
+        },
+        {
+          "page": 83,
+          "quote": "Pull the graphs apart vertically and have a separate y‐axis for each (both along the left) but leverage the same x‐axis across both."
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "a54ed529bd54"
+    },
+    "C2": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 77,
+          "quote": "There are also some specific graph types and elements that you should avoid: pie charts, donut charts, 3D, and secondary y‐axes."
+        },
+        {
+          "page": 79,
+          "quote": "The human eye isn’t good at ascribing quantitative value to two‐dimensional space. Said more simply: pie charts are hard for people to read."
+        },
+        {
+          "page": 79,
+          "quote": "it’s difficult (if not impossible) to tell which is bigger. When they aren’t close in size, the best you can do is determine that one is bigger than the other, but you can’t judge by how much."
+        },
+        {
+          "page": 80,
+          "quote": "One approach is to replace the pie chart with a horizontal bar chart, as illustrated in Figure 2.23"
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "0e842b0e43d5"
+    },
+    "C3": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 87,
+          "quote": "every single element you add to that page or screen takes up cognitive load on the part of your audience"
+        },
+        {
+          "page": 88,
+          "quote": "Cognitive load can be thought of as the mental effort that’s required to learn new information."
+        },
+        {
+          "page": 88,
+          "quote": "Humans’ brains have a finite amount of this mental processing power."
+        },
+        {
+          "page": 114,
+          "quote": "Visual clutter creates excessive cognitive load that can hinder the transmission of our message."
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "622f38ca6277"
+    },
+    "C4": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 121,
+          "quote": "When used sparingly, preattentive attributes can be extremely useful for doing two things: (1) drawing your audience’s attention quickly"
+        },
+        {
+          "page": 122,
+          "quote": "to where you want them to look, and (2) creating a visual hierarchy of information."
+        },
+        {
+          "page": 133,
+          "quote": "When used sparingly, color is one of the most powerful tools you have for drawing your audience’s attention."
+        },
+        {
+          "page": 134,
+          "quote": "When we use too many colors together, beyond entering rainbowland, we lose their preattentive value."
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "eb7caa564cf2"
+    },
+    "C5": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 136,
+          "quote": "So leverage this when you want your audience to feel change for some reason, but never simply for the sake of novelty."
+        },
+        {
+          "page": 137,
+          "quote": "Don’t confuse your audience by changing your use of color."
+        },
+        {
+          "page": 137,
+          "quote": "Roughly 8% of men (including my husband and a former boss) and half a percent of women are colorblind."
+        },
+        {
+          "page": 137,
+          "quote": "In general, you should avoid using shades of red and shades of green together."
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "609d83b38f7a"
+    },
+    "C6": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 183,
+          "quote": "Aristotle introduced a basic but profound idea: that story has a clear beginning, middle, and end. He proposed a three‐act structure for plays."
+        },
+        {
+          "page": 187,
+          "quote": "The first thing to do is introduce the plot, building the context for your audience. Consider this the first act."
+        },
+        {
+          "page": 189,
+          "quote": "the bulk of your communication further develops “what could be,” with the goal of convincing your audience of the need for action."
+        },
+        {
+          "page": 190,
+          "quote": "Finally, the story must have an end. End with a call to action"
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "46edfb73d702"
+    }
+  },
+  "stamped": "2026-12-01"
+}

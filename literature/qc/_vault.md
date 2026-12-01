@@ -14,7 +14,6 @@ generated: 2026-12-01
 | WARN | BIB_NO_YEAR | foodandagricultureorganizationoftheunitednationsFAOSTATCropsLivestock: bib záznam nemá rok (citekey se může změnit) |
 | WARN | BIB_NO_YEAR | statistischeaemterdesbundesundderlaenderRegionaldatenbankDeutschlandTabellen: bib záznam nemá rok (citekey se může změnit) |
 | WARN | CONFIRMED_UNREAD | zacepinsChallengesDevelopmentPrecision2015: confirmed, ale precteno: ne |
-| INFO | TO_INGEST | knaflicStorytellingDataData2015: v bibu, ale bez poznámky (`/ingest knaflicStorytellingDataData2015`) |
 | INFO | NO_CITE_FOR | franciaCOOLFrameworkConversational2022: confirmed, ale „Citovat pro“ je prázdné |
 | INFO | NO_CITE_FOR | hersbachERA5GlobalReanalysis2020: confirmed, ale „Citovat pro“ je prázdné |
 | INFO | NO_CITE_FOR | lenzSummarizabilityOLAPStatistical1997: confirmed, ale „Citovat pro“ je prázdné |

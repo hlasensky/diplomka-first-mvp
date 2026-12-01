@@ -1,6 +1,6 @@
 ---
 type: qc
-generated: 2026-11-22
+generated: 2026-12-01
 ---
 
 > Generováno `literature/tools/litqc.py`, needitovat ručně.
@@ -9,11 +9,10 @@ generated: 2026-11-22
 
 Zdroj: [[aignerVisualizationTimeOrientedData2011]]
 
-**QC: FAIL** – 1 chyb, 30 varování
+**QC: PASS s varováními** – 0 chyb, 30 varování
 
 | úroveň | kód | nález |
 |---|---|---|
-| ERROR | CLAIM_PARTIAL | C4: verdikt `partial` – Kniha neztotožňuje dynamická netemporální data se streamovanými; streamovaná jsou jen ta, která se mění vysokou rychlostí, a zachovává se pouze aktuální stav (zbytek tvrzení sedí, vč. 'dynamic temporal data are beyond the scope of this book' na s. 79). |
 | WARN | PAGE_WARN | s. 14: shoda s OCR recall 0.85, pořadí 0.73, PUA 0, rozpalovaná slova 0 (tabulka/vzorec/sloupce?) – ověř v PDF, než z ní cituješ |
 | WARN | PAGE_WARN | s. 15: shoda s OCR recall 0.76, pořadí 0.62, PUA 0, rozpalovaná slova 0 (tabulka/vzorec/sloupce?) – ověř v PDF, než z ní cituješ |
 | WARN | PAGE_WARN | s. 25: shoda s OCR recall 0.82, pořadí 0.81, PUA 0, rozpalovaná slova 0 (tabulka/vzorec/sloupce?) – ověř v PDF, než z ní cituješ |
@@ -91,6 +90,6 @@ Zdroj: [[aignerVisualizationTimeOrientedData2011]]
 | C1 | supported | 60, 61, 64, 65 | 4/4 | 1.00 |  |
 | C2 | supported | 65, 98 | 4/4 | 1.00 |  |
 | C3 | supported | 67, 68, 70, 74 | 4/4 | 1.00 |  |
-| C4 | partial | 76, 77, 78, 79 | 4/4 | 1.00 | Kniha neztotožňuje dynamická netemporální data se streamovanými; streamovaná jsou jen ta, která se mění vysokou rychlost |
+| C4 | supported | 76, 77, 78, 79 | 4/4 | 1.00 |  |
 | C5 | supported | 84, 90, 113, 160 | 4/4 | 1.00 |  |
 

@@ -23,7 +23,7 @@ Autoři přenášejí techniky datových skladů a [[olap|multidimenzionálního
 - C2: Referenční architektura: události ze senzorové sítě se zpracují proudově nebo dávkově a uloží do data lake, odkud je periodický ETL přenáší do datového skladu dostupného BI uživatelům přes OLAP; architektura rozlišuje tři typy uživatelů (data scientist, BI uživatel, technik) a navrhuje implementaci na platformě Hadoop s Apache Kylin pro OLAP. (s. 3, §III-A; s. 4, §III-A; s. 5, §III-A)
 - C3: Z doménového modelu odvozují v notaci DFM čtyři fakty – Measurement, Maintenance Operation, Status Check a Message; Measurement má míry Value a Accuracy a šest dimenzí (Measure Type s úrovní Unit, Sensing Time, Reception Time, Location, Agent, Transformation); logické zařízení (např. teplotní senzor v kuchyni) zůstává stejné i po výměně vadného fyzického senzoru. (s. 5, §III-B; s. 6, §IV; s. 7, §IV)
 - C4: Případové studie: monitoring kvality ovzduší u průmyslového závodu (hvězdicové schéma s fiktivními ukázkovými daty, kontingenční tabulka spojující znečištění s počasím, drill-down na denní úroveň a počet dní od poslední kalibrace) a bezdrátová síť pro sledování sesuvů půdy ve střední Itálii (únor až říjen 2013). (s. 8, §V-A; s. 9, §V-A; s. 10, §V)
-- C5: Model je ilustrován na dvou případových studiích; ukázková data ve scénáři kvality ovzduší jsou podle autorů fiktivní a autoři chtějí v budoucnu myšlenky důkladněji ověřit na reálných nasazeních. (s. 9, §V-A; s. 11, §VI)
+- C5: Model je ilustrován na dvou případových studiích; ukázková data ve scénáři kvality ovzduší jsou podle autorů fiktivní a autoři chtějí v budoucnu myšlenky důkladněji ověřit na reálných nasazeních. (s. 2, §I; s. 8, §V; s. 9, §V-A; s. 11, §VI)
 
 ## Vztah k mé práci
 

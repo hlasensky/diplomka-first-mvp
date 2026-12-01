@@ -1,25 +1,21 @@
 ---
 type: qc
-generated: 2026-11-25
+generated: 2026-12-01
 ---
 
 > Generováno `literature/tools/litqc.py`, needitovat ručně.
 
 # Seznam literatury × Zotero × vault
 
-**QC: PASS s varováními** – 0 chyb, 1 varování
-
-| úroveň | kód | nález |
-|---|---|---|
-| WARN | NOT_IN_PLAN | knaflicStorytellingDataData2015: je v Zoteru, ale ne v seznamu (vyřazeno? jinak doplň do seznamu DOI) |
+**QC: PASS** – 0 chyb, 0 varování
 
 ### Stav podle úrovní
 
 | úroveň | položek | v Zoteru | poznámka | čteno víc než abstrakt | čteno celé | ověřeno |
 |---|---|---|---|---|---|---|
 | 1 povinné | 25 | 24 | 24 | 5 | 1 | 5 |
-| 2 důležité | 61 | 22 | 22 | 1 | 0 | 2 |
-| 3 doplňkové | 24 | 7 | 7 | 0 | 0 | 0 |
+| 2 důležité | 63 | 22 | 22 | 1 | 0 | 2 |
+| 3 doplňkové | 25 | 8 | 8 | 0 | 0 | 0 |
 | nástroje a data | 14 | 9 | 9 | 1 | 0 | 1 |
 
 ### Úroveň 1 povinné (25)
@@ -33,7 +29,7 @@ generated: 2026-11-25
 | 5 | Wu, E., Madden, S. — Scorpion: Explaining Away Outliers in Aggregate Queries PVLDB 6(8):55… | [[wuScorpionExplainingAway2013]] | candidate · čteno: ne · QC PASS |
 | 6 | Zhou, Z., Yu, R. — Can LLMs Understand Time Series Anomalies? ICLR 2025 arXiv: https://arx… | [[zhouCanLLMsUnderstand2025]] | candidate · čteno: ne · QC PASS s varováními |
 | 7 | Alnegheimish, S. et al. — SigLLM: Large Language Models Can Be Zero-shot Anomaly Detectors… | [[alnegheimishLargeLanguageModels2024]] | candidate · čteno: ne · QC PASS |
-| 8 | Greengard, S. — The Internet of Things [NOVÉ, rev. 4] MIT Press, 2015, ISBN 978-026-2527-7… | [[greengardInternetThings2015]] | candidate · čteno: ne · QC FAIL |
+| 8 | Greengard, S. — The Internet of Things [NOVÉ, rev. 4] MIT Press, 2015, ISBN 978-026-2527-7… | [[greengardInternetThings2015]] | candidate · čteno: ne · QC PASS |
 | 9 | John, P. — Optimising processes in IoT [NOVÉ, rev. 4] Pojednání o tématu disertační práce,… | – | chybí v Zoteru |
 | 10 | Senger, D., Gruber, C., Kluss, T., Johannsen, C. — Weight, Temperature and Humidity Sensor… | [[sengerWeightTemperatureHumidity2024]] | ✅ ověřeno · čteno: prolet · QC PASS s varováními |
 | 11 | Al-Fuqaha, A. et al. — Internet of Things: A Survey on Enabling Technologies, Protocols, a… | [[al-fuqahaInternetThingsSurvey2015]] | candidate · čteno: ne · QC PASS s varováními |
@@ -42,7 +38,7 @@ generated: 2026-11-25
 | 14 | Jensen, S. K., Pedersen, T. B., Thomsen, C. — Time Series Management Systems: A Survey IEE… | [[jensenTimeSeriesManagement2017]] | candidate · čteno: ne · QC PASS |
 | 15 | Francia, M., Gallinucci, E., Golfarelli, M. — COOL: A Framework for Conversational OLAP, I… | [[franciaCOOLFrameworkConversational2022]] | ✅ ověřeno · čteno: prolet · QC PASS s varováními |
 | 16 | VOOL — přirozenojazyková vokalizace výsledků OLAP sessions Information Systems, 2025 https… | [[franciaVOOLModularInsightbased2025]] | candidate · čteno: ne · QC PASS |
-| 17 | Liu, X., Yang, Y. — LLM-Assisted Conversational Navigation over Multidimensional Data Cube… | [[liuLLMassistedConversationalNavigation2026]] | candidate · čteno: ne · QC FAIL |
+| 17 | Liu, X., Yang, Y. — LLM-Assisted Conversational Navigation over Multidimensional Data Cube… | [[liuLLMassistedConversationalNavigation2026]] | candidate · čteno: ne · QC PASS s varováními |
 | 18 | ChartInsighter — redukce halucinací při shrnutí grafů časových řad IEEE TVCG 31(6):3733–37… | [[wangChartInsighterApproachMitigating2025]] | ✅ ověřeno · čteno: prolet · QC FAIL |
 | 19 | Yao, S. et al. — ReAct: Synergizing Reasoning and Acting in Language Models ICLR 2023 arXi… | [[yaoReActSynergizingReasoning2023a]] | candidate · čteno: ne · QC PASS s varováními |
 | 20 | BIRD — benchmark pro Text-to-SQL nad rozsáhlými reálnými databázemi NeurIPS 2023 https://a… | [[liCanLLMAlready2023a]] | candidate · čteno: ne · QC PASS s varováními |
@@ -52,7 +48,7 @@ generated: 2026-11-25
 | 24 | Lenz, H.-J., Shoshani, A. — Summarizability in OLAP and Statistical Data Bases [NOVÉ, rev.… | [[lenzSummarizabilityOLAPStatistical1997]] | ✅ ověřeno · čteno: prolet · QC PASS |
 | 25 | Buneman, P., Khanna, S., Tan, W.-C. — Why and Where: A Characterization of Data Provenance… | [[bunemanWhyWhereCharacterization2001]] | candidate · čteno: ne · QC PASS |
 
-### Úroveň 2 důležité (61)
+### Úroveň 2 důležité (63)
 
 | č. | položka | citekey | stav |
 |---|---|---|---|
@@ -60,7 +56,7 @@ generated: 2026-11-25
 | 27 | Zacepins, A. et al. — Challenges in the Development of Precision Beekeeping [NOVÉ, rev. 4]… | [[zacepinsChallengesDevelopmentPrecision2015]] | ✅ ověřeno · čteno: ne · QC PASS s varováními |
 | 28 | Meikle, W. G., Holst, N. — Application of Continuous Monitoring of Honeybee Colonies [NOVÉ… | [[meikleApplicationContinuousMonitoring2015]] | ✅ ověřeno · čteno: prolet · QC PASS |
 | 29 | Hadjur, H., Ammar, D., Lefèvre, L. — Toward an Intelligent and Efficient Beehive: A Survey… | [[hadjurIntelligentEfficientBeehive2022]] | candidate · čteno: ne · QC PASS s varováními |
-| 30 | Aigner, W., Miksch, S., Schumann, H., Tominski, C. — Visualization of Time-Oriented Data S… | [[aignerVisualizationTimeOrientedData2011]] | candidate · čteno: ne · QC FAIL |
+| 30 | Aigner, W., Miksch, S., Schumann, H., Tominski, C. — Visualization of Time-Oriented Data S… | [[aignerVisualizationTimeOrientedData2011]] | candidate · čteno: ne · QC PASS s varováními |
 | 31 | Yan, S. et al. — CMMD: Cross-Metric Multi-Dimensional Root Cause Analysis ACM SIGKDD 2022,… | – | chybí v Zoteru |
 | 32 | Roy, S., Suciu, D. — A Formal Approach to Finding Explanations for Database Queries ACM SI… | – | chybí v Zoteru |
 | 33 | AXIS — vysvětlitelná detekce anomálií v časových řadách pomocí LLM arXiv 2025 https://arxi… | – | chybí v Zoteru |
@@ -100,14 +96,14 @@ generated: 2026-11-25
 | 97 | Weng, L. et al. — DataLab: A Unified Platform for LLM-Powered Business Intelligence IEEE I… | [[wengDataLabUnifiedPlatform2025]] | candidate · čteno: ne · QC PASS s varováními |
 | 98 | Bach, B., Freeman, E., Abdul-Rahman, A., Turkay, C., Khan, S., Fan, Y., Chen, M. — Dashboa… | [[bachDashboardDesignPatterns2023]] | candidate · čteno: ne · QC PASS |
 | 99 | Silva, G. R. S., Canedo, E. D. — Towards User-Centric Guidelines for Chatbot Conversationa… | [[silvaUserCentricGuidelinesChatbot2024]] | candidate · čteno: ne · QC PASS s varováními |
-| 100 | John, P., Hynek, J., Hruška, T., Valný, M. — Application of Time Series Database for IoT S… | [[johnApplicationTimeSeries2023]] | candidate · čteno: ne · QC FAIL |
-| 101 | Dobson, S., Golfarelli, M., Graziani, S., Rizzi, S. — A Reference Architecture and Model f… | [[dobsonReferenceArchitectureModel2018]] | candidate · čteno: ne · QC FAIL |
+| 100 | John, P., Hynek, J., Hruška, T., Valný, M. — Application of Time Series Database for IoT S… | [[johnApplicationTimeSeries2023]] | candidate · čteno: ne · QC PASS |
+| 101 | Dobson, S., Golfarelli, M., Graziani, S., Rizzi, S. — A Reference Architecture and Model f… | [[dobsonReferenceArchitectureModel2018]] | candidate · čteno: ne · QC PASS s varováními |
 | 102 | Chatterjee, A., Ahmed, B. S. — IoT Anomaly Detection Methods and Applications: A Survey [N… | [[chatterjeeIoTAnomalyDetection2022]] | candidate · čteno: ne · QC PASS |
 | 103 | Romero, O., Abelló, A. — On the Need of a Reference Algebra for OLAP [NOVÉ, 5. 11. 2026] D… | [[romeroNeedReferenceAlgebra2007]] | candidate · čteno: ne · QC PASS |
 | 104 | Willard, B. T., Louf, R. — Efficient Guided Generation for Large Language Models [NOVÉ, 6.… | [[willardEfficientGuidedGeneration2023]] | candidate · čteno: ne · QC PASS |
 | 105 | Geng, S. et al. — JSONSchemaBench: A Rigorous Benchmark of Structured Outputs for Language… | [[gengJSONSchemaBenchRigorousBenchmark2025]] | candidate · čteno: ne · QC PASS s varováními |
 | 106 | Patil, S. G., Zhang, T., Wang, X., Gonzalez, J. E. — Gorilla: Large Language Model Connect… | [[patilGorillaLargeLanguage2024]] | candidate · čteno: ne · QC PASS |
-| 115 | Cleveland, W. S., McGill, R. — Graphical Perception: Theory, Experimentation, and Applicat… | [[clevelandGraphicalPerceptionTheory1984]] | candidate · čteno: ne · QC – |
+| 115 | Cleveland, W. S., McGill, R. — Graphical Perception: Theory, Experimentation, and Applicat… | [[clevelandGraphicalPerceptionTheory1984]] | candidate · čteno: ne · QC PASS s varováními |
 | 116 | Munzner, T. — Visualization Analysis and Design [NOVÉ, 13. 11. 2026] A K Peters/CRC Press,… | – | chybí v Zoteru |
 | 117 | Healey, C. G., Enns, J. T. — Attention and Visual Memory in Visualization and Computer Gra… | [[healeyAttentionVisualMemory2012]] | candidate · čteno: ne · QC PASS |
 | 118 | Isenberg, P., Bezerianos, A., Dragicevic, P., Fekete, J.-D. — A Study on Dual-Scale Data C… | [[isenbergStudyDualScaleData2011]] | candidate · čteno: ne · QC PASS |
@@ -117,8 +113,10 @@ generated: 2026-11-25
 | 122 | Satyanarayan, A., Moritz, D., Wongsuphasawat, K., Heer, J. — Vega-Lite: A Grammar of Inter… | – | chybí v Zoteru |
 | 123 | Segel, E., Heer, J. — Narrative Visualization: Telling Stories with Data [NOVÉ, 25. 11. 20… | [[segelNarrativeVisualizationTelling2010]] | candidate · čteno: ne · QC PASS |
 | 124 | Hullman, J., Diakopoulos, N. — Visualization Rhetoric: Framing Effects in Narrative Visual… | [[hullmanVisualizationRhetoricFraming2011]] | candidate · čteno: ne · QC PASS s varováními |
+| 125 | Horvitz, E. — Principles of Mixed-Initiative User Interfaces [NOVÉ, 1. 12. 2026] Proceedin… | – | chybí v Zoteru |
+| 126 | Gao, T., Dontcheva, M., Adar, E., Liu, Z., Karahalios, K. — DataTone: Managing Ambiguity i… | – | chybí v Zoteru |
 
-### Úroveň 3 doplňkové (24)
+### Úroveň 3 doplňkové (25)
 
 | č. | položka | citekey | stav |
 |---|---|---|---|
@@ -146,6 +144,7 @@ generated: 2026-11-25
 | 107 | Malinowski, E., Zimányi, E. — OLAP Hierarchies: A Conceptual Perspective [NOVÉ, 6. 11. 202… | [[malinowskiOLAPHierarchiesConceptual2004]] | candidate · čteno: ne · QC PASS |
 | 108 | Carroll, J. M. — Making Use: Scenario-Based Design of Human-Computer Interactions [NOVÉ, 6… | [[carrollMakingUseScenarioBased2000]] | candidate · čteno: ne · QC PASS s varováními |
 | 109 | Nielsen, J. — Usability Engineering [NOVÉ, 6. 11. 2026] Academic Press, 1993 ⚠ ověřit vyda… | – | chybí v Zoteru |
+| 127 | Knaflic, C. N. — Storytelling with Data: A Data Visualization Guide for Business Professio… | [[knaflicStorytellingDataData2015]] | candidate · čteno: ne · QC FAIL |
 
 ### Úroveň nástroje a data (14)
 

@@ -8,6 +8,7 @@ Vizualizace, která data podává jako příběh se záměrným sdělením; pohy
 ## Sources
 - [[segelNarrativeVisualizationTelling2010]] — C1: korpus 58 příkladů; C2: návrhový prostor (žánr, vizuální a narativní taktiky); C3: sedm žánrů; C4: příběh vedený autorem vs. čtenářem; C5: hybridní struktury, nejčastěji martini glass.
 - [[hullmanVisualizationRhetoricFraming2011]] — C1: čtyři editační vrstvy (data, reprezentace, anotace, interaktivita); C2: taxonomie rétorických technik z kódování vzorku narativních vizualizací; C3: vynechání a metonymie (agregace); C4: ukotvení výchozím pohledem a pevným srovnáním.
+- [[knaflicStorytellingDataData2015]] — praktická příručka: C3: vizuální šum zvyšuje kognitivní zátěž; C6: příběh se začátkem, středem a koncem, konec jako výzva k akci.
 
 ## Napětí
 

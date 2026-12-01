@@ -1,6 +1,6 @@
 ---
 type: qc
-generated: 2026-11-05
+generated: 2026-12-01
 ---
 
 > Generováno `literature/tools/litqc.py`, needitovat ručně.
@@ -9,12 +9,7 @@ generated: 2026-11-05
 
 Zdroj: [[greengardInternetThings2015]]
 
-**QC: FAIL** – 2 chyb, 0 varování
-
-| úroveň | kód | nález |
-|---|---|---|
-| ERROR | CLAIM_PARTIAL | C3: verdikt `partial` – „Z čistě lidského“ přehání: kniha píše „human-based“ a citovaný Ashton výslovně „almost wholly dependent on human beings“ (s. 16), tedy převážně, ne čistě; ostatní části sedí. |
-| ERROR | CLAIM_PARTIAL | C7: verdikt `partial` – Kniha píše „virtually impossible“ (s. 21), tvrzení tuto výhradu vypouští a říká kategoricky, že by to žádná organizace ani vláda nedokázala; ostatní části (s. 20–21) sedí. |
+**QC: PASS** – 0 chyb, 0 varování
 
 ### Fulltext vs. OCR
 
@@ -26,10 +21,10 @@ Zdroj: [[greengardInternetThings2015]]
 |---|---|---|---|---|---|
 | C1 | supported | 14 | 4/4 | 1.00 |  |
 | C2 | supported | 14, 15 | 4/4 | 1.00 |  |
-| C3 | partial | 15, 16 | 4/4 | 1.00 | „Z čistě lidského“ přehání: kniha píše „human-based“ a citovaný Ashton výslovně „almost wholly dependent on human beings |
-| C4 | supported | 9, 10, 13 | 4/4 | 1.00 | Další části ověřeny: komercializace internetu a WWW v roce 1995 (s. 12), Bohlen, Beal a Rogers 1957 (s. 9), každé zaříze |
+| C3 | supported | 15, 16 | 4/4 | 1.00 |  |
+| C4 | supported | 9, 10, 12, 13 | 4/4 | 1.00 | Ověřeno i zbytek: Bohlen, Beal, Rogers 1957 a IoT mezi fázemi innovator a early adopter (s. 9), IP adresa pro každé zaří |
 | C5 | supported | 14 | 4/4 | 1.00 |  |
 | C6 | supported | 16, 17 | 4/4 | 1.00 |  |
-| C7 | partial | 20, 21 | 4/4 | 1.00 | Kniha píše „virtually impossible“ (s. 21), tvrzení tuto výhradu vypouští a říká kategoricky, že by to žádná organizace a |
-| C8 | supported | 22, 23 | 4/4 | 1.00 |  |
+| C7 | supported | 20, 21 | 4/4 | 1.00 | Ověřeno i propojení mobility s cloudem, sociálními médii a big data jako silnější platforma (s. 20) a definice cloudu ja |
+| C8 | supported | 22, 23 | 4/4 | 1.00 | Ověřeno i „anything that can stream data to clouds and real-time analytics systems“ a výzva najít správná data (s. 23). |
 

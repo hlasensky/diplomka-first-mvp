@@ -30,7 +30,7 @@
       "evidence": [
         {
           "page": 65,
-          "quote": "The combination of periodic and linear progression denoted by the term serial periodic data (e.g., monthly temperature averages over a couple of years) is much more common."
+          "quote": "Strictly cyclic data, where the linear progression of time from past to future is neglected, is very rare (e.g., records for the day of week not considering month or year)."
         },
         {
           "page": 98,
@@ -38,7 +38,7 @@
         },
         {
           "page": 98,
-          "quote": "The right spiral representation in Figure 4.8 is adequately parameterized with a cycle length of 28 days, which immediately reveals the periodic pattern present in the data."
+          "quote": "the cycle length has been set to 24 days, which does not match the pattern in the data. The right spiral representation in Figure 4.8 is adequately parameterized with a cycle length of 28 days"
         },
         {
           "page": 98,
@@ -62,7 +62,7 @@
         },
         {
           "page": 70,
-          "quote": "Instant and interval are primitives that belong to the first group, i.e., they are located on a fixed position along the time domain."
+          "quote": "Instant and interval are primitives that belong to the first group, i.e., they are located on a fixed position along the time domain. In contrast to that, a span is a relative primitive"
         },
         {
           "page": 74,
@@ -74,7 +74,7 @@
       "claim_sha": "c12e6052f88d"
     },
     "C4": {
-      "verdict": "partial",
+      "verdict": "supported",
       "evidence": [
         {
           "page": 76,
@@ -86,23 +86,23 @@
         },
         {
           "page": 78,
-          "quote": "Internal time describes when the information contained in the data is valid."
+          "quote": "Internal time describes when the information contained in the data is valid. Conversely, external time is considered to be extrinsic to the data model."
         },
         {
           "page": 79,
-          "quote": "Dynamic data that change at high rate are often referred to as streaming data."
+          "quote": "Dynamic data that change at high rate are often referred to as streaming data. Since the internal time is not considered, only the current state of the data is preserved; an historical view is not maintained."
         }
       ],
-      "note": "Kniha neztotožňuje dynamická netemporální data se streamovanými; streamovaná jsou jen ta, která se mění vysokou rychlostí, a zachovává se pouze aktuální stav (zbytek tvrzení sedí, vč. 'dynamic temporal data are beyond the scope of this book' na s. 79).",
-      "fix": "C4: Data vázaná na čas charakterizují měřítkem (kvantitativní / kvalitativní), referenčním rámcem (abstraktní / prostorová), druhem (události / stavy) a počtem proměnných (jednorozměrná / vícerozměrná; pro vícerozměrná data je metod výrazně méně). Podle vnitřního času (kdy informace platí) a vnějšího času (jak se datová sada vyvíjí) rozlišují statická netemporální, statická temporální (běžné časové řady, na které míří většina technik), dynamická netemporální (uchovává se jen aktuální stav; rychle se měnící se nazývají streamovaná data; techniky hlavně pro monitorování) a dynamická temporální (bitemporální, např. denně doplňovaná zdravotní či klimatická data) – ta jsou mimo rozsah knihy. (s. 76–77, s. 78–79 | tišt. 62–63, 64–65; §3.2, §3.3)",
-      "claim_sha": "947f92bdfc51"
+      "note": "",
+      "fix": "",
+      "claim_sha": "16c9b25ca664"
     },
     "C5": {
       "verdict": "supported",
       "evidence": [
         {
           "page": 84,
-          "quote": "a structure that is geared to three practical questions that are sufficiently specific for researchers and at the same time easy to understand for practitioners"
+          "quote": "we decided to present a structure that is geared to three practical questions that are sufficiently specific for researchers and at the same time easy to understand for practitioners"
         },
         {
           "page": 90,
@@ -110,7 +110,7 @@
         },
         {
           "page": 113,
-          "quote": "On top of this, there exists no visualization technique that is capable of handling all of the different aspects simultaneously"
+          "quote": "there exists no visualization technique that is capable of handling all of the different aspects simultaneously"
         },
         {
           "page": 160,
@@ -122,5 +122,5 @@
       "claim_sha": "acfcb12a1ef4"
     }
   },
-  "stamped": "2026-11-05"
+  "stamped": "2026-12-01"
 }

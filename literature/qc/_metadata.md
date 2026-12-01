@@ -1,17 +1,21 @@
 ---
 type: qc
-generated: 2026-11-25
+generated: 2026-12-01
 ---
 
 > Generováno `literature/tools/litqc.py`, needitovat ručně.
 
 # Metadata: Zotero × Crossref × Semantic Scholar/OpenAlex
 
-**QC: PASS** – 0 chyb, 0 varování
+**QC: PASS s varováními** – 0 chyb, 1 varování
+
+| úroveň | kód | nález |
+|---|---|---|
+| WARN | META_NO_DOI | knaflicStorytellingDataData2015: chybí DOI, Semantic Scholar uvádí 10.5860/choice.197388 ( 2015) |
 
 ### Záznamy
 
 | citekey | rok | venue | stránky | DOI | ověřeno v |
 |---|---|---|---|---|---|
-| clevelandGraphicalPerceptionTheory1984 | 1984 | Journal of the American Statistical Asso | 531-554 | 10.1080/01621459.1984.10478080 | Crossref, Semantic Scholar |
+| knaflicStorytellingDataData2015 | 2015 | – | – | – | Semantic Scholar |
 
