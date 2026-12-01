@@ -2,7 +2,7 @@
   "citekey": "johnApplicationTimeSeries2023",
   "claims": {
     "C1": {
-      "verdict": "partial",
+      "verdict": "supported",
       "evidence": [
         {
           "page": 1,
@@ -21,9 +21,9 @@
           "quote": "Time series optimizations are commonly implemented in NoSQL systems rather than traditional relational databases."
         }
       ],
-      "note": "Článek zmírňuje: uživatel agregovaná data „may want“ (ne „potřebuje“) a načítání surových dat „can result“ v pomalém UI (ne „zpomaluje“); zařazení dat jako časových řad začíná na s. 1 a pokračuje na s. 2 – to sedí.",
-      "fix": "Data ze smart city lze klasifikovat jako časové řady; uživatel může v mnoha případech chtít agregovaná data, protože načítání surových dat při zobrazení dlouhého úseku může vést k pomalému načítání UI, a vhodná agregační funkce sníží počet bodů bez ztráty nebo s přijatelnou ztrátou přesnosti; optimalizace pro časové řady jsou běžněji implementovány v NoSQL než v relačních databázích. (s. 1, §I; s. 2, §I)",
-      "claim_sha": "d5b1d8f46cf2"
+      "note": "",
+      "fix": "",
+      "claim_sha": "52ff6b8f420a"
     },
     "C2": {
       "verdict": "supported",
@@ -54,19 +54,19 @@
       "evidence": [
         {
           "page": 3,
-          "quote": "MongoDB and InfluxDB fared much better, providing significantly more performance than both DynamoDB and PostgreSQL."
+          "quote": "This left only two viable database systems-InfluxDB and MongoDB. Both of those systems performed adequately."
         },
         {
           "page": 3,
-          "quote": "the time needed to complete the query changed from 2699 ms to 4338 ms in the case of Mongo DB version 5 without and with time series mode, respectively."
+          "quote": "the time needed to complete the query changed from 2699 ms to 4338 ms in the case of Mongo DB version 5 without and with time series mode, respectively. InfluxDB performed less favorably than MongoDB, completing the same 5-minute average in 4165 ms."
         },
         {
           "page": 3,
-          "quote": "MongoDB, in default document mode, often offered better performance than InfluxDB."
+          "quote": "The performance of InfluxDB is often similar to or very close to MongoDB. The difference is often in the tens of milliseconds."
         },
         {
           "page": 4,
-          "quote": "In the case of the 350 MB dataset, the total database size was 787 MB in the case of PostgreSQL, which is more than double the size of uncompressed MongoDB version 5 at 265 MB."
+          "quote": "the total database size was 787 MB in the case of PostgreSQL, which is more than double the size of uncompressed MongoDB version 5 at 265 MB. InfluxDB was able to store the dataset on 69 MB."
         }
       ],
       "note": "",
@@ -74,28 +74,28 @@
       "claim_sha": "488d552bd70b"
     },
     "C4": {
-      "verdict": "partial",
+      "verdict": "supported",
       "evidence": [
+        {
+          "page": 4,
+          "quote": "Logimic used a combination of DynamoDB for time series and metadata that needs to be accessed quickly and PostgreSQL for relational data and sensor metadata."
+        },
         {
           "page": 4,
           "quote": "The effectiveness of InfluxDB was demonstrated in a case study that was done in cooperation with Logimic, where InfluxDB replaced the existing DynamoDB database."
         },
         {
           "page": 4,
-          "quote": "DynamoDB currently continues to be used for managing configurations and other metadata."
-        },
-        {
-          "page": 4,
-          "quote": "The cost of InfluxDB and DynamoDB combined was reduced to around 40% of the cost of DynamoDB in at 1. January 2022."
+          "quote": "DynamoDB currently continues to be used for managing configurations and other metadata. The cost of InfluxDB and DynamoDB combined was reduced to around 40% of the cost of DynamoDB in at 1. January 2022."
         },
         {
           "page": 5,
           "quote": "Logimic currently stores metadata of the sensors in PostgreSQL."
         }
       ],
-      "note": "S. 4 popisuje PostgreSQL pro metadata senzorů jen v minulém čase (architektura před přechodem); že tam metadata senzorů jsou i nyní, říká až necitovaná s. 5 (§VI).",
-      "fix": "Případová studie Logimic: InfluxDB nahradil DynamoDB pro časové řady (DynamoDB zůstal pro konfiguraci a další metadata, metadata senzorů jsou v PostgreSQL); náklady InfluxDB a DynamoDB dohromady klesly asi na 40 % nákladů DynamoDB k 1. 1. 2022. (s. 4, §V; s. 5, §VI)",
-      "claim_sha": "0bb1a4e338ce"
+      "note": "",
+      "fix": "",
+      "claim_sha": "3d25c3802fd0"
     },
     "C5": {
       "verdict": "supported",
@@ -122,5 +122,5 @@
       "claim_sha": "a1b2b6b1ba3e"
     }
   },
-  "stamped": "2026-11-05"
+  "stamped": "2026-12-01"
 }
