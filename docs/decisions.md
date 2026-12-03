@@ -262,3 +262,32 @@ Uzavírá otevřené body ze záznamů 2026-11-13 (dva záznamy), 2026-11-21 a z
 8. **Specifikace grafu:** potvrzeno rozhodnutí 2026-11-21, vzniká deterministicky z výsledku dotazu, ne od jazykového modelu.
 
 **Otevřené:** jestli sqlglot umí dialekt DataFusion (ověřit); jak popsat InfluxDB 3 v sémantické vrstvě (measurement, tagy, fields → dimenze a míry); výčet typů nejednoznačností a jejich přiřazení k úrovni (v enginu).
+
+## 2026-12-03 – výběr jazykových modelů a rozsah vyhodnocení
+
+1. **12 modelů, 6 lokálních a 6 cloudových, v obou skupinách od slabších po silnější** (tabulky v sekci 5.6 práce, `sec:analyza-modelu`). Údaje staženy 3. 12. 2026 z knihovny Ollama, Hugging Face API a OpenRouter API (`/api/v1/models`).
+   - Lokální (upraveno týž den podle Artificial Analysis Intelligence Index a podle hardwaru): modely poběží na fakultním clusteru https://pcknot9.fit.vut.cz/kntop/ (uzly s RTX 4090 / 3090 / A5000 24 GB, jedna RTX 5090 32 GB na pcknot18, dvojice 2× 24 GB na athena20–22). Vybrány jen modely, které se vejdou do jedné karty s 24 GB; index ~2–20:
+     Nemotron 3 Nano 4B (1,8), LFM3 1.7B (6,0), Qwen3.8 27B vypnuté uvažování (10,0), Qwen3.8 27B low (15,7), Inkling 2 Mini 26B-A5B (20,1), Qwen3.8 27B xhigh (20,1).
+     Qwen3.8 27B třikrát se stejnými vahami → přímé měření přínosu uvažování; Inkling 2 Mini vs. Qwen3.8 xhigh při stejném indexu → vliv rodiny.
+     Vypadly Nemotron 3.5 Super (80 GB) a Qwen3.8-Flash-Next (105 GB; NVFP4 jen Blackwell) – nevejdou se ani do 2× 24 GB; s přesunem do RAM (athena22, 1,48 TB) by šly, ale řádově pomaleji.
+     Původní výběr podle velikosti (Llama 3.2 3B, Qwen3 8B, Gemma 4 12B, gpt-oss 20B/120B) nahrazen: velikost o síle moc neříká (gpt-oss-120b má index 3,8, Gemma 4 31B 4,4).
+     Prakticky: všechny lokální konfigurace pouštět na stejném typu karty (např. RTX 4090) kvůli srovnatelné latenci; uzly mají různé verze Ollamy (0.21 vs 0.40.x), nové modely nejspíš vyžadují novou – ověřit; na pcknot18 (5090) Ollama není; cluster je sdílený (athena21 obsazená cizím vLLM) – naplánovat okno.
+   - Cloudové (upraveno týž den, výběr podle dostupnosti v OpenRouteru a Artificial Analysis Intelligence Index, https://artificialanalysis.ai/leaderboards/models, 3. 12. 2026; skóre rovnoměrně ~10–60, různí výrobci; všechny `tools` + `structured_outputs`):
+     Gemini 3.5 Flash-Lite (11,7; 0,30 / 2,50 USD), GPT-6 Luna high (21,5; 0,10 / 0,50), DeepSeek V4.1 Flash 1017 max (32,4; 0,02 / 0,20), Qwen4 Max (42,8; 1,43 / 4,28), Claude Sonnet 5.5 max (54,7; 2 / 10), Gemini 4 Neon xhigh (61,5; 3 / 15).
+   - **Úroveň uvažování** je součást konfigurace: index platí jen pro uvedenou úroveň, ve vyhodnocení použít stejnou. Vyšší úroveň = víc výstupních tokenů = vyšší cena (odhad ceny přepočítat).
+   - Původní výběr (Haiku 5.5, Gemini 3.8 Flash, Opus 5.5 místo Astry) nahrazen; GPT-6.2 Astra i Claude Opus 5.5 vypadly – Gemini 4 Neon má vyšší index za nižší cenu.
+   - Srovnání uvnitř rodiny: Qwen3.8 27B se třemi úrovněmi uvažování (lokální), Gemini 3.5 Flash-Lite / Gemini 4 Neon (cloud).
+   - Pořadí podle síly je předpoklad (velikost, cena); skutečné pořadí určí vyhodnocení.
+   - Výchozí modely v `src/diplomka/config.py` (`qwen2.5:14b`, `claude-haiku-4-5`, `openai/gpt-4o-mini`) zatím odpovídají starému stavu; přepnout podle tohoto seznamu.
+2. **Rozsah vyhodnocení podle ceny:**
+   - srovnání modelů: všech 12, jen plná varianta postupu agenta (např. 40 testovacích otázek × 3 opakování),
+   - ablační vyhodnocení postupu (varianty A–E, záznam 2026-11-22): jen 3–4 modely (slabý lokální, silný lokální, střední cloudový, případně horní cloudový).
+   - Úspory u cloudových modelů: dávkové endpointy OpenRouteru (`:batch`, poloviční cena) a cache promptu pro stálou část (systémový prompt, výřez sémantické vrstvy).
+   - Hrubý odhad (před změnou výběru): celé cloudové srovnání 30–60 USD; horní model jen ve srovnání ~10–15 USD. Pro Gemini 4 Neon (3 / 15 USD) a vysoké úrovně uvažování přepočítat podle naměřených tokenů. Předpoklad ~20 tis. tokenů vstupu a ~2 tis. výstupu na běh – ověřit měřením na prvních bězích.
+3. **Fixace poskytovatele v OpenRouteru:** jeden model může běžet u různých poskytovatelů s jinou kvantizací, kontextem a podporou nástrojů (např. DeepSeek V4.1 Flash má desítky endpointů). Pro opakovatelnost u každého modelu zafixovat poskytovatele, vypnout přepínání na záložní a poskytovatele logovat u každého požadavku; v práci uvést. Názvy parametrů API ověřit v dokumentaci OpenRouteru.
+4. **Router `openrouter/auto` jen jako volitelná 13. konfigurace**, ne v hlavním srovnání:
+   - vybírá model u každého požadavku zvlášť (v jednom běhu agenta může odpovídat více modelů), pravidla se v čase mění, cena je nepředvídatelná → nelze přiřadit výsledek modelu ani zopakovat běh,
+   - pokud se použije: jen ve srovnání, ne v ablaci; u každého požadavku logovat skutečně použitý model; otázka „dosáhne router kvality horních modelů za nižší cenu?“; v textu uvést jako omezení,
+   - jinak zmínit v Návrhu nebo budoucí práci jako možnost úspory nákladů v provozu.
+
+**Otevřené:** citace zdrojů typu nástroj pro tabulky modelů (stránky modelů, katalogy, Artificial Analysis) do Zotera; konkrétní počet testovacích otázek a opakování; které 3–4 modely půjdou do ablace.
