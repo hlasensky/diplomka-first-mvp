@@ -22,7 +22,7 @@ generated: 2026-12-03
 | 1 povinné | 25 | 24 | 24 | 5 | 1 | 5 |
 | 2 důležité | 63 | 22 | 22 | 1 | 0 | 2 |
 | 3 doplňkové | 25 | 8 | 8 | 0 | 0 | 0 |
-| nástroje a data | 24 | 16 | 16 | 1 | 0 | 1 |
+| nástroje a data | 29 | 20 | 20 | 1 | 0 | 1 |
 
 ### Úroveň 1 povinné (25)
 
@@ -152,7 +152,7 @@ generated: 2026-12-03
 | 109 | Nielsen, J. — Usability Engineering [NOVÉ, 6. 11. 2026] Academic Press, 1993 ⚠ ověřit vyda… | – | chybí v Zoteru |
 | 127 | Knaflic, C. N. — Storytelling with Data: A Data Visualization Guide for Business Professio… | [[knaflicStorytellingDataData2015]] | candidate · čteno: ne · QC PASS s varováními |
 
-### Úroveň nástroje a data (24)
+### Úroveň nástroje a data (29)
 
 | č. | položka | citekey | stav |
 |---|---|---|---|
@@ -180,4 +180,9 @@ generated: 2026-12-03
 | 135 | Liquid AI — LFM3 1.7B: model card [web, Hugging Face] [NOVÉ, 3. 12. 2026] https://huggingf… | [[liquidaiLFM317BModel]] | candidate · čteno: ne · QC – |
 | 136 | Qwen Team — Qwen3.8 27B: model card [web, Hugging Face] [NOVÉ, 3. 12. 2026] https://huggin… | [[qwenteamQwen3827BModel]] | candidate · čteno: ne · QC – |
 | 137 | Thinking Machines — Inkling 2 Mini: model card [web, Hugging Face] [NOVÉ, 3. 12. 2026] htt… | [[thinkingmachinesInkling2Mini]] | candidate · čteno: ne · QC – |
+| 138 | Ibis Project — Ibis: the portable Python dataframe library [web, dokumentace] [NOVÉ, 3. 12… | [[ibisprojectIbisPortablePython]] | candidate · čteno: ne · QC – |
+| 139 | sqlglot — sqlglot: Python SQL parser and transpiler [software, GitHub] [NOVÉ, 3. 12. 2026]… | [[sqlglotSqlglotPythonSQL]] | candidate · čteno: ne · QC – |
+| 140 | InfluxData — SQL reference documentation: InfluxDB 3 Core [dokumentace] [NOVÉ, 3. 12. 2026… | [[influxdataSQLReferenceDocumentation]] | candidate · čteno: ne · QC – |
+| 141 | Apache Software Foundation — Apache DataFusion documentation [dokumentace] [NOVÉ, 3. 12. 2… | – | chybí v Zoteru |
+| 142 | DuckDB Foundation — FROM and JOIN Clauses: DuckDB documentation [dokumentace] [NOVÉ, 3. 12… | [[duckdbfoundationJOINClausesDuckDB]] | candidate · čteno: ne · QC – |
 

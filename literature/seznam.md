@@ -175,6 +175,11 @@ Datasety a datové zdroje citovat s verzí a datem přístupu. Dokumentace nást
 135. Liquid AI — LFM3 1.7B: model card [web, Hugging Face] [NOVÉ, 3. 12. 2026] https://huggingface.co/LiquidAI/LFM3-1.7B — přístup 3. 12. 2026. Licence a parametry pro tabulku lokálních modelů.
 136. Qwen Team — Qwen3.8 27B: model card [web, Hugging Face] [NOVÉ, 3. 12. 2026] https://huggingface.co/Qwen/Qwen3.8-27B — přístup 3. 12. 2026. Licence, parametry a režim uvažování.
 137. Thinking Machines — Inkling 2 Mini: model card [web, Hugging Face] [NOVÉ, 3. 12. 2026] https://huggingface.co/thinkingmachines/Inkling-2-Mini — přístup 3. 12. 2026. Licence a parametry pro tabulku lokálních modelů.
+138. Ibis Project — Ibis: the portable Python dataframe library [web, dokumentace] [NOVÉ, 3. 12. 2026] https://ibis-project.org/ — přístup 3. 12. 2026. Překlad dotazů do SQL pro různé databáze.
+139. sqlglot — sqlglot: Python SQL parser and transpiler [software, GitHub] [NOVÉ, 3. 12. 2026] https://github.com/tobymao/sqlglot — přístup 3. 12. 2026. Kontrola volného SQL.
+140. InfluxData — SQL reference documentation: InfluxDB 3 Core [dokumentace] [NOVÉ, 3. 12. 2026] https://docs.influxdata.com/influxdb3/core/reference/sql/ — přístup 3. 12. 2026. InfluxDB 3 používá SQL z Apache DataFusion.
+141. Apache Software Foundation — Apache DataFusion documentation [dokumentace] [NOVÉ, 3. 12. 2026] https://datafusion.apache.org/ — přístup 3. 12. 2026. Dotazovací engine, jehož dialekt SQL používá InfluxDB 3. (Recenzovaný zdroj: Lamb et al., SIGMOD Companion 2024, DOI 10.1145/3626246.3653368 – zvážit místo dokumentace.)
+142. DuckDB Foundation — FROM and JOIN Clauses: DuckDB documentation [dokumentace] [NOVÉ, 3. 12. 2026] https://duckdb.org/docs/2.0/sql/query_syntax/from.html — přístup 3. 12. 2026. ASOF JOIN pro zarovnání událostí.
 
 MAPOVÁNÍ NA BODY ZADÁNÍ
 Bod 1 — IoT, chytrá zařízení, časové řady: 8, 9, 10, 11, 12, 13, 14, 26, 27, 28, 29, 71, 72, 100, 102

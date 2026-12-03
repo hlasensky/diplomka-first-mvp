@@ -7,13 +7,17 @@ generated: 2026-12-03
 
 # QC celého vaultu
 
-**QC: PASS s varováními** – 0 chyb, 13 varování
+**QC: PASS s varováními** – 0 chyb, 18 varování
 
 | úroveň | kód | nález |
 |---|---|---|
+| WARN | BIB_NO_YEAR | apachesoftwarefoundationApacheDataFusionDocumentation: bib záznam nemá rok (citekey se může změnit) |
 | WARN | BIB_NO_YEAR | artificialanalysisIntelligenceBenchmarkingMethodology: bib záznam nemá rok (citekey se může změnit) |
 | WARN | BIB_NO_YEAR | artificialanalysisLLMLeaderboardComparison: bib záznam nemá rok (citekey se může změnit) |
+| WARN | BIB_NO_YEAR | duckdbfoundationJOINClausesDuckDB: bib záznam nemá rok (citekey se může změnit) |
 | WARN | BIB_NO_YEAR | foodandagricultureorganizationoftheunitednationsFAOSTATCropsLivestock: bib záznam nemá rok (citekey se může změnit) |
+| WARN | BIB_NO_YEAR | ibisprojectIbisPortablePython: bib záznam nemá rok (citekey se může změnit) |
+| WARN | BIB_NO_YEAR | influxdataSQLReferenceDocumentation: bib záznam nemá rok (citekey se může změnit) |
 | WARN | BIB_NO_YEAR | liquidaiLFM317BModel: bib záznam nemá rok (citekey se může změnit) |
 | WARN | BIB_NO_YEAR | nvidiaNVIDIANemotron3: bib záznam nemá rok (citekey se může změnit) |
 | WARN | BIB_NO_YEAR | ollamaToolsModels: bib záznam nemá rok (citekey se může změnit) |
@@ -21,6 +25,7 @@ generated: 2026-12-03
 | WARN | BIB_NO_YEAR | openrouterModelsPricingContext: bib záznam nemá rok (citekey se může změnit) |
 | WARN | BIB_NO_YEAR | openrouterProviderRouting: bib záznam nemá rok (citekey se může změnit) |
 | WARN | BIB_NO_YEAR | qwenteamQwen3827BModel: bib záznam nemá rok (citekey se může změnit) |
+| WARN | BIB_NO_YEAR | sqlglotSqlglotPythonSQL: bib záznam nemá rok (citekey se může změnit) |
 | WARN | BIB_NO_YEAR | statistischeaemterdesbundesundderlaenderRegionaldatenbankDeutschlandTabellen: bib záznam nemá rok (citekey se může změnit) |
 | WARN | BIB_NO_YEAR | thinkingmachinesInkling2Mini: bib záznam nemá rok (citekey se může změnit) |
 | WARN | CONFIRMED_UNREAD | zacepinsChallengesDevelopmentPrecision2015: confirmed, ale precteno: ne |

@@ -9,7 +9,7 @@ status: candidate   # confirmed | candidate | rejected
 verified: false     # true = tvrzení ověřená proti PDF mnou
 precteno: ne         # ne | abstrakt | uvod-zaver | prolet | cele – jak daleko jsem paper četl (mění jen já)
 chapters: []
-concepts: [time-series-database]
+concepts: [time-series-database, database-abstraction]
 uroven: nastroje
 ---
 
