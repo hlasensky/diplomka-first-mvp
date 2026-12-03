@@ -291,3 +291,14 @@ Uzavírá otevřené body ze záznamů 2026-11-13 (dva záznamy), 2026-11-21 a z
    - jinak zmínit v Návrhu nebo budoucí práci jako možnost úspory nákladů v provozu.
 
 **Otevřené:** citace zdrojů typu nástroj pro tabulky modelů (stránky modelů, katalogy, Artificial Analysis) do Zotera; konkrétní počet testovacích otázek a opakování; které 3–4 modely půjdou do ablace.
+
+## 2026-12-03 – nástroje na obrázky do práce
+
+Upřesňuje bod 4 záznamu 2026-11-21 („diagramy PlantUML / Graphviz“).
+
+1. **Architektura a schémata s pevným rozložením: TikZ** – zdroj `thesis/figures-src/<název>.tex` (třída `standalone`, Latin Modern 11 pt, šířka do 15,2 cm = `\textwidth` práce), výstup se kopíruje do `thesis/obrazky-figures/<název>.pdf`. Písmo i velikost textu odpovídají textu práce (rada z přednášky 10. 3. 2026), výstup je vektorový bez bílých okrajů.
+2. **Grafy toků a stavů (např. graf agenta v LangGraphu): Graphviz** – rozložení počítá sám, na takové grafy se hodí.
+3. **Grafy z dat: matplotlib → PDF** (beze změny, např. `figures-src/zaokrouhlene_souradnice.py`).
+4. **Ověřeno srovnáním na diagramu architektury (obrázek v sekci 6.1):** Graphviz skládal vrstvy do „schodů“ (~40 cm šířky, po zmenšení nečitelné), pořadí kroků se nepodařilo udržet ani neviditelnými hranami a pevnými řadami a Latin Modern z TeX Live přes Pango nenačetl (náhradní Liberation). TikZ verze: vrstvy pod sebou, 14,4 cm, stejné písmo jako práce. Nevýhoda TikZ: úpravy ručně v souřadnicích.
+5. V `thesis/.gitignore` jsou výstupy překladu LaTeXu (i ve `figures-src/`) a PDF ze `figures-src/` – do gitu jde jen zdroj a hotový obrázek v `obrazky-figures/`.
+
