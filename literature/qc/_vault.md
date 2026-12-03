@@ -1,18 +1,28 @@
 ---
 type: qc
-generated: 2026-12-01
+generated: 2026-12-03
 ---
 
 > Generováno `literature/tools/litqc.py`, needitovat ručně.
 
 # QC celého vaultu
 
-**QC: PASS s varováními** – 0 chyb, 3 varování
+**QC: PASS s varováními** – 0 chyb, 13 varování
 
 | úroveň | kód | nález |
 |---|---|---|
+| WARN | BIB_NO_YEAR | artificialanalysisIntelligenceBenchmarkingMethodology: bib záznam nemá rok (citekey se může změnit) |
+| WARN | BIB_NO_YEAR | artificialanalysisLLMLeaderboardComparison: bib záznam nemá rok (citekey se může změnit) |
 | WARN | BIB_NO_YEAR | foodandagricultureorganizationoftheunitednationsFAOSTATCropsLivestock: bib záznam nemá rok (citekey se může změnit) |
+| WARN | BIB_NO_YEAR | liquidaiLFM317BModel: bib záznam nemá rok (citekey se může změnit) |
+| WARN | BIB_NO_YEAR | nvidiaNVIDIANemotron3: bib záznam nemá rok (citekey se může změnit) |
+| WARN | BIB_NO_YEAR | ollamaToolsModels: bib záznam nemá rok (citekey se může změnit) |
+| WARN | BIB_NO_YEAR | openrouterAutoRouter: bib záznam nemá rok (citekey se může změnit) |
+| WARN | BIB_NO_YEAR | openrouterModelsPricingContext: bib záznam nemá rok (citekey se může změnit) |
+| WARN | BIB_NO_YEAR | openrouterProviderRouting: bib záznam nemá rok (citekey se může změnit) |
+| WARN | BIB_NO_YEAR | qwenteamQwen3827BModel: bib záznam nemá rok (citekey se může změnit) |
 | WARN | BIB_NO_YEAR | statistischeaemterdesbundesundderlaenderRegionaldatenbankDeutschlandTabellen: bib záznam nemá rok (citekey se může změnit) |
+| WARN | BIB_NO_YEAR | thinkingmachinesInkling2Mini: bib záznam nemá rok (citekey se může změnit) |
 | WARN | CONFIRMED_UNREAD | zacepinsChallengesDevelopmentPrecision2015: confirmed, ale precteno: ne |
 | INFO | NO_CITE_FOR | franciaCOOLFrameworkConversational2022: confirmed, ale „Citovat pro“ je prázdné |
 | INFO | NO_CITE_FOR | hersbachERA5GlobalReanalysis2020: confirmed, ale „Citovat pro“ je prázdné |

@@ -1,13 +1,19 @@
 ---
 type: qc
-generated: 2026-12-01
+generated: 2026-12-03
 ---
 
 > Generováno `literature/tools/litqc.py`, needitovat ručně.
 
 # Seznam literatury × Zotero × vault
 
-**QC: PASS** – 0 chyb, 0 varování
+**QC: PASS s varováními** – 0 chyb, 3 varování
+
+| úroveň | kód | nález |
+|---|---|---|
+| WARN | NOT_IN_PLAN | ollamaToolsModels: je v Zoteru, ale ne v seznamu (vyřazeno? jinak doplň do seznamu DOI) |
+| WARN | NOT_IN_PLAN | openrouterAutoRouter: je v Zoteru, ale ne v seznamu (vyřazeno? jinak doplň do seznamu DOI) |
+| WARN | NOT_IN_PLAN | openrouterProviderRouting: je v Zoteru, ale ne v seznamu (vyřazeno? jinak doplň do seznamu DOI) |
 
 ### Stav podle úrovní
 
@@ -16,7 +22,7 @@ generated: 2026-12-01
 | 1 povinné | 25 | 24 | 24 | 5 | 1 | 5 |
 | 2 důležité | 63 | 22 | 22 | 1 | 0 | 2 |
 | 3 doplňkové | 25 | 8 | 8 | 0 | 0 | 0 |
-| nástroje a data | 14 | 9 | 9 | 1 | 0 | 1 |
+| nástroje a data | 24 | 16 | 16 | 1 | 0 | 1 |
 
 ### Úroveň 1 povinné (25)
 
@@ -144,9 +150,9 @@ generated: 2026-12-01
 | 107 | Malinowski, E., Zimányi, E. — OLAP Hierarchies: A Conceptual Perspective [NOVÉ, 6. 11. 202… | [[malinowskiOLAPHierarchiesConceptual2004]] | candidate · čteno: ne · QC PASS |
 | 108 | Carroll, J. M. — Making Use: Scenario-Based Design of Human-Computer Interactions [NOVÉ, 6… | [[carrollMakingUseScenarioBased2000]] | candidate · čteno: ne · QC PASS s varováními |
 | 109 | Nielsen, J. — Usability Engineering [NOVÉ, 6. 11. 2026] Academic Press, 1993 ⚠ ověřit vyda… | – | chybí v Zoteru |
-| 127 | Knaflic, C. N. — Storytelling with Data: A Data Visualization Guide for Business Professio… | [[knaflicStorytellingDataData2015]] | candidate · čteno: ne · QC FAIL |
+| 127 | Knaflic, C. N. — Storytelling with Data: A Data Visualization Guide for Business Professio… | [[knaflicStorytellingDataData2015]] | candidate · čteno: ne · QC PASS s varováními |
 
-### Úroveň nástroje a data (14)
+### Úroveň nástroje a data (24)
 
 | č. | položka | citekey | stav |
 |---|---|---|---|
@@ -164,4 +170,14 @@ generated: 2026-12-01
 | 112 | FAO — FAOSTAT: Crops and Livestock Products (QCL) [dataset] [NOVÉ, 6. 11. 2026] https://ww… | [[foodandagricultureorganizationoftheunitednationsFAOSTATCropsLivestock]] | candidate · čteno: ne · QC – |
 | 113 | Statistische Ämter des Bundes und der Länder — Regionaldatenbank Deutschland, tabulky 4114… | [[statistischeaemterdesbundesundderlaenderRegionaldatenbankDeutschlandTabellen]] | candidate · čteno: ne · QC – |
 | 114 | Bundesamt für Kartographie und Geodäsie (BKG) — Verwaltungsgebiete 1:250 000 (VG250), Eben… | [[bundesamtfuerkartographieundgeodaesieVerwaltungsgebiete12502026]] | candidate · čteno: ne · QC – |
+| 128 | Artificial Analysis — LLM Leaderboard – Comparison of AI models from OpenAI, Anthropic, Go… | [[artificialanalysisLLMLeaderboardComparison]] | candidate · čteno: ne · QC – |
+| 129 | Artificial Analysis — Intelligence Benchmarking: Methodology [web] [NOVÉ, 3. 12. 2026] htt… | [[artificialanalysisIntelligenceBenchmarkingMethodology]] | candidate · čteno: ne · QC – |
+| 130 | OpenRouter — Models: Pricing, Context & Benchmarks [web, API] [NOVÉ, 3. 12. 2026] https://… | [[openrouterModelsPricingContext]] | candidate · čteno: ne · QC – |
+| 131 | OpenRouter — Auto Router [web, model openrouter/auto] [NOVÉ, 3. 12. 2026] https://openrout… | – | chybí v Zoteru |
+| 132 | OpenRouter — Provider Routing [dokumentace, docs/guides/routing/provider-selection] [NOVÉ,… | – | chybí v Zoteru |
+| 133 | Ollama — Tools models [web, knihovna ollama.com] [NOVÉ, 3. 12. 2026] https://ollama.com/se… | – | chybí v Zoteru |
+| 134 | NVIDIA — NVIDIA Nemotron 3 Nano 4B: model card [web, Hugging Face] [NOVÉ, 3. 12. 2026] htt… | [[nvidiaNVIDIANemotron3]] | candidate · čteno: ne · QC – |
+| 135 | Liquid AI — LFM3 1.7B: model card [web, Hugging Face] [NOVÉ, 3. 12. 2026] https://huggingf… | [[liquidaiLFM317BModel]] | candidate · čteno: ne · QC – |
+| 136 | Qwen Team — Qwen3.8 27B: model card [web, Hugging Face] [NOVÉ, 3. 12. 2026] https://huggin… | [[qwenteamQwen3827BModel]] | candidate · čteno: ne · QC – |
+| 137 | Thinking Machines — Inkling 2 Mini: model card [web, Hugging Face] [NOVÉ, 3. 12. 2026] htt… | [[thinkingmachinesInkling2Mini]] | candidate · čteno: ne · QC – |
 
