@@ -12,6 +12,7 @@ Odstínění platformy od konkrétní databáze: dotaz se zapíše jednou a vrst
 - [[apachesoftwarefoundationApacheDataFusionDocumentation]] — nástroj: Apache DataFusion documentation.
 - [[duckdbfoundationJOINClausesDuckDB]] — nástroj: FROM and JOIN Clauses.
 - [[raasveldtDuckDBEmbeddableAnalytical2019]] — nástroj: DuckDB jako relační úložiště.
+- [[lambApacheArrowDataFusion2024]] — C1: DataFusion jako vestavitelný dotazovací engine; C2: používá ho InfluxDB 3.0 a další databáze časových řad jako sdílený backend.
 
 ## Napětí
 

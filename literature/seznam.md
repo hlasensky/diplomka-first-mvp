@@ -148,6 +148,7 @@ Uživatelské testování
 107. Malinowski, E., Zimányi, E. — OLAP Hierarchies: A Conceptual Perspective [NOVÉ, 6. 11. 2026] CAiSE 2004, LNCS, s. 477–491 DOI: https://doi.org/10.1007/978-3-540-25975-6_34 ⚠ Crossref má u DOI chybný název sborníku – ověřit v Zoteru. Typy hierarchií (mj. nestriktní). Opora pro vazbu buňka–okres s váhami.
 108. Carroll, J. M. — Making Use: Scenario-Based Design of Human-Computer Interactions [NOVÉ, 6. 11. 2026] MIT Press, 2000 DOI: https://doi.org/10.7551/mitpress/4398.001.0001 Metodika návrhu založeného na scénářích. Opora pro sekci o uživatelích a scénářích užití.
 109. Nielsen, J. — Usability Engineering [NOVÉ, 6. 11. 2026] Academic Press, 1993 ⚠ ověřit vydavatele, ISBN a kapitolu o době odezvy. Limity doby odezvy pro interaktivní práci. Opora pro nefunkční požadavek na odezvu.
+143. Lamb, A., Shen, Y., Heres, D., Chakraborty, J., Kabak, M. O., Hsieh, L.-C., Sun, C. — Apache Arrow DataFusion: A Fast, Embeddable, Modular Analytic Query Engine [NOVÉ, 3. 12. 2026] Companion of SIGMOD 2024, ACM, s. 5–17 DOI: https://doi.org/10.1145/3626246.3653368 Dotazovací engine, jehož dialekt SQL používá InfluxDB 3; recenzovaná opora místo dokumentace (6.1.1).
 
 NÁSTROJE A DATA
 Datasety a datové zdroje citovat s verzí a datem přístupu. Dokumentace nástrojů patří do implementační kapitoly.
@@ -178,7 +179,7 @@ Datasety a datové zdroje citovat s verzí a datem přístupu. Dokumentace nást
 138. Ibis Project — Ibis: the portable Python dataframe library [web, dokumentace] [NOVÉ, 3. 12. 2026] https://ibis-project.org/ — přístup 3. 12. 2026. Překlad dotazů do SQL pro různé databáze.
 139. sqlglot — sqlglot: Python SQL parser and transpiler [software, GitHub] [NOVÉ, 3. 12. 2026] https://github.com/tobymao/sqlglot — přístup 3. 12. 2026. Kontrola volného SQL.
 140. InfluxData — SQL reference documentation: InfluxDB 3 Core [dokumentace] [NOVÉ, 3. 12. 2026] https://docs.influxdata.com/influxdb3/core/reference/sql/ — přístup 3. 12. 2026. InfluxDB 3 používá SQL z Apache DataFusion.
-141. Apache Software Foundation — Apache DataFusion documentation [dokumentace] [NOVÉ, 3. 12. 2026] https://datafusion.apache.org/ — přístup 3. 12. 2026. Dotazovací engine, jehož dialekt SQL používá InfluxDB 3. (Recenzovaný zdroj: Lamb et al., SIGMOD Companion 2024, DOI 10.1145/3626246.3653368 – zvážit místo dokumentace.)
+141. Apache Software Foundation — Apache DataFusion documentation [dokumentace] [NOVÉ, 3. 12. 2026] https://datafusion.apache.org/ — přístup 3. 12. 2026. Dotazovací engine, jehož dialekt SQL používá InfluxDB 3. (Recenzovaný zdroj: Lamb et al. 2024, položka 143.)
 142. DuckDB Foundation — FROM and JOIN Clauses: DuckDB documentation [dokumentace] [NOVÉ, 3. 12. 2026] https://duckdb.org/docs/2.0/sql/query_syntax/from.html — přístup 3. 12. 2026. ASOF JOIN pro zarovnání událostí.
 
 MAPOVÁNÍ NA BODY ZADÁNÍ

@@ -21,7 +21,7 @@ generated: 2026-12-03
 |---|---|---|---|---|---|---|
 | 1 povinné | 25 | 24 | 24 | 5 | 1 | 5 |
 | 2 důležité | 63 | 22 | 22 | 1 | 0 | 2 |
-| 3 doplňkové | 25 | 8 | 8 | 0 | 0 | 0 |
+| 3 doplňkové | 26 | 9 | 9 | 0 | 0 | 0 |
 | nástroje a data | 29 | 20 | 20 | 1 | 0 | 1 |
 
 ### Úroveň 1 povinné (25)
@@ -122,7 +122,7 @@ generated: 2026-12-03
 | 125 | Horvitz, E. — Principles of Mixed-Initiative User Interfaces [NOVÉ, 1. 12. 2026] Proceedin… | – | chybí v Zoteru |
 | 126 | Gao, T., Dontcheva, M., Adar, E., Liu, Z., Karahalios, K. — DataTone: Managing Ambiguity i… | – | chybí v Zoteru |
 
-### Úroveň 3 doplňkové (25)
+### Úroveň 3 doplňkové (26)
 
 | č. | položka | citekey | stav |
 |---|---|---|---|
@@ -151,6 +151,7 @@ generated: 2026-12-03
 | 108 | Carroll, J. M. — Making Use: Scenario-Based Design of Human-Computer Interactions [NOVÉ, 6… | [[carrollMakingUseScenarioBased2000]] | candidate · čteno: ne · QC PASS s varováními |
 | 109 | Nielsen, J. — Usability Engineering [NOVÉ, 6. 11. 2026] Academic Press, 1993 ⚠ ověřit vyda… | – | chybí v Zoteru |
 | 127 | Knaflic, C. N. — Storytelling with Data: A Data Visualization Guide for Business Professio… | [[knaflicStorytellingDataData2015]] | candidate · čteno: ne · QC PASS s varováními |
+| 143 | Lamb, A., Shen, Y., Heres, D., Chakraborty, J., Kabak, M. O., Hsieh, L.-C., Sun, C. — Apac… | [[lambApacheArrowDataFusion2024]] | candidate · čteno: ne · QC PASS |
 
 ### Úroveň nástroje a data (29)
 

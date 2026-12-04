@@ -10,6 +10,7 @@ Systém vyvinutý nebo rozšířený pro ukládání a dotazování dat ve form�
 - [[sengerWeightTemperatureHumidity2024]] — C3: senzorová data BeeObserver se ukládala na centrálním serveru do časově-řadové databáze InfluxDB.
 - [[johnApplicationTimeSeries2023]] — C2–C3: srovnání PostgreSQL, DynamoDB, MongoDB a InfluxDB na IoT datech (350MB sada: PostgreSQL 787 MB vs. InfluxDB 69 MB); C4: přechod platformy Logimic z DynamoDB na InfluxDB; C5: omezení InfluxDB.
 - [[raasveldtDuckDBEmbeddableAnalytical2019]] — nástroj: sloupcová vestavěná analytická databáze použitá pro datový pack; alternativa k TSDB (bez tvrzení).
+- [[lambApacheArrowDataFusion2024]] — C2: databáze časových řad (InfluxDB 3.0, Coralogix, GreptimeDB) stavějí na sdíleném dotazovacím enginu DataFusion.
 
 ## Související
 - [[internet-of-things]]

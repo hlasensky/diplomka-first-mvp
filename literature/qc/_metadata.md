@@ -1,21 +1,17 @@
 ---
 type: qc
-generated: 2026-12-01
+generated: 2026-12-03
 ---
 
 > Generováno `literature/tools/litqc.py`, needitovat ručně.
 
 # Metadata: Zotero × Crossref × Semantic Scholar/OpenAlex
 
-**QC: PASS s varováními** – 0 chyb, 1 varování
-
-| úroveň | kód | nález |
-|---|---|---|
-| WARN | META_NO_DOI | knaflicStorytellingDataData2015: chybí DOI, Semantic Scholar uvádí 10.5860/choice.197388 ( 2015) |
+**QC: PASS** – 0 chyb, 0 varování
 
 ### Záznamy
 
 | citekey | rok | venue | stránky | DOI | ověřeno v |
 |---|---|---|---|---|---|
-| knaflicStorytellingDataData2015 | 2015 | – | – | – | Semantic Scholar |
+| lambApacheArrowDataFusion2024 | 2024 | Companion of the 2024 {{International Co | 5-17 | 10.1145/3626246.3653368 | Crossref, Semantic Scholar |
 

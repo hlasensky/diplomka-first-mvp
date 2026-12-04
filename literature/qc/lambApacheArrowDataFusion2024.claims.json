@@ -1,0 +1,50 @@
+{
+  "citekey": "lambApacheArrowDataFusion2024",
+  "claims": {
+    "C1": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Apache Arrow DataFusion[25] is a fast, embeddable, and extensible query engine written in Rust[76] that uses Apache Arrow[24] as its memory model."
+        },
+        {
+          "page": 1,
+          "quote": "We then enumerate its features, optimizations, architecture and extension APIs to illustrate the breadth of requirements of modern OLAP engines"
+        },
+        {
+          "page": 1,
+          "quote": "we demonstrate open standards and extensible design do not preclude state-of-the-art performance using a series of experimental comparisons to DuckDB[66]."
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "7fb761816c29"
+    },
+    "C2": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Tailored database systems for domain-specific use cases such as time series databases (e.g. InfluxDB 3.0 [41] and Coralogix [13])"
+        },
+        {
+          "page": 3,
+          "quote": "Execution run-times for specialized query front-ends, such as Comet for Apache Spark (Section 3.1), or Seafowl [69] for PostgreSQL [62] the Vega visualization language [55], and the InfluxQL [40] time series query language."
+        },
+        {
+          "page": 3,
+          "quote": "which use DataFusion’s SQL parser, planner, and plan representation to analyze SQL queries."
+        },
+        {
+          "page": 3,
+          "quote": "Similarly, database systems evolved from tightly integrated systems directly managing hardware and software (Oracle [16], SQL Server [15], DB2 [14]) to fully modular designs sharing the same DataFusion backend (InfluxDB 3.0, GreptimeDB, and Coralogix)."
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "ac732dbc2199"
+    }
+  },
+  "stamped": "2026-12-03"
+}
