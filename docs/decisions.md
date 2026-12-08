@@ -302,3 +302,26 @@ Upřesňuje bod 4 záznamu 2026-11-21 („diagramy PlantUML / Graphviz“).
 4. **Ověřeno srovnáním na diagramu architektury (obrázek v sekci 6.1):** Graphviz skládal vrstvy do „schodů“ (~40 cm šířky, po zmenšení nečitelné), pořadí kroků se nepodařilo udržet ani neviditelnými hranami a pevnými řadami a Latin Modern z TeX Live přes Pango nenačetl (náhradní Liberation). TikZ verze: vrstvy pod sebou, 14,4 cm, stejné písmo jako práce. Nevýhoda TikZ: úpravy ručně v souřadnicích.
 5. V `thesis/.gitignore` jsou výstupy překladu LaTeXu (i ve `figures-src/`) a PDF ze `figures-src/` – do gitu jde jen zdroj a hotový obrázek v `obrazky-figures/`.
 
+
+## 2026-12-08 – graf agenta v4 a grafy v odpovědi
+
+Upřesňuje záznamy 2026-11-21 (knihovna pro grafy) a 2026-12-01 (body 7 a 8). Graf agenta: `docs/proposed_graph_v4.dot`.
+
+1. **`docs/proposed_graph_v4.dot` je výchozí návrh agenta.** Obrázky do práce (`thesis/figures-src/agent-*.tex`) a text sekce Návrh agenta z něj vycházejí. Smí zjednodušovat, ale nepřidávají kroky, které v4 nemá. Změna návrhu nejdřív ve v4.
+2. **Model vyplňuje dotaz v samostatném kroku `fill_query`.** Podle záměru vyplní strukturovaný dotaz, nebo zvolí 1–3 operátory, a to schématem s výčty ze sémantické vrstvy. `build_query` / `apply_operator` (engine) z výstupu sestaví dotaz. Opravy po kontrole dotazu i po chybě operátoru se vracejí do `fill_query`.
+3. **Hledání hodnot filtrů patří do kontroly dotazu.** Hodnota mimo doménu se vyhledá sémanticky (embeddingy a synonyma z glosáře). Jedna jasná shoda se doplní implicitně, víc kandidátů je nejednoznačnost, žádná shoda vede k blokujícímu doptání. Samostatná cesta `complex_query` → `embedding_lookup` → `improve_prompt` odpadá.
+4. **Eskalace začíná i chybou „nelze vyjádřit strukturovaným dotazem“** po vyčerpání oprav, nejen chybou plánu (`PlanningError`).
+5. **Akce v rozhraní jdou bez modelu.** Klik v grafu, návrh, volba alternativy a vysvětlení upozornění vedou rovnou na operátor nebo krok grafu. Krok z historie nastaví aktuální krok relace.
+6. **Upozornění se v odpovědi oznámí zvlášť od odpovědi.** Vysvětlení (smyčka vyšetřování) se spustí samo jen u záměru vysvětlení, jinak až na klik „vysvětlit“ (text 6.4: „nabídne vysvětlení“; VOOL: další insighty na vyžádání).
+7. **Kontrola čísel v odpovědi:** nejvýš 3 opravy formulace, potom se vypustí věty s čísly, která neodpovídají žádnému tvrzení.
+8. **Grafy v odpovědi** (mění 2026-11-21 „specifikace grafu vzniká deterministicky, ne od LLM“):
+   - čísla v grafu jsou vždy z výsledku dotazu, data do specifikace vkládá kód, statistiky (kvantily, regrese, očekávaný rozsah) počítá engine, ne transformace grafu;
+   - výchozí graf je šablona v kódu podle druhu analýzy (operátor nebo nástroj enginu), jinak podle typu dimenze a míry;
+   - model smí napsat omezenou podmnožinu Vega-Lite (značka, kódování s poli a typy z výsledku a sémantické vrstvy, skládání, škála, titulek), a to jen při požadavku uživatele na graf, nebo když šablona chybí;
+   - validátor: vynucená pravidla (schéma, pole, typy, žádné výpočetní transformace, zakázané typy dvě osy Y a koláč → povolená náhrada) a doporučení (sloupce od nuly, čas na ose x, nejvýš ~7 barev, rozdíl dvou řad zvlášť); nejvýš 2 opravy, pak šablona;
+   - požadavek uživatele na graf je změna zobrazení nad stejným výsledkem; když potřebuje jiná data, jde jako úprava dotazu; volba se ukládá do relace;
+   - opora: LIDA (Dibia 2023, C4, C5: bez souhrnu dat přes 95 % chybných grafů, doporučuje generovat jen parametry pro kompilátor gramatiky), Vega-Lite (Satyanarayan et al. 2017), DataTone (Gao et al. 2015), Shen et al. 2023; vše candidate.
+   - Analýza (požadavky na vizualizaci) upravena: model smí nejvýš navrhnout vizuální kódování, platforma ho ověří.
+9. **Obrázky do práce kreslit v TikZ, i grafy toků a stavů** (mění bod 2 záznamu 2026-12-03). Graphviz zůstává pro pracovní grafy v `docs/`. Důvod: u grafu agenta se v Graphvizu znovu nepodařilo udržet šířku a písmo (viz bod 4 téhož záznamu).
+
+**Otevřené:** přesný výčet statistických operátorů (např. rozdělení, sezónní rozklad); propsat bod 8 (šablona nebo kódování od modelu s validátorem, požadavek uživatele na graf) do obrázků agenta v práci a do věty v 6.1 „Graf vzniká ze stejného výsledku bez účasti modelu“.

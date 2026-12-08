@@ -35,6 +35,12 @@
 //     result? forbidden types such as dual y-axis or pie -> allowed alternative) -> chart_spec on the same
 //     result, no new query; needs other data -> navigate; preferences kept in the session; UI chart controls
 //     go straight to chart_spec (2026-12-08)
+//   - LLM may write the chart's visual encoding (2026-12-08, replaces the enum-only fill_chart_request): when the
+//     user asks for a chart or no template fits, fill_chart_encoding writes a restricted Vega-Lite subset (mark,
+//     encodings with fields/types from the result and semantic layer, composition, scale, title; no data, no
+//     computing transforms); validate_chart enforces rules (schema, fields, types, no computing transforms,
+//     forbidden types -> alternative) and checks recommendations; <= 2 repairs, then the template;
+//     assemble_chart (code) injects the data from the Result, highlights and claim links
 // Render: dot -Tsvg docs/proposed_graph_v4.dot -o docs/proposed_graph_v4.svg
 //         dot -Tpng -Gdpi=110 docs/proposed_graph_v4.dot -o docs/proposed_graph_v4.png
 digraph proposed_v4 {
@@ -71,9 +77,8 @@ digraph proposed_v4 {
 
     subgraph cluster_chartreq {
         label="chart request  (same result, no new query)"; style="rounded,dashed"; color="#7C3AED"; fontsize=10;
-        fill_chart_request  [label="fill_chart_request\nLLM fills from enums: type | scale |\nstack | facet by | highlight member", fillcolor="#FED7AA"];
-        check_chart_request [label="check_chart_request\nfits the result shape?\nforbidden (dual y-axis, pie) -> allowed\nalternative, stated in the answer", fillcolor="#BBF7D0"];
-        chart_out           [label="-> chart_spec\n(preferences saved in session)", style="rounded,dashed", fillcolor="white", fontsize=9];
+        check_chart_request [label="check_chart_request\nis the current result enough\nfor the requested chart?", fillcolor="#BBF7D0"];
+        chart_out           [label="-> fill_chart_encoding\n(user request, preferences saved in session)", style="rounded,dashed", fillcolor="white", fontsize=9];
         chart_nav           [label="-> fill_query\n(other data needed: navigate)", style="rounded,dashed", fillcolor="white", fontsize=9];
     }
 
@@ -110,7 +115,13 @@ digraph proposed_v4 {
     build_claims [label="build_claims\nResult + insights -> Claims, numbers filled by code\n+ source: engine | free_sql | native\n+ assumptions (non-blocking clarification)\nanswer claims and alert claims kept apart", fillcolor="#BBF7D0"];
     narrate      [label="narrate\nanswer text from claims only;\nalerts as a separate block", fillcolor="#FED7AA"];
     claim_check  [label="claim_check\nevery number matches a claim", fillcolor="#BBF7D0"];
-    chart_spec   [label="chart_spec  (no LLM)\nVega-Lite template by analysis type\n(operator / engine tool; else dimension / measure type)\n+ user chart preferences from the session;\nhighlighted anomaly + expected range,\neach claim linked to its chart marks;\nstatistics come from the engine, not chart transforms", fillcolor="#BBF7D0"];
+    subgraph cluster_chart {
+        label="chart  (numbers always from the Result)"; style="rounded"; color="#16A34A"; fontsize=10;
+        chart_spec   [label="chart_spec  (no LLM)\ntemplate by analysis type\n(operator / engine tool; else dimension / measure type)\n+ user chart preferences from the session", fillcolor="#BBF7D0"];
+        fill_chart_encoding [label="fill_chart_encoding\nLLM writes restricted Vega-Lite: mark, encodings\n(fields / types from Result + semantic layer),\ncomposition, scale, title;\nno data, no computing transforms", fillcolor="#FED7AA"];
+        validate_chart [label="validate_chart\nenforced: schema, fields in Result, data types,\nno computing transforms, forbidden types\n(dual y-axis, pie) -> allowed alternative\nrecommendations: bars from zero, time on x,\n<= 7 colours, difference of two series apart", fillcolor="#BBF7D0"];
+        assemble_chart [label="assemble_chart  (no LLM)\ninject data from Result,\nhighlighted anomaly + expected range,\neach claim linked to its chart marks;\nstatistics come from the engine", fillcolor="#BBF7D0"];
+    }
     chart_ui     [label="from ui_event: chart controls\n(type, scale)", style="rounded,dashed", fillcolor="white", fontsize=9];
     suggest_next [label="suggest_next\nfollow-up operators as options\n(also from chart interaction,\nalternatives of non-blocking defaults,\n\"explain\" button for each alert)", fillcolor="#FED7AA"];
 
@@ -142,10 +153,9 @@ digraph proposed_v4 {
 
     // ---------- main path (ladder steps 1-2) ----------
     classify_intent -> fill_query;
-    classify_intent -> fill_chart_request [label="chart"];
-    fill_chart_request -> check_chart_request;
-    check_chart_request -> chart_out [label="fits | alternative"];
-    check_chart_request -> chart_nav [label="other data", style=dashed];
+    classify_intent -> check_chart_request [label="chart"];
+    check_chart_request -> chart_out [label="yes"];
+    check_chart_request -> chart_nav [label="no: other data", style=dashed];
     fill_query -> build_query [label="engage"];
     fill_query -> apply_operator [label="navigate\n(1-3 operators)"];
     build_query -> check_query;
@@ -198,7 +208,13 @@ digraph proposed_v4 {
     narrate -> claim_check [weight=10];
     claim_check:e -> narrate:e [label="mismatch\n(<= 3 repairs)", style=dashed, color="#DC2626", fontcolor="#DC2626", constraint=false];
     claim_check -> chart_spec [label="ok | after 3 repairs: drop sentences\nwith numbers matching no claim", weight=10];
-    chart_spec -> suggest_next [weight=10];
+    chart_spec -> assemble_chart [label="template fits,\nno user request", weight=10];
+    chart_spec -> fill_chart_encoding [label="user request |\nno template"];
+    fill_chart_encoding -> validate_chart;
+    fill_chart_encoding -> validate_chart [dir=back, label="repair (<= 2)", style=dashed, color="#DC2626", fontcolor="#DC2626"];
+    validate_chart -> assemble_chart [label="ok | alternative"];
+    validate_chart -> assemble_chart [label="after repairs:\ntemplate", style=dashed];
+    assemble_chart -> suggest_next [weight=10];
     chart_ui -> chart_spec [style=dashed];
     suggest_next -> end [weight=10];
 }
