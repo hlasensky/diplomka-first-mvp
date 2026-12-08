@@ -7,11 +7,10 @@ generated: 2026-12-08
 
 # Seznam literatury × Zotero × vault
 
-**QC: PASS s varováními** – 0 chyb, 4 varování
+**QC: PASS s varováními** – 0 chyb, 3 varování
 
 | úroveň | kód | nález |
 |---|---|---|
-| WARN | NOT_IN_PLAN | dibiaLIDAToolAutomatic2023: je v Zoteru, ale ne v seznamu (vyřazeno? jinak doplň do seznamu DOI) |
 | WARN | NOT_IN_PLAN | ollamaToolsModels: je v Zoteru, ale ne v seznamu (vyřazeno? jinak doplň do seznamu DOI) |
 | WARN | NOT_IN_PLAN | openrouterAutoRouter: je v Zoteru, ale ne v seznamu (vyřazeno? jinak doplň do seznamu DOI) |
 | WARN | NOT_IN_PLAN | openrouterProviderRouting: je v Zoteru, ale ne v seznamu (vyřazeno? jinak doplň do seznamu DOI) |
@@ -21,7 +20,7 @@ generated: 2026-12-08
 | úroveň | položek | v Zoteru | poznámka | čteno víc než abstrakt | čteno celé | ověřeno |
 |---|---|---|---|---|---|---|
 | 1 povinné | 25 | 24 | 24 | 5 | 1 | 5 |
-| 2 důležité | 63 | 24 | 24 | 1 | 0 | 2 |
+| 2 důležité | 63 | 25 | 25 | 1 | 0 | 2 |
 | 3 doplňkové | 26 | 10 | 10 | 0 | 0 | 0 |
 | nástroje a data | 29 | 20 | 20 | 1 | 0 | 1 |
 
@@ -90,7 +89,7 @@ generated: 2026-12-08
 | 54 | Schick, T. et al. — Toolformer: Language Models Can Teach Themselves to Use Tools NeurIPS … | – | chybí v Zoteru |
 | 55 | Sahoo, P. et al. — A Systematic Survey of Prompt Engineering in Large Language Models arXi… | – | chybí v Zoteru |
 | 56 | Frantar, E. et al. — GPTQ: Accurate Post-Training Quantization for Generative Pre-trained … | – | chybí v Zoteru |
-| 57 | LIDA — automatická generace vizualizací pomocí LLM ACL 2023 (demo) https://aclanthology.or… | – | chybí v Zoteru |
+| 57 | LIDA — automatická generace vizualizací pomocí LLM ACL 2023 (demo) DOI: https://doi.org/10… | [[dibiaLIDAToolAutomatic2023]] | candidate · čteno: ne · QC PASS s varováními |
 | 58 | Shi, D. et al. — Calliope: Automatic Generation of Visual Data Stories IEEE TVCG 27(2), 20… | – | chybí v Zoteru |
 | 59 | Ji, Z. et al. — Survey of Hallucination in Natural Language Generation ACM Computing Surve… | – | chybí v Zoteru |
 | 60 | Natural Language Interfaces for Databases with Deep Learning Springer, 2026 https://link.s… | – | chybí v Zoteru |

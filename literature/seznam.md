@@ -103,7 +103,7 @@ Agenti a prompting
 Lokální a cloudové modely
 56. Frantar, E. et al. — GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers ICLR 2023 arXiv: https://arxiv.org/abs/2210.17323 Kvantizace = hlavní důvod, proč lokální modely běží na spotřebitelském HW. Potřebuješ pro zdůvodnění výběru lokálních modelů a interpretaci rozdílů v kvalitě analýzy.
 Generování textu a vizualizací nad daty
-57. LIDA — automatická generace vizualizací pomocí LLM ACL 2023 (demo) https://aclanthology.org/2023.acl-demo.11.pdf Krátký demo paper, přečteš za 20 minut.
+57. LIDA — automatická generace vizualizací pomocí LLM ACL 2023 (demo) DOI: https://doi.org/10.18653/v1/2023.acl-demo.11 https://aclanthology.org/2023.acl-demo.11.pdf Krátký demo paper, přečteš za 20 minut.
 58. Shi, D. et al. — Calliope: Automatic Generation of Visual Data Stories IEEE TVCG 27(2), 2021 ⚠ https://doi.org/10.1109/TVCG.2020.3030403 — ověřit
 59. Ji, Z. et al. — Survey of Hallucination in Natural Language Generation ACM Computing Surveys 55(12), 2023 Volný preprint: https://arxiv.org/abs/2202.03629 Rámec pro tvrzení o věrnosti generovaných vysvětlení.
 Konverzační OLAP — doplňkové
