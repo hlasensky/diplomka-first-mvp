@@ -1,0 +1,122 @@
+{
+  "citekey": "dibiaLIDAToolAutomatic2023",
+  "claims": {
+    "C1": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "A SUMMARIZER that converts data into a rich but compact natural language summary, a GOAL EXPLORER that enumerates visualization goals given the data"
+        },
+        {
+          "page": 1,
+          "quote": "that generates, refines, executes and filters visualization code and an INFOGRAPHER module that yields data-faithful stylized graphics using"
+        },
+        {
+          "page": 2,
+          "quote": "This work primarily utilizes the OpenAI gpt-3.5-turbo-x line of models for text and code generation."
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "b9e6662003c9"
+    },
+    "C2": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "However, they can suffer from hallucination e.g., generating text that is not grounded in training data"
+        },
+        {
+          "page": 5,
+          "quote": "One way to address this is to augment (Mialon et al., 2023) the LLM with grounding context."
+        },
+        {
+          "page": 5,
+          "quote": "general statistics (min, max, # unique values) and a random non-null list of n samples for each column."
+        },
+        {
+          "page": 5,
+          "quote": "We find that requiring the LLM to produce a rationale leads to more semantically meaningful goals."
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "95e626a866d3"
+    },
+    "C3": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "python scaffolds support grammars such as Matplotlib, GGPlot, Plotly, Altair, Seaborn, and Bokeh."
+        },
+        {
+          "page": 5,
+          "quote": "An LLM (applied in fill-in-the-middle mode (Bavarian et al., 2022)) is then used to generate n candidate visualization code specifications."
+        },
+        {
+          "page": 5,
+          "quote": "generates a large sample for n with high temperature, discard candidates that do not compile."
+        },
+        {
+          "page": 5,
+          "quote": "Note that the last two approaches are computationally expensive (require multiple forward passes through an LLM) and are not suitable for real time applications."
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "1cdb1737df46"
+    },
+    "C4": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "Visualization error rate is computed as the percentage of generated visualizations that result in code compilation errors."
+        },
+        {
+          "page": 7,
+          "quote": "Our initial benchmark is based on 57 datasets sourced from the vega datasets repository"
+        },
+        {
+          "page": 7,
+          "quote": "Overall, we find that LIDA is able to generate visualizations with a low error rate (VER = 3.5%)."
+        },
+        {
+          "page": 12,
+          "quote": "which then generates a score between 1-10 for each dimension. The final SEVQ score is the average of the 6 scores."
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "712ecc588d60"
+    },
+    "C5": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 8,
+          "quote": "For visualization grammars not well represented in these datasets (e.g., tools like Tableau, PowerBI, etc., that have graphical user interfaces as opposed to code representations), the performance of LIDA may be limited"
+        },
+        {
+          "page": 8,
+          "quote": "the current setup includes a code execution step which is valuable for verification but increases deployment complexity (requires a sandbox)."
+        },
+        {
+          "page": 8,
+          "quote": "design vulnerability mitigation approaches such as limiting program scope or generating only input parameters for visualization grammar compilers."
+        },
+        {
+          "page": 8,
+          "quote": "there is a need for further research in explaining system behavior (conditions when they are needed) and providing actionable feedback to the user."
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "921fc4ddb092"
+    }
+  },
+  "stamped": "2026-12-08"
+}

@@ -1,0 +1,126 @@
+{
+  "citekey": "satyanarayanVegaLiteGrammarInteractive2017",
+  "claims": {
+    "C1": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Vega-Lite combines a traditional grammar of graphics, providing visual encoding rules and a composition algebra for layered and multi-view displays, with a novel grammar of interaction"
+        },
+        {
+          "page": 2,
+          "quote": "hence the expressive gamut of Vega-Lite is a strict subset of that of Vega. As we will later demonstrate, Vega-Lite sacrifices some expressiveness for dramatic gains in the conciseness and clarity of specification"
+        },
+        {
+          "page": 7,
+          "quote": "the compiler generates the output Vega specification in four phases: parse ingests and disambiguates the Vega-Lite specification; build creates the necessary internal representations to map between Vega-Lite and Vega primitives"
+        },
+        {
+          "page": 7,
+          "quote": "It does so primarily by applying rules crafted to produce perceptually effective visualizations. For example, if the color channel is mapped to an nominal field"
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "50e1f281f567"
+    },
+    "C2": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Formally, a unit view consists of a four-tuple: unit := (data, transforms, mark-type, encodings) The data definition identifies a data source, a relational table consisting of records (rows) with named attributes (columns)"
+        },
+        {
+          "page": 3,
+          "quote": "Formally, an encoding is a seven-tuple: encoding := (channel, field, data-type, value, functions, scale, guide)"
+        },
+        {
+          "page": 3,
+          "quote": "If not specified, Vega-Lite will automatically populate default properties based on the channel and data-type"
+        },
+        {
+          "page": 3,
+          "quote": "quantitative color encodings use a singlehue luminance ramp, while nominal color encodings use a categorical palette with varied hues"
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "0bd3e61c3230"
+    },
+    "C3": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "To create a layered view, we produce shared scales (if their types match) and merge guides by default"
+        },
+        {
+          "page": 4,
+          "quote": "If aligned spatial channels have matching data fields (e.g., the y channels in an hconcat use the same field), a shared scale and axis are used"
+        },
+        {
+          "page": 4,
+          "quote": "However, for ordinal scales we generate independent scales by default to avoid unnecessary inclusion of empty categories"
+        },
+        {
+          "page": 4,
+          "quote": "Composition operators can be combined to create more complex nested views or dashboards, with the output of one operator serving as input to a subsequent operator"
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "059ad42f1e92"
+    },
+    "C4": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "The selection type determines how many backing values are stored, and how the predicate function uses them to determine the set of selected points. Supported types include a single point, a list of points, or an interval of points"
+        },
+        {
+          "page": 5,
+          "quote": "We identify the following transforms as a minimal set to support both common and custom interaction techniques"
+        },
+        {
+          "page": 6,
+          "quote": "In all three cases, selections can be composed using logical OR, AND, and NOT operators"
+        },
+        {
+          "page": 6,
+          "quote": "Several strategies exist for resolving this ambiguity. By default, a single selection is created across all views"
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "29005b5ce890"
+    },
+    "C5": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Common methods require typically 1-2 lines of code, and design variations can be explored by systematically enumerating defined properties"
+        },
+        {
+          "page": 7,
+          "quote": "The taxonomy identifies seven categories of techniques: select, to mark items of interest; explore to examine subsets of the data"
+        },
+        {
+          "page": 8,
+          "quote": "These specifications are an order of magnitude more concise than their Vega counterparts"
+        },
+        {
+          "page": 9,
+          "quote": "components that are determined at compile-time cannot be interactively manipulated. For example, a selection cannot specify alternate fields to bin or aggregate over"
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "4dcd0a91fae6"
+    }
+  },
+  "stamped": "2026-12-08"
+}

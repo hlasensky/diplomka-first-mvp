@@ -7,6 +7,7 @@ Návrh a iterativní ladění vstupu (promptu) generativního modelu tak, aby d�
 
 ## Sources
 - [[schulhoffPromptReportSystematic2025]] — C2, C3, C5: definice promptu, šablony, techniky promptování, prompt engineeringu a řetězení promptů, složky promptu; C6: 58 textových technik v 6 kategoriích; C7: answer engineering (prostor, tvar, extraktor odpovědi).
+- [[dibiaLIDAToolAutomatic2023]] — C2, C3: zdůvodnění v promptu pro cíle, fill-in-the-middle v šablonách kódu.
 
 ## Související
 - [[structured-output]]

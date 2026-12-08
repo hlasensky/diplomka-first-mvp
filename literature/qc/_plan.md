@@ -1,16 +1,17 @@
 ---
 type: qc
-generated: 2026-12-03
+generated: 2026-12-08
 ---
 
 > Generováno `literature/tools/litqc.py`, needitovat ručně.
 
 # Seznam literatury × Zotero × vault
 
-**QC: PASS s varováními** – 0 chyb, 3 varování
+**QC: PASS s varováními** – 0 chyb, 4 varování
 
 | úroveň | kód | nález |
 |---|---|---|
+| WARN | NOT_IN_PLAN | dibiaLIDAToolAutomatic2023: je v Zoteru, ale ne v seznamu (vyřazeno? jinak doplň do seznamu DOI) |
 | WARN | NOT_IN_PLAN | ollamaToolsModels: je v Zoteru, ale ne v seznamu (vyřazeno? jinak doplň do seznamu DOI) |
 | WARN | NOT_IN_PLAN | openrouterAutoRouter: je v Zoteru, ale ne v seznamu (vyřazeno? jinak doplň do seznamu DOI) |
 | WARN | NOT_IN_PLAN | openrouterProviderRouting: je v Zoteru, ale ne v seznamu (vyřazeno? jinak doplň do seznamu DOI) |
@@ -20,8 +21,8 @@ generated: 2026-12-03
 | úroveň | položek | v Zoteru | poznámka | čteno víc než abstrakt | čteno celé | ověřeno |
 |---|---|---|---|---|---|---|
 | 1 povinné | 25 | 24 | 24 | 5 | 1 | 5 |
-| 2 důležité | 63 | 22 | 22 | 1 | 0 | 2 |
-| 3 doplňkové | 26 | 9 | 9 | 0 | 0 | 0 |
+| 2 důležité | 63 | 24 | 24 | 1 | 0 | 2 |
+| 3 doplňkové | 26 | 10 | 10 | 0 | 0 | 0 |
 | nástroje a data | 29 | 20 | 20 | 1 | 0 | 1 |
 
 ### Úroveň 1 povinné (25)
@@ -116,11 +117,11 @@ generated: 2026-12-03
 | 119 | Cleveland, W. S., McGill, M. E., McGill, R. — The Shape Parameter of a Two-Variable Graph … | – | chybí v Zoteru |
 | 120 | Nielsen, J., Molich, R. — Heuristic Evaluation of User Interfaces [NOVÉ, 13. 11. 2026] Pro… | – | chybí v Zoteru |
 | 121 | Miller, T. — Explanation in Artificial Intelligence: Insights from the Social Sciences [NO… | [[millerExplanationArtificialIntelligence2019]] | candidate · čteno: ne · QC PASS s varováními |
-| 122 | Satyanarayan, A., Moritz, D., Wongsuphasawat, K., Heer, J. — Vega-Lite: A Grammar of Inter… | – | chybí v Zoteru |
+| 122 | Satyanarayan, A., Moritz, D., Wongsuphasawat, K., Heer, J. — Vega-Lite: A Grammar of Inter… | [[satyanarayanVegaLiteGrammarInteractive2017]] | candidate · čteno: ne · QC PASS |
 | 123 | Segel, E., Heer, J. — Narrative Visualization: Telling Stories with Data [NOVÉ, 25. 11. 20… | [[segelNarrativeVisualizationTelling2010]] | candidate · čteno: ne · QC PASS |
 | 124 | Hullman, J., Diakopoulos, N. — Visualization Rhetoric: Framing Effects in Narrative Visual… | [[hullmanVisualizationRhetoricFraming2011]] | candidate · čteno: ne · QC PASS s varováními |
 | 125 | Horvitz, E. — Principles of Mixed-Initiative User Interfaces [NOVÉ, 1. 12. 2026] Proceedin… | – | chybí v Zoteru |
-| 126 | Gao, T., Dontcheva, M., Adar, E., Liu, Z., Karahalios, K. — DataTone: Managing Ambiguity i… | – | chybí v Zoteru |
+| 126 | Gao, T., Dontcheva, M., Adar, E., Liu, Z., Karahalios, K. — DataTone: Managing Ambiguity i… | [[gaoDataToneManagingAmbiguity2015]] | candidate · čteno: ne · QC PASS s varováními |
 
 ### Úroveň 3 doplňkové (26)
 
@@ -135,7 +136,7 @@ generated: 2026-12-03
 | 73 | Spider — benchmark pro cross-domain Text-to-SQL EMNLP 2018 https://aclanthology.org/D18-14… | – | chybí v Zoteru |
 | 74 | Wang, L. et al. — A Survey on Large Language Model based Autonomous Agents Frontiers of Co… | – | chybí v Zoteru |
 | 75 | Wang, Y. et al. — DataShot: Automatic Generation of Fact Sheets from Tabular Data IEEE TVC… | – | chybí v Zoteru |
-| 76 | Shen, L. et al. — Towards Natural Language Interfaces for Data Visualization: A Survey IEE… | – | chybí v Zoteru |
+| 76 | Shen, L. et al. — Towards Natural Language Interfaces for Data Visualization: A Survey IEE… | [[shenNaturalLanguageInterfaces2023]] | candidate · čteno: ne · QC PASS |
 | 77 | Gao, Y. et al. — Retrieval-Augmented Generation for Large Language Models: A Survey arXiv … | – | chybí v Zoteru |
 | 78 | Wohlin, C. — Guidelines for Snowballing in Systematic Literature Studies and a Replication… | – | chybí v Zoteru |
 | 79 | Bhagwan, R. et al. — Adtributor: Revenue Debugging in Advertising Systems USENIX NSDI 2014… | – | chybí v Zoteru |

@@ -1,0 +1,54 @@
+{
+  "citekey": "shenNaturalLanguageInterfaces2023",
+  "claims": {
+    "C1": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "The following seven stages are used: query interpretation, data transformation, visual mapping, view transformation, human interaction, dialogue management, and presentation."
+        },
+        {
+          "page": 3,
+          "quote": "On this basis, we proceeded to a comprehensive analysis of the 57 papers to systematically understand the main research trends."
+        },
+        {
+          "page": 3,
+          "quote": "However, in the context of our survey, this stage is rarely involved in V-NLI."
+        },
+        {
+          "page": 4,
+          "quote": "A single utterance can cover multiple stages (e.g., data transformation, visual mapping, and human interaction), and users can iterate over any of these stages."
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "d6809e7675ad"
+    },
+    "C2": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "designing and implementing V-NLIs is challenging due to the ambiguous and underspecified nature of human language, the complexity of maintaining context in a conversational flow, and the lack of discoverability"
+        },
+        {
+          "page": 7,
+          "quote": "Presenting defaults in the interface by inferring the underspecified utterances can be an effective option to address this issue. However, the area has received relatively little attention"
+        },
+        {
+          "page": 10,
+          "quote": "One is to generate appropriate defaults by inferencing underspecified natural language utterances, discussed in Section 4.4. The other is to return the decision right to users through ambiguity widgets."
+        },
+        {
+          "page": 10,
+          "quote": "Datatone [63] first integrates ambiguity widgets and presents a mixed-initiative approach to manage ambiguity in the user query."
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "5c8618107fe6"
+    }
+  },
+  "stamped": "2026-12-08"
+}

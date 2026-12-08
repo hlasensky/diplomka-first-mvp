@@ -1,0 +1,138 @@
+{
+  "citekey": "gaoDataToneManagingAmbiguity2015",
+  "claims": {
+    "C1": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "While DataTone ranks the generated visualizations and returns the highest ranked one to the"
+        },
+        {
+          "page": 2,
+          "quote": "it internally preserves multiple potential interpretations of a query and supports interactive ambiguity resolution through a combination of algorithms, direct manipulation, and natural language"
+        },
+        {
+          "page": 4,
+          "quote": "In each translation step from natural language to DSP/SQL and to VSP, ambiguity–whether created by the enduser’s loose specification or the NLP system’s “confusion”– is explicitly captured."
+        },
+        {
+          "page": 5,
+          "quote": "DSPs contains: Attributes, Values, Filters, Aggregates, Order, Measure Attributes, and Dimension Attributes."
+        },
+        {
+          "page": 6,
+          "quote": "For each DSP created by DataTone, we generate one database query (e.g., SQL)."
+        },
+        {
+          "page": 7,
+          "quote": "Visual specifications (VSPs) in DataTone build on the grammar of graphics [36]."
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "31b4eab35d37"
+    },
+    "C2": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "three ambiguous database attributes in the original input text, each having two possible column matches, would result in eight or more DSPs."
+        },
+        {
+          "page": 7,
+          "quote": "We describe six points of ambiguity. For each, we describe the specific implementation choices we used to resolve–as much as possible–the ambiguity before it is presented to the end-user."
+        },
+        {
+          "page": 8,
+          "quote": "if the end user specifies “unemployment under 5%”, we know that only unemployment rate is a viable match"
+        },
+        {
+          "page": 8,
+          "quote": "If the number is high (i.e., high entropy), we treat the column as a measure (we have found 0.7 is a good threshold)."
+        },
+        {
+          "page": 9,
+          "quote": "Color, shape, and size are common variables in a visualization. In the current prototype DataTone only supports color encoding."
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "d8ca0814ac18"
+    },
+    "C3": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "As the user manipulates each widget, the remaining widgets dynamically adapt to eliminate impossible or unlikely choices."
+        },
+        {
+          "page": 9,
+          "quote": "Instead, DataTone retains ambiguity more directly by simply storing decision points."
+        },
+        {
+          "page": 9,
+          "quote": "DataTone manifests decision points in the UI through various selection widgets (e.g., drop-downs, lists, etc.) that are generated dynamically and “just-in-time.”"
+        },
+        {
+          "page": 9,
+          "quote": "When a selection is made by the end-user (e.g., picking a visualization type), ambiguities that are no longer possible given the selection are eliminated from the interface."
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "6f7797bd78bb"
+    },
+    "C4": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "If the user corrects the visualization type to a stacked bar chart, the next query about revenue over time will result in a stacked bar chart."
+        },
+        {
+          "page": 9,
+          "quote": "DataTone preserves all explicit actions (direct-manipulation driven changes) as well as weaker implicit actions (we view not changing a decision as implicit agreement with DataTone)."
+        },
+        {
+          "page": 9,
+          "quote": "M is a constant (we use 0.5) for balancing the default ranking and ranking-by-past-preference."
+        },
+        {
+          "page": 9,
+          "quote": "When a query does not appear to have all the features necessary to generate a DSP, DataTone tests to see if the query “makes sense” as an extension to the previous query."
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "2f19e63ef1c9"
+    },
+    "C5": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "the participants reported that the availability of a correction interface eased their concern for the need to construct syntactically correct queries."
+        },
+        {
+          "page": 10,
+          "quote": "Subjects attempted significantly more facts with DataTone (5.56) than with Watson (2.38, p<0.01). Subjects correctly completed more facts with DataTone (5.43) than with Watson (2.00, p<0.01)."
+        },
+        {
+          "page": 10,
+          "quote": "The orders of the software and datasets were counterbalanced following a Latin-square study design."
+        },
+        {
+          "page": 11,
+          "quote": "were used on average six times, while visualization ambiguity widgets were used on average seven times. Only one user did not use any widgets."
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "13a788ae5626"
+    }
+  },
+  "stamped": "2026-12-08"
+}

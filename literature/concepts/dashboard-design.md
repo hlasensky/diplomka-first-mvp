@@ -7,6 +7,7 @@ Návrh dashboardu jako vizuálního rozhraní, které na omezené ploše sklád�
 
 ## Sources
 - [[bachDashboardDesignPatterns2023]] — C1–C2: 42 návrhových vzorů v 8 skupinách (obsah vs. kompozice) z korpusu 144 dashboardů; C3: šest žánrů (analytický 73 %, statický 21 %…); C4: model kompromisů abstrakce–plocha–stránky–interakce.
+- [[satyanarayanVegaLiteGrammarInteractive2017]] — C3: operátory skládání pohledů se vnořují do vícepohledových dashboardů.
 
 ## Související
 - [[time-series-visualization]]
