@@ -325,3 +325,12 @@ Upřesňuje záznamy 2026-11-21 (knihovna pro grafy) a 2026-12-01 (body 7 a 8). 
 9. **Obrázky do práce kreslit v TikZ, i grafy toků a stavů** (mění bod 2 záznamu 2026-12-03). Graphviz zůstává pro pracovní grafy v `docs/`. Důvod: u grafu agenta se v Graphvizu znovu nepodařilo udržet šířku a písmo (viz bod 4 téhož záznamu).
 
 **Otevřené:** přesný výčet statistických operátorů (např. rozdělení, sezónní rozklad); propsat bod 8 (šablona nebo kódování od modelu s validátorem, požadavek uživatele na graf) do obrázků agenta v práci a do věty v 6.1 „Graf vzniká ze stejného výsledku bez účasti modelu“.
+
+## 2026-12-10 – obrázky agenta v práci přímo z v4 (Graphviz)
+
+1. **Graf agenta v práci = abstrahovaná v4 + rozpis sekcí, v Graphvizu** (mění bod 9 záznamu 2026-12-08 pro graf agenta). Přehled `thesis/figures-src/agent-v4-prehled.dot`: každý rámeček z `docs/proposed_graph_v4.dot` sloučený do jednoho uzlu (Engine OLAP, Požadavek na graf, Blokující doptání, Eskalační žebřík, Insights, Graf), ostatní uzly zůstávají. Rozpis: `agent-v4-engine`, `-eskalace`, `-doptani`, `-pozadavek`, `-insights`, `-graf`. Důvod: TikZ zjednodušení se od v4 vzdalovala a nelíbila se; obrázky mají v4 odpovídat uzel po uzlu.
+2. **Popisky:** identifikátor uzlu z v4 (strojopis) + krátký český popis. Text práce se může odkazovat na názvy uzlů.
+3. **Skoky:** čárkované bílé uzly = okolí sekce nebo skok; barevná značka s písmenem jako ve v4 (A `classify_intent`, B `fill_chart_encoding`, C `update_session`, D `fill_query`, E `ask_user`, F `ui_event`).
+4. **Písmo a šířka:** Latin Modern přes `thesis/figures-src/fonts.conf` (název fontu `LMRoman10`/`LMMono10`, ne „LM Roman 10“), `pdfcrop` odřízne okraj; překlad `thesis/figures-src/agent-v4.sh`. Nejširší obrázek 551 pt, po zmenšení na `\textwidth` nejmenší písmo 6,65 pt. Tím padá problém s písmem z bodu 4 záznamu 2026-12-03.
+5. Ostatní obrázky (architektura, proaktivní hledání) zůstávají v TikZ. Při změně v4 upravit nejdřív v4, pak přehled a dotčenou sekci.
+6. **Úplná v4 v češtině:** `thesis/figures-src/agent-v4-cely.dot` (překlad v4 uzel po uzlu, kanonická zůstává anglická v `docs/`), v práci jako příloha A (`pril:agent-graf`). Na stránku se vejde jen zmenšená na písmo kolem 2 pt, čitelná je jen zvětšením v PDF; v textu slouží přehled a rozpis sekcí (6.5).
