@@ -41,11 +41,14 @@
 //     computing transforms); validate_chart enforces rules (schema, fields, types, no computing transforms,
 //     forbidden types -> alternative) and checks recommendations; <= 2 repairs, then the template;
 //     assemble_chart (code) injects the data from the Result, highlights and claim links
+//   - jump marks (2026-12-09): every dashed proxy node and its real node carry the same coloured
+//     shape + letter (A classify_intent, B fill_chart_encoding, C update_session, D fill_query, E ask_user,
+//     F ui_event); thesis figures use the same A/B/C
 // Render: dot -Tsvg docs/proposed_graph_v4.dot -o docs/proposed_graph_v4.svg
 //         dot -Tpng -Gdpi=110 docs/proposed_graph_v4.dot -o docs/proposed_graph_v4.png
 digraph proposed_v4 {
     graph [rankdir=TB, fontname="Helvetica", nodesep=0.7, ranksep=0.65, pad=0.5, newrank=true,
-           label=<<b>Proposed agent graph v4</b><br/><font point-size="11">fill = role: <font color="#C2410C">orange = LLM</font>, <font color="#15803D">green = deterministic engine</font>, grey = other</font>>,
+           label=<<b>Proposed agent graph v4</b><br/><font point-size="11">fill = role: <font color="#C2410C">orange = LLM</font>, <font color="#15803D">green = deterministic engine</font>, grey = other<br/>same coloured mark + letter = jump: dashed proxy node &lt;-&gt; real node</font>>,
            labelloc=t, fontsize=18];
     node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, margin="0.22,0.1",
            fillcolor="#E5E7EB", color="#9CA3AF", penwidth=1];
@@ -58,10 +61,10 @@ digraph proposed_v4 {
     end   [label="END",   shape=doublecircle, fillcolor="#111827", fontcolor="white", color="#111827", width=0.5];
 
     user_input;
-    ui_event [label="ui_event  (no LLM)\nchart click | follow-up suggestion |\nalternative of a default | history step |\nexplain an alert | chart controls"];
-    classify_intent [label="classify_intent\nmode: engage | navigate\nintent: describe | assess | explain | chart\ncontext: session.current.describe()", fillcolor="#FED7AA"];
+    ui_event [label=<<FONT COLOR="#8C564B" POINT-SIZE="15">▼</FONT><FONT COLOR="#8C564B"><B>F</B></FONT>  ui_event  (no LLM)<BR/>chart click | follow-up suggestion |<BR/>alternative of a default | history step |<BR/>explain an alert | chart controls>];
+    classify_intent [label=<<FONT COLOR="#0072B2" POINT-SIZE="15">●</FONT><FONT COLOR="#0072B2"><B>A</B></FONT>  classify_intent<BR/>mode: engage | navigate<BR/>intent: describe | assess | explain | chart<BR/>context: session.current.describe()>, fillcolor="#FED7AA"];
 
-    fill_query [label="fill_query\nengage: LLM fills CubeQuery\nnavigate: LLM picks 1-3 operators\nschema with enums from semantic layer\n(structured output)", fillcolor="#FED7AA"];
+    fill_query [label=<<FONT COLOR="#56B4E9" POINT-SIZE="15">◆</FONT><FONT COLOR="#56B4E9"><B>D</B></FONT>  fill_query<BR/>engage: LLM fills CubeQuery<BR/>navigate: LLM picks 1-3 operators<BR/>schema with enums from semantic layer<BR/>(structured output)>, fillcolor="#FED7AA"];
 
     subgraph cluster_engine {
         label="OLAP engine  (LLM fills CubeQuery / operator args only)"; style="rounded,filled"; fillcolor="#F0FDF4"; color="#16A34A"; fontsize=10;
@@ -71,22 +74,22 @@ digraph proposed_v4 {
         clarify_level  [label="issue routing\n(engine decides, not the LLM)", shape=diamond, fillcolor="#BBF7D0", fontsize=9];
         storage        [label="storage\n(backend per table in semantic layer)\nDuckDB: aggregates (hour+), context,\ncross-DB joins, ops a backend lacks\nInfluxDB 3: minute data (DataFusion SQL)", shape=cylinder, fillcolor="#F5F3FF", fontsize=9];
         run_query      [label="run_query\nplanner -> compiler (Ibis, dialect per backend)\n-> executor;  Result + Provenance\n(+ assumptions of non-blocking defaults)", fillcolor="#BBF7D0"];
-        update_session [label="update_session\npush step, state = navigate", fillcolor="#BBF7D0"];
-        history_in     [label="from ui_event: history step\n(set current step)", style="rounded,dashed", fillcolor="white", fontsize=9];
+        update_session [label=<<FONT COLOR="#555555" POINT-SIZE="15">▲</FONT><FONT COLOR="#555555"><B>C</B></FONT>  update_session<BR/>push step, state = navigate>, fillcolor="#BBF7D0"];
+        history_in     [label=<<FONT COLOR="#8C564B" POINT-SIZE="15">▼</FONT><FONT COLOR="#8C564B"><B>F</B></FONT>  from ui_event: history step<BR/>(set current step)>, style="rounded,dashed", fillcolor="white", fontsize=9];
     }
 
     subgraph cluster_chartreq {
         label="chart request  (same result, no new query)"; style="rounded,dashed"; color="#7C3AED"; fontsize=10;
         check_chart_request [label="check_chart_request\nis the current result enough\nfor the requested chart?", fillcolor="#BBF7D0"];
-        chart_out           [label="-> fill_chart_encoding\n(user request, preferences saved in session)", style="rounded,dashed", fillcolor="white", fontsize=9];
-        chart_nav           [label="-> fill_query\n(other data needed: navigate)", style="rounded,dashed", fillcolor="white", fontsize=9];
+        chart_out           [label=<<FONT COLOR="#CC79A7" POINT-SIZE="15">■</FONT><FONT COLOR="#CC79A7"><B>B</B></FONT>  -&gt; fill_chart_encoding<BR/>(user request, preferences saved in session)>, style="rounded,dashed", fillcolor="white", fontsize=9];
+        chart_nav           [label=<<FONT COLOR="#56B4E9" POINT-SIZE="15">◆</FONT><FONT COLOR="#56B4E9"><B>D</B></FONT>  -&gt; fill_query<BR/>(other data needed: navigate)>, style="rounded,dashed", fillcolor="white", fontsize=9];
     }
 
     subgraph cluster_ask {
         label="blocking clarification"; style="rounded,dashed"; color="#7C3AED"; fontsize=10;
-        ask_user   [label="ask_user  (interrupt)\nmissing required part | no value match |\nseveral members | several measures |\nforbidden aggregation |\nerror after repairs: what is possible\nLLM only words the question", fillcolor="#FED7AA"];
+        ask_user   [label=<<FONT COLOR="#7B3294" POINT-SIZE="15">★</FONT><FONT COLOR="#7B3294"><B>E</B></FONT>  ask_user  (interrupt)<BR/>missing required part | no value match |<BR/>several members | several measures |<BR/>forbidden aggregation |<BR/>error after repairs: what is possible<BR/>LLM only words the question>, fillcolor="#FED7AA"];
         resume     [label="resume  (same place)\ndoes the reply resolve the issue?", fillcolor="#BBF7D0"];
-        new_turn   [label="-> classify_intent\n(new question: drop interrupt, new turn)", style="rounded,dashed", fillcolor="white", fontsize=9];
+        new_turn   [label=<<FONT COLOR="#0072B2" POINT-SIZE="15">●</FONT><FONT COLOR="#0072B2"><B>A</B></FONT>  -&gt; classify_intent<BR/>(new question: drop interrupt, new turn)>, style="rounded,dashed", fillcolor="white", fontsize=9];
     }
 
     subgraph cluster_escalation {
@@ -97,14 +100,14 @@ digraph proposed_v4 {
         native_select [label="4. native_select\nsimple TSDB selection\n(measure, interval, tags)\n-> compute in engine / DuckDB", fillcolor="#FED7AA"];
         native_query  [label="5. run_native_query\nfree native query\n(strong models only)", fillcolor="#FED7AA"];
         native_guard  [label="native_guard\nread-only, time range required,\nrow + time limits, EXPLAIN / dry run;\nquery kept as provenance (source = native)", fillcolor="#BBF7D0"];
-        ladder_out    [label="-> update_session\n(result, source = free_sql | native)", style="rounded,dashed", fillcolor="white", fontsize=9];
-        ask_proxy     [label="-> ask_user\n(ladder exhausted)", style="rounded,dashed", fillcolor="white", fontsize=9];
+        ladder_out    [label=<<FONT COLOR="#555555" POINT-SIZE="15">▲</FONT><FONT COLOR="#555555"><B>C</B></FONT>  -&gt; update_session<BR/>(result, source = free_sql | native)>, style="rounded,dashed", fillcolor="white", fontsize=9];
+        ask_proxy     [label=<<FONT COLOR="#7B3294" POINT-SIZE="15">★</FONT><FONT COLOR="#7B3294"><B>E</B></FONT>  -&gt; ask_user<BR/>(ladder exhausted)>, style="rounded,dashed", fillcolor="white", fontsize=9];
     }
 
     subgraph cluster_insight {
         label="insights"; style="rounded"; color="#16A34A"; fontsize=10;
         scan          [label="proactive_scan  (time limit)\ninsight.scan -> ranking.select\n<= 2 insights as alerts, none already reported", fillcolor="#BBF7D0"];
-        explain_req   [label="from ui_event: explain an alert", style="rounded,dashed", fillcolor="white", fontsize=9];
+        explain_req   [label=<<FONT COLOR="#8C564B" POINT-SIZE="15">▼</FONT><FONT COLOR="#8C564B"><B>F</B></FONT>  from ui_event: explain an alert>, style="rounded,dashed", fillcolor="white", fontsize=9];
         capability    [label="capability_gate\nmodel calls tools reliably?", fillcolor="#BBF7D0"];
         investigate   [label="investigate\nLLM picks next tool (where? why?)\nor stops", fillcolor="#FED7AA"];
         deterministic [label="deterministic explanation\nscan + diff + explain_by_context\n(no LLM tool calls)", fillcolor="#BBF7D0"];
@@ -118,11 +121,11 @@ digraph proposed_v4 {
     subgraph cluster_chart {
         label="chart  (numbers always from the Result)"; style="rounded"; color="#16A34A"; fontsize=10;
         chart_spec   [label="chart_spec  (no LLM)\ntemplate by analysis type\n(operator / engine tool; else dimension / measure type)\n+ user chart preferences from the session", fillcolor="#BBF7D0"];
-        fill_chart_encoding [label="fill_chart_encoding\nLLM writes restricted Vega-Lite: mark, encodings\n(fields / types from Result + semantic layer),\ncomposition, scale, title;\nno data, no computing transforms", fillcolor="#FED7AA"];
+        fill_chart_encoding [label=<<FONT COLOR="#CC79A7" POINT-SIZE="15">■</FONT><FONT COLOR="#CC79A7"><B>B</B></FONT>  fill_chart_encoding<BR/>LLM writes restricted Vega-Lite: mark, encodings<BR/>(fields / types from Result + semantic layer),<BR/>composition, scale, title;<BR/>no data, no computing transforms>, fillcolor="#FED7AA"];
         validate_chart [label="validate_chart\nenforced: schema, fields in Result, data types,\nno computing transforms, forbidden types\n(dual y-axis, pie) -> allowed alternative\nrecommendations: bars from zero, time on x,\n<= 7 colours, difference of two series apart", fillcolor="#BBF7D0"];
         assemble_chart [label="assemble_chart  (no LLM)\ninject data from Result,\nhighlighted anomaly + expected range,\neach claim linked to its chart marks;\nstatistics come from the engine", fillcolor="#BBF7D0"];
     }
-    chart_ui     [label="from ui_event: chart controls\n(type, scale)", style="rounded,dashed", fillcolor="white", fontsize=9];
+    chart_ui     [label=<<FONT COLOR="#8C564B" POINT-SIZE="15">▼</FONT><FONT COLOR="#8C564B"><B>F</B></FONT>  from ui_event: chart controls<BR/>(type, scale)>, style="rounded,dashed", fillcolor="white", fontsize=9];
     suggest_next [label="suggest_next\nfollow-up operators as options\n(also from chart interaction,\nalternatives of non-blocking defaults,\n\"explain\" button for each alert)", fillcolor="#FED7AA"];
 
     state_note [shape=note, style=filled, fillcolor="#FFFBEB", color="#D97706", fontsize=9,
