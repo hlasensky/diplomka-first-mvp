@@ -44,6 +44,9 @@
 //     computing transforms); validate_chart enforces rules (schema, fields, types, no computing transforms,
 //     forbidden types -> alternative) and checks recommendations; <= 2 repairs, then the template;
 //     assemble_chart (code) injects the data from the Result, highlights and claim links
+//   - chart fallback after repairs: template, and if none fits, the result as a table (2026-12-11)
+//   - classify_intent returns the requested fields for the chart intent; check_chart_request compares
+//     them with the result columns, no LLM (2026-12-11)
 //   - jump marks (2026-12-09): every dashed proxy node and its real node carry the same coloured
 //     shape + letter (A classify_intent, B fill_chart_encoding, C update_session, D fill_query, E ask_user,
 //     F ui_event); thesis figures use the same A/B/C
@@ -65,7 +68,7 @@ digraph proposed_v4 {
 
     user_input;
     ui_event [label=<<FONT COLOR="#8C564B" POINT-SIZE="15">▼</FONT><FONT COLOR="#8C564B"><B>F</B></FONT>  ui_event  (no LLM)<BR/>chart click | follow-up suggestion |<BR/>alternative of a default | history step |<BR/>explain an alert | chart controls>];
-    classify_intent [label=<<FONT COLOR="#0072B2" POINT-SIZE="15">●</FONT><FONT COLOR="#0072B2"><B>A</B></FONT>  classify_intent<BR/>mode: engage | navigate<BR/>intent: describe | assess | explain | chart<BR/>context: session.current.describe()>, fillcolor="#FED7AA"];
+    classify_intent [label=<<FONT COLOR="#0072B2" POINT-SIZE="15">●</FONT><FONT COLOR="#0072B2"><B>A</B></FONT>  classify_intent<BR/>mode: engage | navigate<BR/>intent: describe | assess | explain | chart<BR/>chart intent: requested fields (levels, measures)<BR/>context: session.current.describe()>, fillcolor="#FED7AA"];
 
     fill_query [label=<<FONT COLOR="#56B4E9" POINT-SIZE="15">◆</FONT><FONT COLOR="#56B4E9"><B>D</B></FONT>  fill_query<BR/>engage: LLM fills CubeQuery<BR/>navigate: LLM picks 1-3 operators<BR/>schema with enums from semantic layer<BR/>(structured output)>, fillcolor="#FED7AA"];
 
@@ -83,7 +86,7 @@ digraph proposed_v4 {
 
     subgraph cluster_chartreq {
         label="chart request  (same result, no new query)"; style="rounded,dashed"; color="#7C3AED"; fontsize=10;
-        check_chart_request [label="check_chart_request\nis the current result enough\nfor the requested chart?", fillcolor="#BBF7D0"];
+        check_chart_request [label="check_chart_request\nrequested fields all\nin the current result?", fillcolor="#BBF7D0"];
         chart_out           [label=<<FONT COLOR="#CC79A7" POINT-SIZE="15">■</FONT><FONT COLOR="#CC79A7"><B>B</B></FONT>  -&gt; fill_chart_encoding<BR/>(user request, preferences saved in session)>, style="rounded,dashed", fillcolor="white", fontsize=9];
         chart_nav           [label=<<FONT COLOR="#56B4E9" POINT-SIZE="15">◆</FONT><FONT COLOR="#56B4E9"><B>D</B></FONT>  -&gt; fill_query<BR/>(other data needed: navigate)>, style="rounded,dashed", fillcolor="white", fontsize=9];
     }
@@ -219,7 +222,7 @@ digraph proposed_v4 {
     fill_chart_encoding -> validate_chart;
     fill_chart_encoding -> validate_chart [dir=back, label="repair (<= 2)", style=dashed, color="#DC2626", fontcolor="#DC2626"];
     validate_chart -> assemble_chart [label="ok | alternative"];
-    validate_chart -> assemble_chart [label="after repairs:\ntemplate", style=dashed];
+    validate_chart -> assemble_chart [label="after repairs:\ntemplate, else table", style=dashed];
     assemble_chart -> suggest_next [weight=10];
     chart_ui -> chart_spec [style=dashed];
     suggest_next -> end [weight=10];

@@ -344,3 +344,15 @@ Mění bod 7 záznamu 2026-12-08 (co kontroluje `claim_check`), počet oprav zů
 3. **Číslo, které v tvrzeních není** (rozdíl, procento), model napsat nemůže. Nabídne ho jako další krok (`suggest_next`), engine ho spočítá novým dotazem, např. operátorem srovnání. Žádné šablony ani dopočet při psaní textu (rešerše `reports/Čísla v odpovědi LLM agenta.md`: odvozená čísla vždy počítá engine; nástroj pro dopočet během psaní nemá žádný systém).
 4. Důvod: hledání čísel v hotovém textu je křehké (formáty „0,2“ / „0,20 kg“ / „20 %“, čísla slovy, roky a hodnoty z dotazu, tolerance zaokrouhlení). Odkazy dělají čísla správná z principu a drží „model nic nepočítá“.
 5. Propsáno do `docs/proposed_graph_v4.dot` (`narrate`, `claim_check`), `thesis/figures-src/agent-v4-prehled.dot`, `agent-v4-cely.dot` a do textu 6.1 a 6.5.6.
+
+## 2026-12-11 – záloha grafu po opravách
+
+1. **Po dvou neúspěšných opravách kódování od modelu se použije šablona, a když žádná neodpovídá, zobrazí se výsledek jako tabulka.** Řeší rozpor ve v4: `chart_spec` pošle modelu i případ „chybí šablona“, takže po opravách nemusí být šablona k dispozici. Tabulka jde vždy.
+2. Propsáno do `docs/proposed_graph_v4.dot` (hrana `validate_chart -> assemble_chart`), `thesis/figures-src/agent-v4-graf.dot`, `agent-v4-cely.dot` a do textu 6.5.7.
+
+## 2026-12-11 – požadavek na graf: pole určí záměr
+
+1. **`classify_intent` u záměru „chart“ vrátí i požadovaná pole** (úrovně, míry). Model se při určení záměru volá stejně, nový krok nepřibývá.
+2. **`check_chart_request` (bez modelu) jen porovná požadovaná pole se sloupci výsledku.** Všechna jsou ve výsledku → změní se jen podoba grafu; nějaké chybí → úprava dotazu (navigate). Důvod: kód sám z věty („ukaž to po okresech“) nepozná, o která pole jde.
+3. **Validátor grafu zakazuje výpočty i v kódování** (`aggregate`, `bin`, `timeUnit` v `encoding`), nejen `transform`. Patří do pravidel v 6.6.
+4. **Profil modelu v konfiguraci uvádí, zda model spolehlivě volá nástroje** (`capability_gate` ve v4 jen čte příznak). Příznak se nastaví podle podpory nástrojů v API a podle podílu platných volání z měření.
