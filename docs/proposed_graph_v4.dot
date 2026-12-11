@@ -47,6 +47,12 @@
 //   - chart fallback after repairs: template, and if none fits, the result as a table (2026-12-11)
 //   - classify_intent returns the requested fields for the chart intent; check_chart_request compares
 //     them with the result columns, no LLM (2026-12-11)
+//   - figure check (2026-12-11): ladder exhausted -> ask_user also from validate_sql (invalid after repairs)
+//     and native_select (selection not enough, weak model); validate_chart: no computation, also not in encoding
+//   - chart requirements mapped to owners (2026-12-11, thesis tab:graf-pravidla): violated rule -> repair,
+//     violated recommendation -> only a warning to the model; validate_chart also forbids changing the time
+//     granularity; assemble_chart uses a fixed colour-blind-safe palette with member colours kept in the
+//     session; the anomaly template shows the detail as a window beside the whole series
 //   - jump marks (2026-12-09): every dashed proxy node and its real node carry the same coloured
 //     shape + letter (A classify_intent, B fill_chart_encoding, C update_session, D fill_query, E ask_user,
 //     F ui_event); thesis figures use the same A/B/C
@@ -128,7 +134,7 @@ digraph proposed_v4 {
         label="chart  (numbers always from the Result)"; style="rounded"; color="#16A34A"; fontsize=10;
         chart_spec   [label="chart_spec  (no LLM)\ntemplate by analysis type\n(operator / engine tool; else dimension / measure type)\n+ user chart preferences from the session", fillcolor="#BBF7D0"];
         fill_chart_encoding [label=<<FONT COLOR="#CC79A7" POINT-SIZE="15">■</FONT><FONT COLOR="#CC79A7"><B>B</B></FONT>  fill_chart_encoding<BR/>LLM writes restricted Vega-Lite: mark, encodings<BR/>(fields / types from Result + semantic layer),<BR/>composition, scale, title;<BR/>no data, no computing transforms>, fillcolor="#FED7AA"];
-        validate_chart [label="validate_chart\nenforced: schema, fields in Result, data types,\nno computing transforms, forbidden types\n(dual y-axis, pie) -> allowed alternative\nrecommendations: bars from zero, time on x,\n<= 7 colours, difference of two series apart", fillcolor="#BBF7D0"];
+        validate_chart [label="validate_chart\nenforced: schema, fields in Result, data types,\nno computation (also not in encoding),\nforbidden types (dual y-axis, pie) -> allowed alternative\nrecommendations: bars from zero, time on x,\n<= 7 colours, difference of two series apart", fillcolor="#BBF7D0"];
         assemble_chart [label="assemble_chart  (no LLM)\ninject data from Result,\nhighlighted anomaly + expected range,\neach claim linked to its chart marks;\nstatistics come from the engine", fillcolor="#BBF7D0"];
     }
     chart_ui     [label=<<FONT COLOR="#8C564B" POINT-SIZE="15">▼</FONT><FONT COLOR="#8C564B"><B>F</B></FONT>  from ui_event: chart controls<BR/>(type, scale)>, style="rounded,dashed", fillcolor="white", fontsize=9];
@@ -194,6 +200,8 @@ digraph proposed_v4 {
     native_select -> native_guard;
     native_query -> native_guard;
     native_guard -> ask_proxy [label="rejected", style=dashed];
+    validate_sql -> ask_proxy [label="invalid\nafter repairs", style=dashed];
+    native_select -> ask_proxy [label="selection not enough\n+ weak model", style=dashed];
     execute_query -> ladder_out;
     native_guard -> ladder_out [label="result"];
 
