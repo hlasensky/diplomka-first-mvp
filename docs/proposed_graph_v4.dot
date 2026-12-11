@@ -19,8 +19,11 @@
 //     default -> apply_operator; history step -> set the session's current step (thesis 6.3, analysis:
 //     interaction with the chart = the same cube operation as in the conversation)
 //   - chart_spec uses the result + claims + insights (highlighted anomaly, expected range, claim <-> chart link)
-//   - claim_check -> narrate: at most 3 repairs (decided 2026-12-07); after that sentences whose numbers
-//     match no claim are dropped (decided 2026-12-07)
+//   - claim_check -> narrate: at most 3 repairs (decided 2026-12-07); after that sentences that fail the
+//     check are dropped (decided 2026-12-07)
+//   - narrate writes references to claims instead of numbers, code replaces them with the claim's value;
+//     claim_check only checks that every reference points to a claim and no number stands outside a
+//     reference (2026-12-11; replaces searching the text for numbers)
 //   - escalation also when check_query reports after repairs that the question cannot be expressed
 //     as a CubeQuery (thesis 6.1.1), not only on PlanningError
 //   - proactive insights are reported as alerts, separate from the answer; their explanation (investigate)
@@ -116,8 +119,8 @@ digraph proposed_v4 {
     }
 
     build_claims [label="build_claims\nResult + insights -> Claims, numbers filled by code\n+ source: engine | free_sql | native\n+ assumptions (non-blocking clarification)\nanswer claims and alert claims kept apart", fillcolor="#BBF7D0"];
-    narrate      [label="narrate\nanswer text from claims only;\nalerts as a separate block", fillcolor="#FED7AA"];
-    claim_check  [label="claim_check\nevery number matches a claim", fillcolor="#BBF7D0"];
+    narrate      [label="narrate\nanswer text from claims only;\nnumbers as claim references,\nvalues filled in by code;\nalerts as a separate block", fillcolor="#FED7AA"];
+    claim_check  [label="claim_check\nevery reference points to a claim,\nno number outside a reference", fillcolor="#BBF7D0"];
     subgraph cluster_chart {
         label="chart  (numbers always from the Result)"; style="rounded"; color="#16A34A"; fontsize=10;
         chart_spec   [label="chart_spec  (no LLM)\ntemplate by analysis type\n(operator / engine tool; else dimension / measure type)\n+ user chart preferences from the session", fillcolor="#BBF7D0"];
@@ -209,8 +212,8 @@ digraph proposed_v4 {
     // ---------- answer ----------
     build_claims -> narrate [weight=10];
     narrate -> claim_check [weight=10];
-    claim_check:e -> narrate:e [label="mismatch\n(<= 3 repairs)", style=dashed, color="#DC2626", fontcolor="#DC2626", constraint=false];
-    claim_check -> chart_spec [label="ok | after 3 repairs: drop sentences\nwith numbers matching no claim", weight=10];
+    claim_check:e -> narrate:e [label="check failed\n(<= 3 repairs)", style=dashed, color="#DC2626", fontcolor="#DC2626", constraint=false];
+    claim_check -> chart_spec [label="ok | after 3 repairs: drop sentences\nthat fail the check", weight=10];
     chart_spec -> assemble_chart [label="template fits,\nno user request", weight=10];
     chart_spec -> fill_chart_encoding [label="user request |\nno template"];
     fill_chart_encoding -> validate_chart;

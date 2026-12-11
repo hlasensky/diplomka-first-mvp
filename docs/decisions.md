@@ -334,3 +334,13 @@ Upřesňuje záznamy 2026-11-21 (knihovna pro grafy) a 2026-12-01 (body 7 a 8). 
 4. **Písmo a šířka:** Latin Modern přes `thesis/figures-src/fonts.conf` (název fontu `LMRoman10`/`LMMono10`, ne „LM Roman 10“), `pdfcrop` odřízne okraj; překlad `thesis/figures-src/agent-v4.sh`. Nejširší obrázek 551 pt, po zmenšení na `\textwidth` nejmenší písmo 6,65 pt. Tím padá problém s písmem z bodu 4 záznamu 2026-12-03.
 5. Ostatní obrázky (architektura, proaktivní hledání) zůstávají v TikZ. Při změně v4 upravit nejdřív v4, pak přehled a dotčenou sekci.
 6. **Úplná v4 v češtině:** `thesis/figures-src/agent-v4-cely.dot` (překlad v4 uzel po uzlu, kanonická zůstává anglická v `docs/`), v práci jako příloha A (`pril:agent-graf`). Na stránku se vejde jen zmenšená na písmo kolem 2 pt, čitelná je jen zvětšením v PDF; v textu slouží přehled a rozpis sekcí (6.5).
+
+## 2026-12-11 – čísla v odpovědi jako odkazy na tvrzení
+
+Mění bod 7 záznamu 2026-12-08 (co kontroluje `claim_check`), počet oprav zůstává.
+
+1. **Model čísla do textu odpovědi nepíše.** Na jejich místo vloží odkaz na tvrzení (např. `{t3}`) a kód ho nahradí naformátovanou hodnotou z tvrzení.
+2. **`claim_check` nehledá čísla v textu.** Ověří jen, že každý odkaz vede na existující tvrzení a že v textu není číslice mimo odkaz. Při chybě model text přepíše, nejvýš 3×, potom se vypustí věty, které kontrolou neprošly.
+3. **Číslo, které v tvrzeních není** (rozdíl, procento), model napsat nemůže. Nabídne ho jako další krok (`suggest_next`), engine ho spočítá novým dotazem, např. operátorem srovnání. Žádné šablony ani dopočet při psaní textu (rešerše `reports/Čísla v odpovědi LLM agenta.md`: odvozená čísla vždy počítá engine; nástroj pro dopočet během psaní nemá žádný systém).
+4. Důvod: hledání čísel v hotovém textu je křehké (formáty „0,2“ / „0,20 kg“ / „20 %“, čísla slovy, roky a hodnoty z dotazu, tolerance zaokrouhlení). Odkazy dělají čísla správná z principu a drží „model nic nepočítá“.
+5. Propsáno do `docs/proposed_graph_v4.dot` (`narrate`, `claim_check`), `thesis/figures-src/agent-v4-prehled.dot`, `agent-v4-cely.dot` a do textu 6.1 a 6.5.6.
