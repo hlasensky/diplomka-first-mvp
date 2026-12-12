@@ -1,6 +1,6 @@
 ---
 type: qc
-generated: 2026-12-11
+generated: 2026-12-12
 ---
 
 > Generováno `literature/tools/litqc.py`, needitovat ručně.
@@ -29,6 +29,7 @@ generated: 2026-12-11
 | WARN | BIB_NO_YEAR | statistischeaemterdesbundesundderlaenderRegionaldatenbankDeutschlandTabellen: bib záznam nemá rok (citekey se může změnit) |
 | WARN | BIB_NO_YEAR | thinkingmachinesInkling2Mini: bib záznam nemá rok (citekey se může změnit) |
 | WARN | CONFIRMED_UNREAD | zacepinsChallengesDevelopmentPrecision2015: confirmed, ale precteno: ne |
+| INFO | TO_INGEST | nielsenHeuristicEvaluationUser1990: v bibu, ale bez poznámky (`/ingest nielsenHeuristicEvaluationUser1990`) |
 | INFO | NO_CITE_FOR | franciaCOOLFrameworkConversational2022: confirmed, ale „Citovat pro“ je prázdné |
 | INFO | NO_CITE_FOR | hersbachERA5GlobalReanalysis2020: confirmed, ale „Citovat pro“ je prázdné |
 | INFO | NO_CITE_FOR | lenzSummarizabilityOLAPStatistical1997: confirmed, ale „Citovat pro“ je prázdné |

@@ -1,16 +1,17 @@
 ---
 type: qc
-generated: 2026-12-08
+generated: 2026-12-12
 ---
 
 > Generováno `literature/tools/litqc.py`, needitovat ručně.
 
 # Seznam literatury × Zotero × vault
 
-**QC: PASS s varováními** – 0 chyb, 3 varování
+**QC: PASS s varováními** – 0 chyb, 4 varování
 
 | úroveň | kód | nález |
 |---|---|---|
+| WARN | NOT_IN_PLAN | guHowAnalystsUnderstand2024: je v Zoteru, ale ne v seznamu (vyřazeno? jinak doplň do seznamu DOI) |
 | WARN | NOT_IN_PLAN | ollamaToolsModels: je v Zoteru, ale ne v seznamu (vyřazeno? jinak doplň do seznamu DOI) |
 | WARN | NOT_IN_PLAN | openrouterAutoRouter: je v Zoteru, ale ne v seznamu (vyřazeno? jinak doplň do seznamu DOI) |
 | WARN | NOT_IN_PLAN | openrouterProviderRouting: je v Zoteru, ale ne v seznamu (vyřazeno? jinak doplň do seznamu DOI) |
@@ -20,7 +21,7 @@ generated: 2026-12-08
 | úroveň | položek | v Zoteru | poznámka | čteno víc než abstrakt | čteno celé | ověřeno |
 |---|---|---|---|---|---|---|
 | 1 povinné | 25 | 24 | 24 | 5 | 1 | 5 |
-| 2 důležité | 63 | 25 | 25 | 1 | 0 | 2 |
+| 2 důležité | 63 | 26 | 25 | 1 | 0 | 2 |
 | 3 doplňkové | 26 | 10 | 10 | 0 | 0 | 0 |
 | nástroje a data | 29 | 20 | 20 | 1 | 0 | 1 |
 
@@ -114,7 +115,7 @@ generated: 2026-12-08
 | 117 | Healey, C. G., Enns, J. T. — Attention and Visual Memory in Visualization and Computer Gra… | [[healeyAttentionVisualMemory2012]] | candidate · čteno: ne · QC PASS |
 | 118 | Isenberg, P., Bezerianos, A., Dragicevic, P., Fekete, J.-D. — A Study on Dual-Scale Data C… | [[isenbergStudyDualScaleData2011]] | candidate · čteno: ne · QC PASS |
 | 119 | Cleveland, W. S., McGill, M. E., McGill, R. — The Shape Parameter of a Two-Variable Graph … | – | chybí v Zoteru |
-| 120 | Nielsen, J., Molich, R. — Heuristic Evaluation of User Interfaces [NOVÉ, 13. 11. 2026] Pro… | – | chybí v Zoteru |
+| 120 | Nielsen, J., Molich, R. — Heuristic Evaluation of User Interfaces [NOVÉ, 13. 11. 2026] Pro… | nielsenHeuristicEvaluationUser1990 | k ingestu |
 | 121 | Miller, T. — Explanation in Artificial Intelligence: Insights from the Social Sciences [NO… | [[millerExplanationArtificialIntelligence2019]] | candidate · čteno: ne · QC PASS s varováními |
 | 122 | Satyanarayan, A., Moritz, D., Wongsuphasawat, K., Heer, J. — Vega-Lite: A Grammar of Inter… | [[satyanarayanVegaLiteGrammarInteractive2017]] | candidate · čteno: ne · QC PASS |
 | 123 | Segel, E., Heer, J. — Narrative Visualization: Telling Stories with Data [NOVÉ, 25. 11. 20… | [[segelNarrativeVisualizationTelling2010]] | candidate · čteno: ne · QC PASS |

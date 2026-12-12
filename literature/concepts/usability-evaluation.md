@@ -10,6 +10,8 @@ Hodnocení použitelnosti systému s uživateli: objektivní (efektivita, úspě
 - [[silvaUserCentricGuidelinesChatbot2024]] — C4: validace návrhových doporučení dotazníkem podle TAM (Likert 1–5, 66 respondentů, Fisherův exaktní test podle zkušenosti) – měří vnímanou užitečnost a snadnost použití, ne použitelnost systému.
 - [[carrollMakingUseScenarioBased2000]] — C2: scénáře užití se v HCI používají k plánování a popisu testovacích úloh pro hodnocení a ke specifikaci cílů použitelnosti (jen zmínka s odkazem, ne metodika testování).
 - [[gaoDataToneManagingAmbiguity2015]] — C5: srovnávací studie s IBM Watson Analytics (16 účastníků, latinský čtverec), 14 z 16 preferovalo DataTone.
+- [[amershiGuidelinesHumanAIInteraction2019]] — C3: zásady pro AI ověřené modifikovanou heuristickou evaluací (49 praktiků, 20 produktů).
 
 ## Související
 - [[scenario-based-design]]
+- [[human-ai-interaction]]

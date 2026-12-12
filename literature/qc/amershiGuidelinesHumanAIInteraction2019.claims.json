@@ -1,0 +1,134 @@
+{
+  "citekey": "amershiGuidelinesHumanAIInteraction2019",
+  "claims": {
+    "C1": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Our 18 human-AI interaction design guidelines, roughly categorized by when they likely are to be applied during interaction with users"
+        },
+        {
+          "page": 4,
+          "quote": "We organized the guidelines into four top-level categories based on when during the user’s interaction they applied: “Initially” (Guideline 1 & Guideline 2), “During interaction” (Guideline 3 - Guideline 6),"
+        },
+        {
+          "page": 4,
+          "quote": "“When wrong” (Guideline 7 - Guideline 11), and “Over time” (Guideline 12 - Guideline 18)."
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "bbbb7d6807e0"
+    },
+    "C2": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Make clear how well the system can do what it can"
+        },
+        {
+          "page": 3,
+          "quote": "G10 Scope services when in doubt. [Autocomplete, Product #1] “It usually provides 3-4 suggestions"
+        },
+        {
+          "page": 3,
+          "quote": "G11 Make clear why the system did what it did. [Navigation, Product #2] “The route chosen by the app was"
+        },
+        {
+          "page": 3,
+          "quote": "G12 Remember recent interactions. [Web Search, Product #1] “[The search engine] remembers the"
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "d90d9d1bc38f"
+    },
+    "C3": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "From these sources, we obtained 168 potential AI design guidelines. Three members of our team conducted an asynchronous afnity diagramming process, clustering the guidelines into related concepts. This resulted in 35 concepts"
+        },
+        {
+          "page": 4,
+          "quote": "In Phase 2 we conducted an internal modifed heuristic evaluation of the guidelines, revising the set down to 18. Phase 3 consisted of a user study in which 49 participants used heuristic evaluation"
+        },
+        {
+          "page": 6,
+          "quote": "resulting in 10 categories (e.g., email, e-commerce, social networking). We then selected two products per category based on market share"
+        },
+        {
+          "page": 11,
+          "quote": "We recruited 11 experts (6 female, 5 male) from the same large company through snowball sampling."
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "c223b379274e"
+    },
+    "C4": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "participants identifed 785 examples of the 18 guidelines, after the adjustments described earlier: 313 applications, 277 violations, 89 neutrals"
+        },
+        {
+          "page": 7,
+          "quote": "No instances of Guideline 10 “Scope services when in doubt” were reported for the two social networks we tested and no instances of Guideline 14 “Update and adapt cautiously” were reported for the two activity trackers."
+        },
+        {
+          "page": 7,
+          "quote": "relevant guidelines with a high negative diference between the number of applications and violations are guidelines which, despite their importance, are still not widely implemented (e.g., Guidelines 2, 11, 17)."
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "98c8087e6d90"
+    },
+    "C5": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 9,
+          "quote": "Guideline 11 “Make clear why the system did what it did” had one of the highest number of violations, despite the large volume of active research in the area of intelligibility and explanations."
+        },
+        {
+          "page": 9,
+          "quote": "suggesting that participants could imagine opportunities for explanations, but were often unable to obtain them."
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "ff446906870c"
+    },
+    "C6": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 11,
+          "quote": "We recognize that there is a tradeof between generality and specialization, and that these guidelines might not adequately address all types of AI-infused systems."
+        },
+        {
+          "page": 11,
+          "quote": "we reported that some guidelines do not directly apply to AI systems that lack graphical user interfaces (e.g., voice-based virtual assistants and activity trackers)."
+        },
+        {
+          "page": 11,
+          "quote": "Our work also intentionally focused on AI design guidelines that we believed could be easily evaluated by inspection of a system’s interface."
+        },
+        {
+          "page": 11,
+          "quote": "For example, we excluded broad principles such as \"build trust\", and focused instead on specifc and observable guidelines"
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "e1d5af451061"
+    }
+  },
+  "stamped": "2026-12-12"
+}
