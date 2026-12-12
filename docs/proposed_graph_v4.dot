@@ -43,10 +43,12 @@
 //     encodings with fields/types from the result and semantic layer, composition, scale, title; no data, no
 //     computing transforms); validate_chart enforces rules (schema, fields, types, no computing transforms,
 //     forbidden types -> alternative) and checks recommendations; <= 2 repairs, then the template;
-//     assemble_chart (code) injects the data from the Result, highlights and claim links
+//     assemble_chart (code) injects the data from the Result and highlights
 //   - chart fallback after repairs: template, and if none fits, the result as a table (2026-12-11)
 //   - classify_intent returns the requested fields for the chart intent; check_chart_request compares
 //     them with the result columns, no LLM (2026-12-11)
+//   - claim-to-chart-mark links dropped (2026-12-12): hard to build (claims about ranges, trends and
+//     differences have no single mark), weak evidence; verification relies on query per claim + table
 //   - figure check (2026-12-11): ladder exhausted -> ask_user also from validate_sql (invalid after repairs)
 //     and native_select (selection not enough, weak model); validate_chart: no computation, also not in encoding
 //   - chart requirements mapped to owners (2026-12-11, thesis tab:graf-pravidla): violated rule -> repair,
@@ -135,7 +137,7 @@ digraph proposed_v4 {
         chart_spec   [label="chart_spec  (no LLM)\ntemplate by analysis type\n(operator / engine tool; else dimension / measure type)\n+ user chart preferences from the session", fillcolor="#BBF7D0"];
         fill_chart_encoding [label=<<FONT COLOR="#CC79A7" POINT-SIZE="15">■</FONT><FONT COLOR="#CC79A7"><B>B</B></FONT>  fill_chart_encoding<BR/>LLM writes restricted Vega-Lite: mark, encodings<BR/>(fields / types from Result + semantic layer),<BR/>composition, scale, title;<BR/>no data, no computing transforms>, fillcolor="#FED7AA"];
         validate_chart [label="validate_chart\nenforced: schema, fields in Result, data types,\nno computation (also not in encoding),\nforbidden types (dual y-axis, pie) -> allowed alternative\nrecommendations: bars from zero, time on x,\n<= 7 colours, difference of two series apart", fillcolor="#BBF7D0"];
-        assemble_chart [label="assemble_chart  (no LLM)\ninject data from Result,\nhighlighted anomaly + expected range,\neach claim linked to its chart marks;\nstatistics come from the engine", fillcolor="#BBF7D0"];
+        assemble_chart [label="assemble_chart  (no LLM)\ninject data from Result,\nhighlighted anomaly + expected range;\nstatistics come from the engine", fillcolor="#BBF7D0"];
     }
     chart_ui     [label=<<FONT COLOR="#8C564B" POINT-SIZE="15">▼</FONT><FONT COLOR="#8C564B"><B>F</B></FONT>  from ui_event: chart controls<BR/>(type, scale)>, style="rounded,dashed", fillcolor="white", fontsize=9];
     suggest_next [label="suggest_next\nfollow-up operators as options\n(also from chart interaction,\nalternatives of non-blocking defaults,\n\"explain\" button for each alert)", fillcolor="#FED7AA"];

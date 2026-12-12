@@ -356,3 +356,9 @@ Mění bod 7 záznamu 2026-12-08 (co kontroluje `claim_check`), počet oprav zů
 2. **`check_chart_request` (bez modelu) jen porovná požadovaná pole se sloupci výsledku.** Všechna jsou ve výsledku → změní se jen podoba grafu; nějaké chybí → úprava dotazu (navigate). Důvod: kód sám z věty („ukaž to po okresech“) nepozná, o která pole jde.
 3. **Validátor grafu zakazuje výpočty i v kódování** (`aggregate`, `bin`, `timeUnit` v `encoding`), nejen `transform`. Patří do pravidel v 6.6.
 4. **Profil modelu v konfiguraci uvádí, zda model spolehlivě volá nástroje** (`capability_gate` ve v4 jen čte příznak). Příznak se nastaví podle podpory nástrojů v API a podle podílu platných volání z měření.
+
+## 2026-12-12 – bez propojení tvrzení se značkami grafu
+
+1. **Tvrzení se se značkami grafu nepropojují** (ani interaktivně najetím myší, ani statickým číslováním v textu a v grafu). Důvody: tvrzení o průměru za období, rozdílu, trendu nebo souvislosti nemají v grafu jednu značku; u kódování od modelu se skládanými grafy by anotace musela trefit správný dílčí graf; jediná opora (ChartInsighter, wang C10) je tvrzení autorů bez měření.
+2. **Ověření zajistí jiné prvky:** zdroj a dotaz u tvrzení, čísla jako odkazy na tvrzení, tabulka s přesnými hodnotami, zvýrazněná anomálie a postup v rozhraní (graf patří ke kroku relace). Analytici ověřují podle postupu i podle dat (gu C2, C3), k tomu propojení se značkami potřeba není.
+3. Propsáno do `docs/proposed_graph_v4.dot` (`assemble_chart`), `thesis/figures-src/agent-v4-graf.dot`, `agent-v4-cely.dot`, do požadavků na vizualizaci (5.x) a do 6.5.7; poznámka k uživatelskému testování v kap. 7 označena k přepracování.
