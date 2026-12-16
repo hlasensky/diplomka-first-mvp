@@ -362,3 +362,15 @@ Mění bod 7 záznamu 2026-12-08 (co kontroluje `claim_check`), počet oprav zů
 1. **Tvrzení se se značkami grafu nepropojují** (ani interaktivně najetím myší, ani statickým číslováním v textu a v grafu). Důvody: tvrzení o průměru za období, rozdílu, trendu nebo souvislosti nemají v grafu jednu značku; u kódování od modelu se skládanými grafy by anotace musela trefit správný dílčí graf; jediná opora (ChartInsighter, wang C10) je tvrzení autorů bez měření.
 2. **Ověření zajistí jiné prvky:** zdroj a dotaz u tvrzení, čísla jako odkazy na tvrzení, tabulka s přesnými hodnotami, zvýrazněná anomálie a postup v rozhraní (graf patří ke kroku relace). Analytici ověřují podle postupu i podle dat (gu C2, C3), k tomu propojení se značkami potřeba není.
 3. Propsáno do `docs/proposed_graph_v4.dot` (`assemble_chart`), `thesis/figures-src/agent-v4-graf.dot`, `agent-v4-cely.dot`, do požadavků na vizualizaci (5.x) a do 6.5.7; poznámka k uživatelskému testování v kap. 7 označena k přepracování.
+
+## 2026-12-16 – regrese ve vysvětlení „proč“
+
+Upřesňuje bod 5 záznamu 2026-10-05 (*proč*: ověří statistika včetně zpoždění).
+
+1. **`explain_by_context` počítá vedle korelace se zpožděním i jednoduchou lineární regresi** pro zvolený posun. Sklon dává efekt v jednotkách míry („1 mm srážek navíc ↔ přírůstek nižší o x kg“), což se v tvrzení ověřuje snáz než ρ. Korelace to neumí. Rozdíl korelace a R² důvodem není: u jednoduché lineární regrese na stejných datech platí R² = ρ². Francia 2024 (C4, s. 8) srovnává korelaci s R² míry použité *přímo* jako náhrada druhé, bez fitu (opraveno týž den, původně chybně uvedeno jako důvod).
+2. **Vícenásobná lineární regrese přes několik kontextových měr najednou** oddělí podíl souvisejících měr (srážky a teplota). Kandidátní míry vybírá model ze sémantické vrstvy, fituje engine nad výsledkem dotazu. Pravidlo „one in ten“: aspoň 10 pozorování na parametr (Francia 2024 C2), jinak engine počet měr omezí nebo regresi vynechá.
+3. **Jen tokové míry** (přírůstek, `rate`), ne stavová váha: dvě řady s trendem dávají falešně vysoké R². Zdroj k „spurious regression“ ve vaultu chybí.
+4. **Zajímavost:** u jednoduché souvislosti |ρ| (R² = ρ² nic nového nepřidá), u vícenásobné regrese R²; dva modely se stejnou informací se nezobrazí oba (Francia 2024 C4, pravidla dominance). Tvrzení: sklon, R², počet dnů a úlů, formulace „souvisí s“.
+5. **Graf:** šablona „lag correlation + scatter“ s regresní přímkou, kterou spočítá engine (bod 8 záznamu 2026-12-08).
+6. **Ne:** polynomiální regrese (na krátkých řadách přeučuje, hůř se vysvětluje). Regrese jako očekávaná hodnota pro detekci anomálií (reziduum po očištění o počasí) zůstává možné rozšíření, ne jádro.
+7. Opora: Francia 2024 (candidate, neověřeno, nepřečteno), Vassiliadis 2019 C6 (candidate). Propsáno do `docs/proposed_graph_v4.dot` (`engine_tools`, šablona grafu).
