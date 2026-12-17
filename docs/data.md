@@ -93,7 +93,7 @@ Build: `DATASET=multi-senger uv run python scripts/build_db.py` (asi 20 s). Kód
 | úl × počasí | buňka × den, nebo buňka × hodina | přes `dim_colony.cell_id`; denní úl jen s denním počasím (R8) |
 | úl × kvetení | buňka × rok | `agg_cell_bloom`, filtrovat jeden druh |
 | úl × NDVI | buňka × den → poslední kompozit | jen ASOF JOIN (R2) |
-| úl × plodiny | buňka × rok | `agg_cell_crop`, vážené přes `bridge_cell_district`; vždy jedna plodina (R9) |
+| úl × plodiny | buňka × rok | `agg_cell_crop` (spojení `daily_crop`), vážené přes `bridge_cell_district`; vždy jedna plodina (R9); LEFT JOIN, buňka bez dat v daném roce nemá řádek (u řepky 24–30 z 34 buněk za rok) |
 | úl × národní data | rok nebo zima | úly nejdřív agregovat na rok / zimu, pak spojit přes `dim_year` / `dim_bee_winter` (R10) |
 | úl × události | úl × čas | jen ASOF JOIN nebo EXISTS (R2) |
 
@@ -126,7 +126,7 @@ Původní návrh počítal s US Bee OLAP (USDA, NASS, NOAA). Jsou to ale statist
 
 - **`senger`:** `dim_cell.state` je NULL a hodinová data mají chybu ve dnech jarní změny času. V `multi-senger` je obojí opravené (viz [decisions.md](decisions.md), 2026-10-07).
 - **Okresy:** souřadnice úlů jsou zaokrouhlené. Hlavní okres buňky je jen ten s největším podílem plochy, kontext plodin se proto váží přes `bridge_cell_district`. Buňka 49.2_6.9 leží jen z 35 % v Německu.
-- **Plodiny:** plocha řepky v okolí je úplná u 17 z 34 buněk (`share_coverage`). Plochy se počítají podle sídla podniku. Výnosy pro Berlín, Brémy a Hamburk nejsou.
+- **Plodiny:** plocha řepky v okolí je úplná u 17 z 34 buněk (`share_coverage`). Plochy se počítají podle sídla podniku. Výnosy pro Hamburk nejsou, pro Berlín je jich 5 a pro Brémy 54 (ověřeno 17. 12. 2026; dříve chybně „Berlín, Brémy a Hamburk nejsou“).
 - **Zimní ztráty** pocházejí ze zdrojů ve stavu `candidate` (neověřené). Počty u zim 2019/20 a 2020/21 jsou z OCR tabulky (s. 4) a nejsou v žádném claimu. Build ověřuje, že sedí s procenty v claimu C2.
 - **Počasí:** ERA5 má rozlišení 31 km (Open-Meteo vrací mřížku 0,25°, tj. ~28 km v zeměpisné šířce), na místní srážky je hrubé. Alternativou jsou stanice DWD.
 - **Fenologie:** pozorují dobrovolníci a stanice je od úlu v mediánu 9–12 km. Přiřazení stanice k úlu je aproximace. Sloupec DWD `Jultag` vynechává 29. únor, v přestupných letech je proto po něm o den menší; build počítá `bloom_doy` z data. Jabloň je jen v odrůdových řadách (raná, pozdní), obecná řada končí 2016.

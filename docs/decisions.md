@@ -374,3 +374,20 @@ Upřesňuje bod 5 záznamu 2026-10-05 (*proč*: ověří statistika včetně zpo
 5. **Graf:** šablona „lag correlation + scatter“ s regresní přímkou, kterou spočítá engine (bod 8 záznamu 2026-12-08).
 6. **Ne:** polynomiální regrese (na krátkých řadách přeučuje, hůř se vysvětluje). Regrese jako očekávaná hodnota pro detekci anomálií (reziduum po očištění o počasí) zůstává možné rozšíření, ne jádro.
 7. Opora: Francia 2024 (candidate, neověřeno, nepřečteno), Vassiliadis 2019 C6 (candidate). Propsáno do `docs/proposed_graph_v4.dot` (`engine_tools`, šablona grafu).
+
+## 2026-12-17 – audit sémantické vrstvy `multi-senger` a typ míry
+
+Audit podle upraveného skillu `semantic-layer` (požadavky enginu a nástrojů pro anomálie, `references/modeling.md` sekce 8).
+
+1. **Každá míra má klíč `kind`:** `flow`, `stock`, `value_per_unit`, `completeness` nebo `sample`. Typy podle Lenz 1997 (tabulka typů měr v práci) a dva navíc pro nástroje: čítač úplnosti a velikost vzorku průzkumu se nikdy neanalyzují jako řada. Regrese a DIFF berou tokové míry (2026-12-16 bod 3).
+   - Rozhodnuto uživatelem: `n_hours`, `n_minutes` = `completeness` (aditivita beze změny); `area_ha` = `stock`, přes čas přidán `last`; `colonies_wintered`, `colonies_lost` = `sample` (jen přes metriku `winter_loss_rate`).
+   - Podle stejného principu `completeness` i `n_stations`, `share_coverage`, `yield_coverage`.
+   - Výsledek: 29 `value_per_unit`, 8 `flow`, 5 `completeness`, 3 `stock`, 2 `sample`.
+   - **Změna kontraktu (kód uživatele):** `schema.py` klíč nečte, zůstává v `layer.raw`. Načtení do `Measure` a docstring doplní uživatel. Test `tests/test_schema.py` (area_ha přes čas) čeká `{avg, min, max}` a s `last` selže – upravit očekávání.
+2. **Nové spojení `daily_crop`** (`drill_across` `agg_colony_daily` → `agg_cell_crop` přes buňku a rok, `requires_filter: [crop]`, `optional`, `many_to_many` jako `daily_bloom`, protože test duplicit nečte `requires_filter`). Bez něj nástroj pro „proč“ kontext plodin nenabídl. Doplněno do R8.
+3. **Hledání hodnot:** synonyma pro spolkové země (Bavaria, Lower Saxony, North Rhine-Westphalia, Rhineland-Palatinate, Baden-Wurttemberg) a „rapeseed bloom“ → rostlina `winter oilseed rape`. Poznámka u okresu: hlavní okres buňky vs. vážení přes `bridge_cell_district`.
+4. **Oprava textu:** výnosy chybí jen pro Hamburk (Berlín 5, Brémy 54 hodnot).
+5. **Příklady EX11–EX14** (most s váhami, range na zimu, hodinové počasí, hodinové ASOF na rojení), každý ověřený nezávislým výpočtem; golden snapshoty EX1–EX10 beze změny. Eval: 23 nových případů (pokrytí všech 47 měr a metriky `winter_loss_rate`) a případ navigate (slice + drill-down).
+6. **`check_pack.py`** kontroluje i `label`/`unit`, `kind` proti aditivitě, nečitelný typ a čítače úplnosti (dotaz na uživatele), fakty bez spojení pro vysvětlení, ASOF nad tabulkou > 10 mil. řádků a id pravidel z kódu enginu.
+
+**Otevřené:** `senger` klíč `kind` nemá (lint hlásí `n_hours`); `tests/test_golden.py::test_verified_numbers` čeká u EX6 −0,0157, od 2026-11-15 je −0,0172 (selhává už dřív, test je kód uživatele).
