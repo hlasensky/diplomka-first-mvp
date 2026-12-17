@@ -29,6 +29,52 @@ cases:
     expected: {measures: [{measure: hives, agg: sum}], group_by: [year]}
   - question: "How many colonies are there in each district?"
     expected: {metrics: [colony_count], group_by: [district]}
+  - question: "How did the BME280 in-hive temperature, the off-center temperature and the outside temperature at the hive compare per month?"
+    expected: {measures: [{measure: t_bme, agg: avg}, {measure: t_off_center, agg: avg}, {measure: t_outside, agg: avg}], group_by: [month]}
+  - question: "What is the average difference between center and outside temperature by hour of day?"
+    expected: {measures: [{measure: t_diff_in_out, agg: avg}], group_by: [hour]}
+  - question: "What are the average air pressure and humidity inside the hives per month?"
+    expected: {measures: [{measure: pressure, agg: avg}, {measure: humidity, agg: avg}], group_by: [month]}
+  - question: "What was the total raw weight change of each colony in 2021?"
+    expected: {measures: [{measure: weight_change_raw_kg, agg: sum}], group_by: [colony_key], filters: {year: 2021}}
+  - question: "Sum the minute weight changes without outliers per hour on 2021-05-20"
+    expected: {measures: [{measure: weight_delta_no_outlier, agg: sum}], group_by: [hour], filters: {date: "2021-05-20"}}
+  - question: "What was the largest hourly raw weight drop per day on average, by month?"
+    expected: {measures: [{measure: max_hourly_drop_raw_kg, agg: avg}], group_by: [month]}
+  - question: "Per colony, what are the typical daily mean brood temperature, its daily variability and the daily inside-outside difference?"
+    expected: {measures: [{measure: t_center_avg, agg: avg}, {measure: t_center_std, agg: avg}, {measure: t_diff_avg, agg: avg}], group_by: [colony_key]}
+  - question: "What is the average daily humidity in the hives by season?"
+    expected: {measures: [{measure: h_avg, agg: avg}], group_by: [season]}
+  - question: "How complete are the hive data per month: average hours with data per day and minutes with data?"
+    expected: {measures: [{measure: n_hours, agg: avg}, {measure: n_minutes, agg: avg}], group_by: [month]}
+  - question: "What were the lowest daily minimum, the highest daily maximum and the average daily mean air temperature per month?"
+    expected: {measures: [{measure: air_temp_min_c, agg: min}, {measure: air_temp_max_c, agg: max}, {measure: air_temp_avg_c, agg: avg}], group_by: [month]}
+  - question: "How many rainy hours and how many millimetres of rain were there per month?"
+    expected: {measures: [{measure: rain_hours, agg: sum}, {measure: rain_mm, agg: sum}], group_by: [month]}
+  - question: "What was the average daily solar energy and the peak hourly radiation per month?"
+    expected: {measures: [{measure: radiation_kwh_m2, agg: avg}, {measure: radiation_wm2, agg: max}], group_by: [month]}
+  - question: "What were the average daily wind speed and daily relative humidity by season?"
+    expected: {measures: [{measure: wind_avg_kmh, agg: avg}, {measure: air_rh_avg_pct, agg: avg}], group_by: [season]}
+  - question: "What were the highest hourly wind speed and the average hourly relative humidity per month?"
+    expected: {measures: [{measure: wind_kmh, agg: max}, {measure: air_rh_pct, agg: avg}], group_by: [month]}
+  - question: "How much area did each crop cover in each district in 2020?"
+    expected: {measures: [{measure: area_ha, agg: sum}], group_by: [district, crop], filters: {year: 2020}}
+  - question: "What was the area-weighted rapeseed yield around each location per year, and how much of the area has yield data?"
+    expected: {measures: [{measure: yield_w_dt_ha, agg: avg}, {measure: yield_coverage, agg: avg}], group_by: [cell_id, year], filters: {crop: winter_rape}}
+  - question: "Show the oilseed rape share around each location in 2020 together with its data coverage"
+    expected: {measures: [{measure: crop_share_pct, agg: avg}, {measure: share_coverage, agg: avg}], group_by: [cell_id], filters: {crop: winter_rape, year: 2020}}
+  - question: "How many phenology stations are behind the flowering dates of each plant on average?"
+    expected: {measures: [{measure: n_stations, agg: avg}], group_by: [plant]}
+  - question: "How much honey was produced in Germany per year?"
+    expected: {measures: [{measure: honey_t, agg: sum}], group_by: [year]}
+  - question: "How many colonies were wintered and lost in each survey and winter?"
+    expected: {measures: [{measure: colonies_wintered, agg: sum}, {measure: colonies_lost, agg: sum}], group_by: [survey, bee_winter]}
+  - question: "What was the mean of the beekeepers' own loss rates in each survey and winter?"
+    expected: {measures: [{measure: loss_pct_mean, agg: avg}], group_by: [survey, bee_winter]}
+  - question: "What was the pooled winter loss rate over all winters of the DLR Mayen survey?"
+    expected: {metrics: [winter_loss_rate], filters: {survey: "DLR Mayen"}}
+  - question: "What was the last recorded hive weight of each colony per month?"
+    expected: {measures: [{measure: weight_kg, agg: last}], group_by: [colony_key, month]}
   - question: "What will the honey price be next year?"
     expected: {unclear: true}
   - question: "asdkjaskdj nonsense text xyz"
@@ -39,3 +85,7 @@ multi_turn:
       - "How much did it rain per month?"
       - "and the average air temperature by season"
     expected_last: {measures: [{measure: air_temp_c, agg: avg}], group_by: [season]}
+  - questions:
+      - "What is the average daily weight gain by federal state?"
+      - "and in 2021 by district"
+    expected_last: {measures: [{measure: weight_gain_kg, agg: avg}], group_by: [district], filters: {year: 2021}}

@@ -66,8 +66,26 @@ glossary:
               note: "two series: plant 'apple (early ripening)' and 'apple (late ripening)'; show both unless the user names one",
           }
     - term: oilseed rape
-      synonyms: [rapeseed, canola, rape]
-      maps_to: { dimension: crop, level: crop, value: winter_rape }
+      synonyms: [rapeseed, canola, rape, Raps]
+      maps_to: { dimension: crop, level: crop, value: winter_rape, note: "crop area and yield; for flowering use the plant 'winter oilseed rape'" }
+    - term: rapeseed bloom
+      synonyms: [oilseed rape flowering, rape bloom, canola bloom, rapeseed flowering]
+      maps_to: { dimension: plant, level: plant, value: winter oilseed rape }
+    - term: Bavaria
+      synonyms: [Bayern]
+      maps_to: { dimension: geography, level: state, value: Bayern }
+    - term: Lower Saxony
+      synonyms: [Niedersachsen]
+      maps_to: { dimension: geography, level: state, value: Niedersachsen }
+    - term: North Rhine-Westphalia
+      synonyms: [NRW, North Rhine Westphalia, Nordrhein-Westfalen]
+      maps_to: { dimension: geography, level: state, value: Nordrhein-Westfalen }
+    - term: Rhineland-Palatinate
+      synonyms: [Rhineland Palatinate, Rheinland-Pfalz]
+      maps_to: { dimension: geography, level: state, value: Rheinland-Pfalz }
+    - term: Baden-Wurttemberg
+      synonyms: [Baden-Wuerttemberg, Baden Wurttemberg, Baden-Württemberg]
+      maps_to: { dimension: geography, level: state, value: Baden-Württemberg }
     - term: district
       synonyms: [Kreis, Landkreis, county]
       maps_to: { dimension: geography, level: district }
@@ -141,7 +159,7 @@ tables:
     fact_crop_yield:
         kind: fact
         grain: [district_id, year, crop]
-        description: Yield per hectare by crop and district, 2016-2025; no data for Berlin, Bremen, Hamburg.
+        description: Yield per hectare by crop and district, 2016-2025; no data for Hamburg and only a few values for Berlin and Bremen.
     agg_cell_crop:
         kind: aggregate
         grain: [cell_id, year, crop]
@@ -582,6 +600,15 @@ joins:
       via: [daily_colony, daily_date]
       cardinality: many_to_many
       note: "filter one plant; dim_date.year equals year(agg_colony_daily.date)"
+    - id: daily_crop
+      kind: drill_across
+      from: { table: agg_colony_daily, columns: [dim_colony.cell_id, dim_date.year] }
+      to: { table: agg_cell_crop, columns: [cell_id, year] }
+      via: [daily_colony, daily_date]
+      requires_filter: [crop]
+      cardinality: many_to_many
+      optional: true
+      note: "crop context of the hive's cell; fix exactly one crop in the ON clause (R9). A cell has no row in a year without crop data (24-30 of 34 cells per year for winter_rape), so use LEFT JOIN. crop_share_pct exists only for 2016 and 2020: for the hive years 2019, 2021 and 2022 join year 2020 instead and say so"
 
     # Fact -> fact only via ASOF (rule R2)
     - id: hourly_event_asof
@@ -659,7 +686,7 @@ dimensions:
                 {
                     label: district (Kreis),
                     domain: from_data,
-                    note: "main district of the cell (largest share of the cell box); districts with colonies only",
+                    note: "main district of the cell (largest share of the cell box), so every cell has one district; districts with colonies only. To split a cell over all districts it overlaps by area, use bridge_cell_district (join cell_district_weighted)",
                 }
             cell_id: { label: location, note: "0.1 degree cell, precision 5-7 km" }
             colony_key: { label: colony }
@@ -742,6 +769,7 @@ measures:
         label: weight gain
         unit: kg
         additivity: { time: [sum, avg, min, max], geography: [sum, avg, min, max] }
+        kind: flow
         description: Net weight gain excluding beekeeper interventions (outliers removed).
     weight_change_raw_kg:
         column: weight_change_raw_kg
@@ -749,6 +777,7 @@ measures:
         label: raw weight change
         unit: kg
         additivity: { time: [sum, min, max], geography: [avg, min, max] }
+        kind: flow
         description: Includes interventions (honey harvest, adding supers, stones).
     weight_delta_no_outlier:
         column: weight_delta_no_outlier
@@ -756,18 +785,21 @@ measures:
         label: minute weight change without outliers
         unit: kg
         additivity: { time: [sum, min, max], geography: [avg, min, max] }
+        kind: flow
     max_hourly_drop_raw_kg:
         column: max_hourly_drop_raw_kg
         tables: [agg_colony_daily]
         label: largest hourly raw weight drop
         unit: kg
         additivity: { time: [min, avg], geography: [min, avg] }
+        kind: value_per_unit
     weight_kg:
         column: weight_kg
         tables: [fact_hive_hourly, fact_hive_minute]
         label: hive weight
         unit: kg
         additivity: { time: [avg, min, max, last], geography: [avg] }
+        kind: stock
         caveat: Includes the hive structure; do not compare levels between colonies.
     t_center:
         column: t_i_3
@@ -775,30 +807,35 @@ measures:
         label: center temperature
         unit: "°C"
         additivity: { time: [avg, median, min, max, stddev], geography: [avg, median, min, max] }
+        kind: value_per_unit
     t_off_center:
         columns: [t_i_1, t_i_2, t_i_4, t_i_5]
         tables: [fact_hive_hourly, fact_hive_minute]
         label: off-center temperature
         unit: "°C"
         additivity: { time: [avg, median, min, max, stddev], geography: [avg, median, min, max] }
+        kind: value_per_unit
     t_outside:
         column: t_o
         tables: [fact_hive_hourly, fact_hive_minute]
         label: outside temperature at the hive
         unit: "°C"
         additivity: { time: [avg, median, min, max, stddev], geography: [avg, median, min, max] }
+        kind: value_per_unit
     t_bme:
         column: t_bme
         tables: [fact_hive_hourly, fact_hive_minute]
         label: in-hive temperature (BME280)
         unit: "°C"
         additivity: { time: [avg, median, min, max, stddev], geography: [avg, median, min, max] }
+        kind: value_per_unit
     t_diff_in_out:
         column: t_diff_in_out
         tables: [fact_hive_hourly]
         label: center minus outside temperature
         unit: "°C"
         additivity: { time: [avg, median, min, max], geography: [avg, median, min, max] }
+        kind: value_per_unit
     temp_c:
         column: temp_c
         tables: [fact_temperature]
@@ -810,67 +847,79 @@ measures:
                 geography: [avg, median, min, max],
                 sensor: [avg, min, max],
             }
+        kind: value_per_unit
     humidity:
         column: h
         tables: [fact_hive_hourly, fact_hive_minute]
         label: in-hive relative humidity
         unit: "%"
         additivity: { time: [avg, median, min, max], geography: [avg, median, min, max] }
+        kind: value_per_unit
     pressure:
         column: p
         tables: [fact_hive_hourly, fact_hive_minute]
         label: air pressure
         unit: hPa
         additivity: { time: [avg, min, max], geography: [avg, min, max] }
+        kind: value_per_unit
     n_minutes:
         column: n_minutes
         tables: [fact_hive_hourly, agg_colony_daily]
         label: minutes with data
         unit: min
         additivity: { time: [sum, min, max, avg], geography: [sum, min, max, avg] }
+        kind: completeness
+        description: "Data completeness of the hour or day. Completeness counter (kind completeness): says how much data stands behind a row; use it for thresholds and filters, not as an analysed series."
     t_center_avg:
         column: t_center_avg
         tables: [agg_colony_daily]
         label: daily mean center temperature
         unit: "°C"
         additivity: { time: [avg, min, max], geography: [avg, min, max] }
+        kind: value_per_unit
     t_center_std:
         column: t_center_std
         tables: [agg_colony_daily]
         label: daily center temperature variability
         unit: "°C"
         additivity: { time: [avg, max], geography: [avg, max] }
+        kind: value_per_unit
     t_diff_avg:
         column: t_diff_avg
         tables: [agg_colony_daily]
         label: daily mean center minus outside temperature
         unit: "°C"
         additivity: { time: [avg, min, max], geography: [avg, min, max] }
+        kind: value_per_unit
     h_avg:
         column: h_avg
         tables: [agg_colony_daily]
         label: daily mean humidity
         unit: "%"
         additivity: { time: [avg, min, max], geography: [avg, min, max] }
+        kind: value_per_unit
     n_hours:
         column: n_hours
         tables: [agg_colony_daily, agg_weather_daily]
         label: hours with data
         unit: h
         additivity: { time: [sum, min, max, avg], geography: [sum, min, max, avg] }
-        description: Data completeness of the day.
+        kind: completeness
+        description: "Data completeness of the day. Completeness counter (kind completeness): says how much data stands behind a row; use it for thresholds and filters, not as an analysed series."
     air_temp_c:
         column: air_temp_c
         tables: [fact_weather]
         label: air temperature (ERA5, 2 m)
         unit: "°C"
         additivity: { time: [avg, median, min, max, stddev], geography: [avg, median, min, max] }
+        kind: value_per_unit
     precip_mm:
         column: precip_mm
         tables: [fact_weather, agg_weather_daily]
         label: precipitation
         unit: mm
         additivity: { time: [sum, avg, max], geography: [avg, min, max] }
+        kind: flow
         description: Sum over time; never sum over locations (average them).
     rain_mm:
         column: rain_mm
@@ -878,78 +927,91 @@ measures:
         label: rain (liquid precipitation)
         unit: mm
         additivity: { time: [sum, avg, max], geography: [avg, min, max] }
+        kind: flow
     wind_kmh:
         column: wind_kmh
         tables: [fact_weather]
         label: wind speed (10 m)
         unit: km/h
         additivity: { time: [avg, max], geography: [avg, max] }
+        kind: value_per_unit
     radiation_wm2:
         column: radiation_wm2
         tables: [fact_weather]
         label: shortwave radiation
         unit: "W/m²"
         additivity: { time: [avg, max], geography: [avg, max] }
+        kind: value_per_unit
     air_rh_pct:
         column: air_rh_pct
         tables: [fact_weather]
         label: air relative humidity
         unit: "%"
         additivity: { time: [avg, min, max], geography: [avg, min, max] }
+        kind: value_per_unit
     air_temp_avg_c:
         column: air_temp_avg_c
         tables: [agg_weather_daily]
         label: daily mean air temperature
         unit: "°C"
         additivity: { time: [avg, min, max], geography: [avg, min, max] }
+        kind: value_per_unit
     air_temp_min_c:
         column: air_temp_min_c
         tables: [agg_weather_daily]
         label: daily minimum air temperature
         unit: "°C"
         additivity: { time: [avg, min], geography: [avg, min] }
+        kind: value_per_unit
     air_temp_max_c:
         column: air_temp_max_c
         tables: [agg_weather_daily]
         label: daily maximum air temperature
         unit: "°C"
         additivity: { time: [avg, max], geography: [avg, max] }
+        kind: value_per_unit
     rain_hours:
         column: rain_hours
         tables: [agg_weather_daily]
         label: hours with precipitation (>= 0.1 mm)
         unit: h
         additivity: { time: [sum, avg, max], geography: [avg, min, max] }
+        kind: flow
     radiation_kwh_m2:
         column: radiation_kwh_m2
         tables: [agg_weather_daily]
         label: daily solar radiation
         unit: "kWh/m²"
         additivity: { time: [sum, avg, min, max], geography: [avg, min, max] }
+        kind: flow
     wind_avg_kmh:
         column: wind_avg_kmh
         tables: [agg_weather_daily]
         label: daily mean wind speed
         unit: km/h
         additivity: { time: [avg, max], geography: [avg, max] }
+        kind: value_per_unit
     air_rh_avg_pct:
         column: air_rh_avg_pct
         tables: [agg_weather_daily]
         label: daily mean air humidity
         unit: "%"
         additivity: { time: [avg, min, max], geography: [avg, min, max] }
+        kind: value_per_unit
     ndvi:
         column: ndvi
         tables: [fact_vegetation]
         label: vegetation greenness (NDVI)
         unit: index (-1..1)
         additivity: { time: [avg, median, min, max], geography: [avg, median, min, max] }
+        kind: value_per_unit
     bloom_doy:
         column: bloom_doy
         tables: [fact_bloom_phenology, agg_cell_bloom]
         label: flowering onset (day of year)
         unit: day of year
         additivity: { time: [avg, median, min, max], geography: [avg, median, min, max] }
+        kind: value_per_unit
         description: Day of year of the date (leap years counted); earlier = smaller; compare years or locations for one plant at a time.
     n_stations:
         column: n_stations
@@ -957,12 +1019,15 @@ measures:
         label: phenology stations within 25 km
         unit: count
         additivity: { time: [avg, min, max], geography: [avg, min, max] }
+        kind: completeness
+        description: "Number of DWD stations behind the median flowering onset. Completeness counter (kind completeness): says how much data stands behind a row; use it for thresholds and filters, not as an analysed series."
     area_ha:
         column: area_ha
         tables: [fact_crop_area]
         label: crop area
         unit: ha
-        additivity: { geography: [sum, avg, min, max], time: [avg, min, max] }
+        additivity: { geography: [sum, avg, min, max], time: [avg, min, max, last] }
+        kind: stock
         description: Sum over districts of one crop only; NULL = suppressed or unreliable, not zero. Only 2016 and 2020.
     yield_dt_ha:
         column: yield_dt_ha
@@ -970,6 +1035,7 @@ measures:
         label: crop yield
         unit: dt/ha
         additivity: { time: [avg, median, min, max], geography: [avg, median, min, max] }
+        kind: value_per_unit
         description: Not additive; an unweighted average over districts ignores their area.
     crop_share_pct:
         column: crop_share_pct
@@ -977,6 +1043,7 @@ measures:
         label: crop share of arable land around the location
         unit: "%"
         additivity: { time: [avg, min, max], geography: [avg, median, min, max] }
+        kind: value_per_unit
         description: >
             Only 2016 and 2020 (farm structure surveys); NULL in other years, not zero. For the hive
             years 2019, 2021 and 2022 use 2020 and say so.
@@ -986,48 +1053,60 @@ measures:
         label: share of the cell with crop area data
         unit: fraction
         additivity: { time: [avg, min], geography: [avg, min] }
+        kind: completeness
+        description: "Share of the cell's district weights with crop-share data. Completeness counter (kind completeness): says how much data stands behind a row; use it for thresholds and filters, not as an analysed series."
     yield_w_dt_ha:
         column: yield_w_dt_ha
         tables: [agg_cell_crop]
         label: crop yield around the location
         unit: dt/ha
         additivity: { time: [avg, median, min, max], geography: [avg, median, min, max] }
+        kind: value_per_unit
     yield_coverage:
         column: yield_coverage
         tables: [agg_cell_crop]
         label: share of the cell with yield data
         unit: fraction
         additivity: { time: [avg, min], geography: [avg, min] }
+        kind: completeness
+        description: "Share of the cell's district weights with yield data. Completeness counter (kind completeness): says how much data stands behind a row; use it for thresholds and filters, not as an analysed series."
     hives:
         column: hives
         tables: [fact_country_bees]
         label: number of hives in Germany
         unit: count
         additivity: { geography: [sum], time: [avg, min, max, last] }
+        kind: stock
     honey_t:
         column: honey_t
         tables: [fact_country_bees]
         label: honey production in Germany
         unit: t
         additivity: { geography: [sum], time: [sum, avg, min, max] }
+        kind: flow
     colonies_wintered:
         column: colonies_wintered
         tables: [fact_winter_loss]
         label: colonies wintered (survey sample)
         unit: count
         additivity: { geography: [sum], time: [avg, min, max] }
+        kind: sample
+        description: "Sample size of one survey and winter (kind sample), not the national stock of colonies; use it through the metric winter_loss_rate, not as an analysed series."
     colonies_lost:
         column: colonies_lost
         tables: [fact_winter_loss]
         label: colonies lost over winter (survey sample)
         unit: count
         additivity: { geography: [sum], time: [avg, min, max] }
+        kind: sample
+        description: "Colonies lost in the sample of one survey and winter (kind sample); use it through the metric winter_loss_rate, not as an analysed series."
     loss_pct_pooled:
         column: loss_pct_pooled
         tables: [fact_winter_loss]
         label: winter loss rate (lost / wintered, pooled)
         unit: "%"
         additivity: { time: [avg, min, max], survey: [min, max] }
+        kind: value_per_unit
         description: COLOSS-style rate; the primary loss measure. Never average rates of different surveys as one value.
     loss_pct_mean:
         column: loss_pct_mean
@@ -1035,6 +1114,7 @@ measures:
         label: winter loss rate (mean of beekeepers' rates)
         unit: "%"
         additivity: { time: [avg, min, max] }
+        kind: value_per_unit
 
 metrics:
     event_count:
@@ -1089,7 +1169,7 @@ rules:
     - {
           id: R8,
           enforced: false,
-          text: "Join context at the same grain: agg_colony_daily with agg_weather_daily, fact_hive_hourly with fact_weather, always through dim_colony.cell_id; never join daily hive data to hourly weather.",
+          text: "Join context at the same grain: agg_colony_daily with agg_weather_daily, fact_hive_hourly with fact_weather, always through dim_colony.cell_id; never join daily hive data to hourly weather. Crop context joins agg_colony_daily with agg_cell_crop through dim_colony.cell_id and the year, for one crop (R9).",
       }
     - {
           id: R9,
@@ -1264,6 +1344,64 @@ examples:
           LEFT JOIN fact_country_bees AS b ON b.year = y.year AND b.country = 'DE'
           WHERE y.has_hive_data
           ORDER BY y.year
+
+    - id: EX11
+      question: "What is the average daily weight gain per district when every location is split over all districts it overlaps by area?"
+      pattern: bridge_weighted
+      sql: |
+          SELECT dd.district, dd.state,
+                 sum(b.weight * d.weight_gain_kg) / sum(b.weight) AS weighted_avg_gain_kg,
+                 sum(b.weight)                                     AS weighted_colony_days
+          FROM agg_colony_daily AS d
+          JOIN dim_colony AS c ON d.colony_key = c.colony_key
+          JOIN dim_cell AS k ON k.cell_id = c.cell_id
+          JOIN bridge_cell_district AS b ON b.cell_id = k.cell_id
+          JOIN dim_district AS dd ON dd.district_id = b.district_id
+          WHERE d.n_hours >= 20 AND d.weight_gain_kg IS NOT NULL
+          GROUP BY dd.district, dd.state
+          ORDER BY weighted_avg_gain_kg DESC
+    - id: EX12
+      question: "How much weight did the colonies lose per day on average in each overwintering period?"
+      pattern: range_period
+      sql: |
+          SELECT w.bee_winter, w.has_full_hive_data,
+                 avg(d.weight_gain_kg)        AS avg_daily_gain_kg,
+                 count(DISTINCT d.colony_key) AS n_colonies,
+                 count(*)                     AS n_colony_days
+          FROM agg_colony_daily AS d
+          JOIN dim_bee_winter AS w ON d.date BETWEEN w.winter_start AND w.winter_end
+          WHERE d.n_hours >= 20
+          GROUP BY w.bee_winter, w.has_full_hive_data
+          ORDER BY w.bee_winter
+    - id: EX13
+      question: "How does the hive's own outside sensor compare with the ERA5 air temperature by hour of day (UTC)?"
+      pattern: hourly_context_same_grain
+      sql: |
+          SELECT hour(h.time_key)               AS hour_utc,
+                 avg(h.t_o)                     AS avg_hive_outside_c,
+                 avg(w.air_temp_c)              AS avg_era5_air_c,
+                 avg(h.t_o - w.air_temp_c)      AS avg_difference_c,
+                 count(*)                       AS n_colony_hours
+          FROM fact_hive_hourly AS h
+          JOIN dim_colony AS c ON h.colony_key = c.colony_key
+          JOIN fact_weather AS w ON w.cell_id = c.cell_id AND w.time_key = h.time_key
+          WHERE h.t_o IS NOT NULL
+          GROUP BY hour(h.time_key)
+          ORDER BY hour_utc
+    - id: EX14
+      question: "How did the hourly brood nest temperature develop in the week after a colony's latest swarming?"
+      pattern: asof_hourly_event
+      sql: |
+          SELECT floor(date_diff('minute', e.event_ts, h.time_key) / 1440) AS days_after_swarming,
+                 avg(h.t_i_3)                             AS avg_center_temp_c,
+                 count(DISTINCT h.colony_key)             AS n_colonies,
+                 count(*)                                 AS n_colony_hours
+          FROM fact_hive_hourly AS h
+          ASOF JOIN fact_event AS e
+            ON e.colony_key = h.colony_key AND e.event_type = 'swarming' AND h.time_key >= e.event_ts
+          WHERE h.time_key < e.event_ts + INTERVAL 7 DAY
+          GROUP BY days_after_swarming
+          ORDER BY days_after_swarming
 
 starters:
     - {
