@@ -6,7 +6,12 @@ description: Build, extend or audit a dataset pack for the diplomka agent and OL
 # Semantic layer (dataset packs)
 
 A dataset pack is everything dataset-specific in this project. The agent, the SQL validator and
-the user's OLAP engine (Python + Ibis) are dataset-agnostic and read only the pack:
+the user's OLAP engine (Python + Ibis) are dataset-agnostic and read only the pack. Since
+2026-10-30 the main path is the engine: the LLM does not write SQL, it fills a structured
+`CubeQuery` (or picks 1-3 operators) from enums generated from the layer, and the engine plans the
+joins, checks the query, runs it and turns the result into claims. Free SQL with the validator is
+only a fallback rung of the escalation ladder. So the layer is read by code first and by the model
+second: ids, additivity, joins, hierarchies and rule ids drive behaviour, not just prompt text.
 
 ```
 datasets/<pack>/build.sql            raw files in data/raw/<pack>/ -> data/<pack>.duckdb
@@ -36,9 +41,25 @@ No git commands unless the user asks.
 ## The contract
 
 The authoritative contract is the module docstring of `src/diplomka/schema.py` plus the checks in
-`tests/test_datasets.py`. Read both at the start of every run, because they evolve.
+`tests/test_datasets.py`. Read both at the start of every run, because they evolve. Also read the
+docstrings of `src/diplomka/engine/` (`query.py`, `checks.py`, `planner.py`, `insight/*.py`): they
+say which parts of the layer the engine uses and which rule ids it hard-codes.
 `references/contract.md` is a cheat sheet with examples; where it disagrees with schema.py,
 schema.py wins and the reference is out of date (say so in the report).
+
+Measures carry a `kind` key (decided 2026-12-17, see `references/contract.md`, section 6). The
+loader keeps it in `raw` but does not parse it yet; the engine's tools read it from there.
+
+The design (docs/decisions.md, thesis chapter 6) already plans layer content that schema.py does
+not define yet: a storage backend per table, default values for non-blocking clarification,
+examples as engine calls, a description of time-series-database tables. They are listed in
+`references/contract.md`, section 10. Do not invent keys for them. If a pack needs one, write it
+into the report as "contract change needed" with the decision it comes from; the user decides the
+format and changes the loader.
+
+Language: everything in the pack that the model or the user sees (descriptions, labels, notes,
+rules, glossary, starters, eval questions) is in English, like the data and the schema; users ask
+and get answers in English. `docs/data.md` and `docs/decisions.md` stay in Czech.
 
 ## Modes
 
@@ -60,7 +81,9 @@ grain costs a wrong chapter. So:
    temperature minimum near sunrise in UTC), duplicates. Record each as verified, with the number
    that proves it. Do not ask the user something a query can answer.
 2. **Ask about what remains**: meaning of a code or column, additivity of a measure that is not
-   clearly a flow or an intensive quantity, whether data should be excluded, which grain a context
+   clearly a flow or an intensive quantity, the `kind` of a measure whose additivity does not
+   reveal it (a completeness counter that reads as a flow, a per-period snapshot or a survey
+   sample count that is summed only over space; `check_pack.py` warns about both), whether data should be excluded, which grain a context
    fact should join at, how a nested category should aggregate, how to name business terms,
    anything where two readings of the data are plausible.
 3. **Batch the questions per checkpoint**, not one per turn. Use AskUserQuestion (max 4 questions
@@ -69,8 +92,8 @@ grain costs a wrong chapter. So:
 4. **Checkpoints**:
    - C1, after profiling and before writing build.sql: scope, grains, keys, NULL and time handling,
      how new data attaches to existing dimensions.
-   - C2, after drafting the layer and before validation: additivity table, rules, glossary
-     mappings, anything you marked uncertain while writing.
+   - C2, after drafting the layer and before validation: additivity and `kind` table, rules,
+     glossary mappings, anything you marked uncertain while writing.
    - C3 (audit): which findings to fix.
 5. If you cannot ask (a non-interactive run), write the questions with your recommended answers to
    `questions.md` next to your other outputs (or in the final report), continue with the
@@ -97,7 +120,8 @@ grain costs a wrong chapter. So:
    Build: `DATASET=<pack> uv run python scripts/build_db.py`. Iterate until it builds and every
    guard passes.
 6. **semantic_layer.yaml** with `references/contract.md` (syntax) and `references/modeling.md`
-   (semantics: additivity, join kinds, rules, examples).
+   (semantics: additivity, join kinds, rules, examples; section 8 for what the engine, the
+   anomaly tools, value lookup and charts need from the layer).
 7. **eval.yaml**: cases that cover every measure, metric and level the user is likely to ask
    about, two `unclear` cases (out of domain, nonsense) and one multi-turn case. Format in
    `references/contract.md`.
@@ -125,6 +149,11 @@ Same steps, limited to the new part, with these additions:
   snapshots for new examples (see Validation).
 - Update what the change makes stale: table descriptions, domain notes, rules that list facts
   (e.g. R7's list of daily facts, R8's join partners), glossary, starters, eval cases.
+- Never renumber or reuse rule ids: the engine refers to some of them by id (`checks.py`: R5, R6,
+  R9, R12 in multi-senger). A new rule gets the next free id at the end.
+- A new context fact is offered as an explanation of hive anomalies only if the explanation tool
+  can reach it from the hive data (see `references/modeling.md`, section 8). Say in the report
+  whether it can.
 
 ## Workflow: audit
 
@@ -132,7 +161,9 @@ Same steps, limited to the new part, with these additions:
 2. Go through the review checklist at the end of `references/modeling.md`: additivity per measure
    and dimension, declared grains, join kinds and cardinalities, fan-trap pairs covered by ASOF
    joins and R2, time dimension per grain, NULL meaning in descriptions, glossary values in their
-   domains, eval coverage, examples for every hard join.
+   domains, eval coverage, examples for every hard join, and the design requirements (rule ids
+   the engine uses, explanation candidates reachable, flow measures recognisable, value lookup,
+   chart inputs, time-series-database tables).
 3. Verify text against data. Descriptions, notes and rules make factual claims (year coverage, row
    meaning, "only 2016 and 2020", "NULL until ..."). The LLM trusts them, so a stale claim is a
    bug. Check each with a query.
@@ -168,4 +199,5 @@ End with a short report (in the language the user writes in):
 - questions asked and the answers (or assumptions, if you could not ask)
 - validation: check_pack summary, the independent-result pairs, golden status
 - known issues and caveats (they also go into docs/data.md, "Známé problémy")
-- what the user's Python code may need, if anything in the contract area changed
+- what the user's Python code may need, if anything in the contract area changed, and every
+  "contract change needed" item (planned layer content the pack would use, with its decision)

@@ -16,6 +16,13 @@
    - R1-R3 missing or not enforced; duplicate rule / example ids
    - measures and metrics no eval case uses; asof / drill_across / bridge / range joins that no
      example shows
+   - design requirements (references/modeling.md, section 8): a measure without label or unit, a
+     level without label; measure `kind` missing, unknown or contradicting its additivity; without
+     `kind`, a measure whose kind the additivity does not reveal or that looks like a completeness
+     counter but reads as a flow (ask the user); facts that no drill_across / asof / range join
+     connects to another fact (not offered as explanation candidates); an asof join on a table
+     with more than TSDB_ROWS rows (time-series-database candidate, DataFusion has no ASOF);
+     rule ids the engine code mentions that the pack does not define
 Exit code 1 when loading or a test fails.
 """
 
@@ -34,6 +41,9 @@ import yaml
 INTENSIVE_UNITS = {"°c", "%", "hpa", "ndvi", "dt/ha", "w/m²", "km/h", "m/s", "µg/m³", "ug/m3", "ppm", "ppb", "m³/m³"}
 INTENSIVE_WORDS = re.compile(r"temp|humid|press|ndvi|share|pct|rate|ratio|avg|mean|std|concentration", re.I)
 DOMAIN_LIMIT = 200
+KINDS = {"flow", "stock", "value_per_unit", "completeness", "sample"}
+COMPLETENESS_NAME = re.compile(r"^n_|_coverage$|^coverage|completeness", re.I)
+TSDB_ROWS = 10_000_000
 
 
 def main() -> None:
@@ -58,7 +68,7 @@ def main() -> None:
 
     failed = False if args.no_tests else run_tests(args.pack, PROJECT_ROOT)
     db = DATA_DIR / f"{args.pack}.duckdb"
-    lint(layer, pack_dir, db if db.exists() and db.stat().st_size > 0 else None)
+    lint(layer, pack_dir, db if db.exists() and db.stat().st_size > 0 else None, PROJECT_ROOT)
     sys.exit(1 if failed else 0)
 
 
@@ -82,7 +92,7 @@ def run_tests(pack: str, root: Path) -> bool:
     return run.returncode != 0
 
 
-def lint(layer, pack_dir: Path, db: Path | None) -> None:
+def lint(layer, pack_dir: Path, db: Path | None, root: Path) -> None:
     raw = layer.raw
     warn: list[str] = []
     info: list[str] = []
@@ -91,14 +101,18 @@ def lint(layer, pack_dir: Path, db: Path | None) -> None:
     columns_of: dict[str, set[str]] = {}
     domains: dict[str, set[str]] = {}
     db_tables: set[str] = set()
+    row_counts: dict[str, int] = {}
     if db is not None:
         import duckdb
 
+        asof_tables = {t for j in layer.joins.values() if j.kind == "asof" for t in (j.from_.table, j.to.table)}
         with duckdb.connect(str(db), read_only=True) as con:
             db_tables = {r[0] for r in con.execute("SELECT table_name FROM information_schema.tables").fetchall()}
             for table in layer.tables:
                 if table in db_tables:
                     columns_of[table] = {r[0] for r in con.execute(f"DESCRIBE {table}").fetchall()}
+            for table in asof_tables & db_tables:
+                row_counts[table] = con.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
             domains = layer.load_domains(con)
     else:
         info.append("database not built: column-based checks use grains and join keys only")
@@ -242,12 +256,90 @@ def lint(layer, pack_dir: Path, db: Path | None) -> None:
         if not any(all(re.search(rf"\b{t}\b", sql) for t in tables) for sql in sqls):
             info.append(f"join {join.join_id} ({join.kind}): no example uses {sorted(tables)}")
 
+    design_checks(layer, root, row_counts, warn, info)
+
     for line in warn:
         print(f"WARN {line}")
     for line in info:
         print(f"INFO {line}")
     if not warn and not info:
         print("OK   lint: nothing to report")
+
+
+def design_checks(layer, root: Path, row_counts: dict[str, int], warn: list[str], info: list[str]) -> None:
+    """What the engine, the anomaly tools, value lookup and charts need (modeling.md, section 8)."""
+    raw = layer.raw
+    dims = raw["dimensions"]
+    time_dims = {name for name, d in dims.items() if name == "time" or {"year", "date"} & set(d.get("levels") or {})}
+
+    # labels and units: axis titles and the words of the claims
+    for measure_id, spec in raw["measures"].items():
+        missing = [key for key in ("label", "unit") if not spec.get(key)]
+        if missing:
+            warn.append(f"measure {measure_id}: no {' / '.join(missing)} (shown in claims and on chart axes)")
+    for name, d in dims.items():
+        for level, meta in (d.get("levels") or {}).items():
+            if not (meta or {}).get("label"):
+                warn.append(f"level {level}: no label")
+
+    # kind of measure: tools pick flows for regression and DIFF, never completeness counters
+    with_kind = [m for m, spec in raw["measures"].items() if "kind" in spec]
+    for measure_id, spec in raw["measures"].items():
+        additivity = spec.get("additivity") or {}
+        over_time = set().union(*(set(aggs) for d, aggs in additivity.items() if d in time_dims | {"all"})) \
+            if any(d in time_dims | {"all"} for d in additivity) else None
+        sum_anywhere = any("sum" in aggs for aggs in additivity.values())
+        kind = spec.get("kind")
+        if kind is not None:
+            if kind not in KINDS:
+                warn.append(f"measure {measure_id}: kind {kind!r} not in {sorted(KINDS)}")
+            elif over_time is not None and kind == "flow" and "sum" not in over_time:
+                warn.append(f"measure {measure_id}: kind flow but sum over time is not allowed")
+            elif over_time is not None and kind == "stock" and "sum" in over_time:
+                warn.append(f"measure {measure_id}: kind stock but sum over time is allowed")
+            elif kind == "value_per_unit" and sum_anywhere:
+                warn.append(f"measure {measure_id}: kind value_per_unit but sum is allowed")
+            continue
+        if with_kind:
+            warn.append(f"measure {measure_id}: no kind, while {len(with_kind)} measures have one")
+            continue
+        if over_time is None:
+            continue  # no time dimension reachable: the kind does not matter for time-series tools
+        if "sum" in over_time and COMPLETENESS_NAME.search(measure_id):
+            warn.append(f"measure {measure_id}: reads as a flow (sum over time) but looks like a completeness "
+                        f"counter - ask the user, tools must not analyse it")
+        elif "sum" not in over_time and "last" not in over_time and sum_anywhere:
+            warn.append(f"measure {measure_id}: kind not readable from additivity (sum only over "
+                        f"{sorted(d for d, a in additivity.items() if 'sum' in a)}) - ask the user")
+
+    # explanation candidates: facts connected to another fact by drill_across / asof / range
+    fact_kinds = {"fact", "factless_fact", "aggregate"}
+    facts = {t for t, spec in layer.tables.items() if (spec or {}).get("kind") in fact_kinds}
+    linked = {t for j in layer.joins.values() if j.kind in {"drill_across", "asof", "range"}
+              for t in (j.from_.table, j.to.table)}
+    measured = {t for m in layer.measures.values() for t in m.tables}
+    lonely = sorted((facts & measured) - linked)
+    if lonely:
+        info.append(f"facts no drill_across / asof / range join connects (combined only after aggregation, "
+                    f"not offered as explanation candidates): {lonely}")
+
+    # asof on very large tables: candidates for the time-series database, whose SQL has no ASOF
+    for join in layer.joins.values():
+        if join.kind != "asof":
+            continue
+        for table in (join.from_.table, join.to.table):
+            if row_counts.get(table, 0) > TSDB_ROWS:
+                warn.append(f"join {join.join_id}: asof on {table} ({row_counts[table]:,} rows); "
+                            f"a time-series-database table cannot be an asof side")
+
+    # rule ids the engine refers to
+    engine = root / "src" / "diplomka" / "engine"
+    if engine.is_dir():
+        referenced = {m for f in engine.rglob("*.py") for m in re.findall(r"\bR\d+\b", f.read_text(encoding="utf-8"))}
+        defined = {r.get("id") for r in raw.get("rules") or []}
+        missing = sorted(referenced - defined, key=lambda r: int(r[1:]))
+        if missing:
+            info.append(f"rule ids the engine code mentions but the pack does not define: {missing}")
 
 
 if __name__ == "__main__":

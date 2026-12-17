@@ -13,7 +13,8 @@ can be decided by the same reasoning.
 5. Rules
 6. Examples, glossary, starters
 7. Where caveats go
-8. Review checklist
+8. What the engine, the anomaly tools, value lookup and charts need
+9. Review checklist
 
 ## 1. Grain first
 
@@ -154,7 +155,52 @@ matters:
 
 Only write facts you verified with a query, and re-verify them in audits.
 
-## 8. Review checklist
+## 8. What the engine, the anomaly tools, value lookup and charts need
+
+The engine and its tools read the layer as data (contract.md, section 9). A wrong entry here does
+not only give a wrong number in one query, it makes a tool pick the wrong measure or miss a
+candidate. Sources: docs/decisions.md 2026-10-30 to 2026-12-16, thesis chapter 6.
+
+- **Kind of measure.** Every measure has `kind`: the thesis types stock, flow and value-per-unit,
+  plus `completeness` and `sample` (contract.md, section 6). The explanation tool fits regression
+  with a flow as the explained series, not a trending stock (decisions 2026-12-16, point 3), and
+  no tool analyses completeness counters or sample sizes. Usually the additivity decides it (`sum`
+  over time = flow, `last` and no `sum` over time = stock, no `sum` anywhere = value per unit).
+  Ask the user when it does not: a completeness counter allows `sum` over time like a flow
+  (`n_hours`), and a per-period snapshot or a survey sample count may be summed over space but
+  has neither `sum` nor `last` over time (`area_ha`, `colonies_wintered` in multi-senger).
+- **Explanation candidates.** `relate` offers measures of facts that share the cell and the date
+  with the anomaly. A context fact is a candidate only if it is reachable from the hive daily data:
+  `drill_across` through the cell (weather at cell × date, bloom per cell) or `asof` (NDVI,
+  events); in multi-senger these are the joins from `agg_colony_daily`. A context fact without such a join is invisible to "why"; say so
+  in the report or add the join.
+- **Hierarchies for scan and diff.** The proactive scan drills under the current slice along
+  hierarchies and compares sibling members and the same period last year; DIFF explains a change
+  along hierarchies. So every dimension users drill needs a coarse -> fine hierarchy with the levels
+  denormalized, and the time hierarchy must reach `year`. DIFF assumes each child has one parent;
+  a many-to-many level (cell -> district through the bridge) breaks that. How the engine handles
+  it is not decided: report it when a new hierarchy has such a level.
+- **Data-quality defaults.** The scan must not report a sensor outage as an anomaly. Every
+  aggregate that anomaly detection reads carries completeness columns, and a rule states the
+  threshold (R5 `n_hours >= 20`) and the minimum peer group (R6). The engine applies them as
+  defaults by rule id.
+- **Value lookup.** Filter values outside the domain are matched through embeddings and glossary
+  synonyms. Add synonyms for values users type differently (source-language names, abbreviations,
+  common English names: Kreis / district, Raps / rapeseed). Members of one level that differ only
+  slightly (two apple varieties) need a note, because they will come back as an ambiguity.
+- **Claims and charts.** Every measure has `label` and `unit`, every level a `label`: they are
+  the axis titles and the words of the claims. Time levels live in the time dimensions (not as
+  strings in another dimension), so the chart template can tell a time axis from categories;
+  period levels give their `format`.
+- **Time-series-database tables.** Minute data is planned in InfluxDB 3, whose SQL (DataFusion)
+  has no ASOF JOIN. Do not make a minute fact the side of an `asof` join; give context facts a
+  DuckDB aggregate (hourly, daily) as their partner, and keep a rule that the minute fact is read
+  only with tight filters (R12). The backend key itself is planned (contract.md, section 10).
+- **Examples for the fallback.** A question the `CubeQuery` cannot express escalates to free SQL,
+  where the SQL examples are the main help. Keep examples for patterns outside the structured query
+  (multi-senger: `peer_residual` with a window, `exists_event_window`, `rollup_cube`).
+
+## 9. Review checklist
 
 Use it in audits and before finishing a new pack or an extension.
 
@@ -176,4 +222,14 @@ Use it in audits and before finishing a new pack or an extension.
       cases and one multi-turn case.
 - [ ] Every asof / drill_across / bridge / range join is shown in at least one example.
 - [ ] Time zone stated; DST switch days checked.
+- [ ] Rule ids unchanged; rules the engine uses by id (`engine/checks.py`) still mean the same.
+- [ ] Every measure has a `kind` that agrees with its additivity; unclear kinds were asked.
+- [ ] Every context fact meant to explain hive anomalies is reachable from the hive daily data
+      (drill_across / asof at cell and date).
+- [ ] Drillable dimensions have hierarchies; the time hierarchy reaches `year`; many-to-many
+      levels in a hierarchy reported.
+- [ ] Glossary synonyms cover values users type in other forms; near-identical members have notes.
+- [ ] Every measure has `label` and `unit`; every level a `label`.
+- [ ] Minute (time-series-database) facts are not a side of an `asof` join.
+- [ ] Planned layer content the pack would need is reported as "contract change needed".
 - [ ] docs/data.md, docs/decisions.md and both diagrams match the pack.

@@ -14,6 +14,7 @@ otherwise, schema.py wins.
 7. metrics, rules, examples, starters
 8. eval.yaml
 9. How consumers read the layer (why some constraints exist)
+10. Planned, not in schema.py yet
 
 ## 1. Top level
 
@@ -105,7 +106,10 @@ Other constraints:
 - `requires_filter` lists plain column names of the `to` table that the query must fix to one value
   (in the ON clause, not in WHERE after the join); the grain-coverage test counts them as keys
 - `cardinality`: `many_to_one | one_to_many | one_to_one | many_to_many`
-  (`many_to_one` is tested: no duplicate `to` keys, and drill-across/asof keys must cover the target grain)
+  (`many_to_one` is tested: no duplicate `to` keys, and drill-across/asof keys must cover the target grain).
+  The duplicate-key test reads only `to.columns`, not `requires_filter`: a drill_across whose
+  keys identify a row only together with a fixed filter (one crop, one plant) is declared
+  `many_to_many` with `requires_filter` (multi-senger `daily_bloom`, `daily_crop`)
 - `optional: true`: the key may be NULL or unmatched (LEFT JOIN); without it the orphan test
   requires every `fk`/`rollup` key to find a row
 - every `asof` join makes its table pair "ASOF-only": the validator (rule R2) rejects a plain JOIN
@@ -209,8 +213,19 @@ measures:
     label: precipitation
     unit: mm
     additivity: {time: [sum, avg, max], geography: [avg, min, max]}
+    kind: flow                      # flow | stock | value_per_unit | completeness | sample
     description: Sum over time; never sum over locations (average them).
 ```
+
+- `kind` (every measure, decided 2026-12-17): what the measure is, for the engine's tools.
+  `flow` = amount per period (sum over time allowed); `stock` = state at a moment (never sum over
+  time; `last` allowed); `value_per_unit` = temperature, share, rate, yield per ha, a
+  pre-aggregated statistic (never summed); `completeness` = how much data stands behind a row
+  (`n_hours`, `*_coverage`), used for thresholds, never as an analysed series; `sample` = size of
+  a survey sample, used only through a ratio metric. Regression and DIFF use flows, and no tool
+  analyses `completeness` or `sample`. The kind must agree with `additivity` (check_pack.py warns).
+  schema.py does not parse the key yet (it stays in `layer.raw`); a reading in `Measure` is a
+  change in the user's code.
 
 - `additivity` keys are dimension names from `dimensions`, or `all`. Values come from this
   vocabulary: `sum, avg, min, max, median, stddev, last`. `count` and `corr` are always allowed by
@@ -256,7 +271,14 @@ starters:                           # example questions in the chat UI
 - R1-R3 are enforced generically by `semantic_validator.py` (additivity, ASOF-only pairs, domains);
   keep them in every pack with `enforced: true` and dataset-specific wording. R4+ are guidance for
   the LLM and the engine (`enforced: false`). Keep ids unique and in order.
+- Rule ids are an interface: `engine/checks.py` implements some rules by id (multi-senger: R5, R6
+  as default data-quality filters, R9, R12 as grain rules). Never renumber; append new rules.
+- `enforced: false` rules are recommendations, not only prompt text: the engine applies them as
+  defaults (e.g. drop days with `n_hours < 20`) or states them in the answer. Write the threshold
+  and the column in the text, so that the engine side can be implemented from it.
 - Every example must pass `validate_semantics` and execute (tested), and gets a golden snapshot.
+- Examples are SQL today: they serve the free-SQL fallback and the golden tests. The engine path
+  plans examples as engine calls (`CubeQuery` or an operator sequence), see section 10.
 
 ## 8. eval.yaml
 
@@ -280,11 +302,54 @@ Tested: metrics exist, every `agg` is in the measure's allowed aggregations, `gr
 
 ## 9. How consumers read the layer
 
+Main path (engine, `src/diplomka/engine/`, the user's code):
+
+- **Tool schemas.** Measure ids, metric ids, aggregation functions and level names become enums in
+  the JSON schema of `fill_query` and of the engine tools; the model can only pick from them.
+  Level values are not enums (domains are too large); the engine checks them (R3). So ids must be
+  self-explanatory and `label` / `unit` must be present: they are what the model chooses by and
+  what claims, answers and chart axes show.
+- **Checks** (`checks.py`), in this order: entities exist, at most one level per hierarchy,
+  aggregation allowed (`allowed_aggs`), filter values in the domain (else closest members as an
+  ambiguity), rules that depend on the fact and its grain. Two kinds of findings: error and
+  ambiguity; the engine, not the model, decides implicit / default / blocking clarification.
+- **Planner** (`planner.py`): picks the fact or aggregate that carries all measures (coarsest grain
+  first), then the join path from `joins` (`asof`, `exists`, `left` for `optional`); the
+  `requires_filter` columns go into the ON clause. A question no fact/join path covers is a
+  `PlanningError` and escalates to free SQL.
+- **Compiler**: Ibis, dialect by backend. Ibis has no ROLLUP/GROUPING SETS and DuckDB `corr` is
+  the population correlation; this matters for engine features, not for the layer.
+- **Insight tools** (`insight/`): `scan` looks under the current slice (drill-down along
+  hierarchies) and beside it (sibling members, the same period last year); `diff` explains a change
+  between two cells along hierarchies; `relate` explains a measure by measures of other facts
+  that share the cell and the date (candidates from the layer, not from the model), with
+  correlation and regression with lag (decisions 2026-12-16). They all depend on correct
+  hierarchies, joins and additivity.
+- **Claims and charts**: measure label and unit, level label; the chart template follows the kind
+  of analysis and the level type (time level -> line, categorical -> bars).
+- **Value lookup**: a filter value outside the domain is looked up semantically (embeddings + the
+  glossary synonyms): one clear match is used implicitly, several are an ambiguity, none is a
+  blocking question (decisions 2026-12-08, point 3).
+
+Fallback path and UI:
+
 - `prompts.py` renders domain, notes, glossary, measures (with additivity), levels (with domain
   values), tables (with DESCRIBE columns, grain, description), joins (condition + note), rules and
-  examples into the LLM prompts. Text you write is what the model sees: be concrete, name tables
-  and columns, say what NULL means.
+  examples into the LLM prompts for the free-SQL rung. Text you write is what the model sees: be
+  concrete, name tables and columns, say what NULL means.
 - `semantic_validator.py`: R1 by column name, R2 for asof pairs, R3 for `domain: from_data` levels.
-- The user's OLAP engine (Python + Ibis) reads the same YAML: `allowed_aggs` per dimension, join
-  path choice from `joins`, grain rules. Ibis has no ROLLUP/GROUPING SETS and DuckDB `corr` only
-  as population correlation; this matters for engine-side features, not for the layer.
+- `starters` are shown as clickable example questions at the start of a conversation.
+
+## 10. Planned, not in schema.py yet
+
+Agreed in the design; the loader does not define them yet. Do not add keys for them: when a pack
+would use one, put it into the report as "contract change needed" (with the decision) and let the
+user define the format.
+
+| What | Decision | Note |
+|---|---|---|
+| storage backend per table (DuckDB or InfluxDB 3) | 2026-11-13 (2nd entry, point 3), 2026-12-01 points 1, 3 | minute data (`fact_hive_minute`) in InfluxDB 3, aggregates, dimensions and context in DuckDB; column types for InfluxDB come from `information_schema.columns`, not from the layer; how measurement / tags / fields map to dimensions and measures is open |
+| `kind` parsed by the loader (`Measure.kind`) and documented in the schema.py docstring | 2026-12-17 | the packs already carry the key; until then code reads `layer.raw["measures"][id]["kind"]` |
+| default values for non-blocking clarification (time range, default variant of a measure, default aggregation when several are allowed) | 2026-12-01 point 7 | changes schema.py and tests |
+| examples as engine calls (`CubeQuery`, operator sequences) instead of SQL | 2026-10-30 point 3 | SQL examples stay for the free-SQL fallback and golden tests |
+| eval cases with operator sequences, navigate vs. engage, clarification level, questions with known answers (injected anomalies, events) | 2026-11-14 point 3, 2026-11-22 | eval.yaml today checks only the intent |
