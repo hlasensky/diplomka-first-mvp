@@ -5,9 +5,9 @@ authors: Sarawagi, Sunita
 year: 1999
 venue: Proceedings of the 25th VLDB Conference, Edinburgh, pp. 42–53
 kind: conference
-status: candidate
+status: confirmed
 verified: true
-precteno: ne         # ne | abstrakt | uvod-zaver | prolet | cele – jak daleko jsem paper četl (mění jen já)
+precteno: prolet
 chapters: []
 concepts:
   - olap

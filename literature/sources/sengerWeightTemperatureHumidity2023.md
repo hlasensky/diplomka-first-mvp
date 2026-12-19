@@ -5,7 +5,7 @@ authors: Senger, Diren; Gruber, Clemens; Kluss, Thorsten; Johannsen, Carolin
 year: 2023
 venue: Zenodo (dataset)
 kind: misc
-status: candidate
+status: confirmed
 verified: true
 precteno: ne
 chapters: []

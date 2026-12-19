@@ -1,15 +1,20 @@
 ---
 citekey: vassiliadisRollUpsDrillDownsIntentional2019
 title: "Beyond Roll-Up's and Drill-Down's: An Intentional Analytics Model to Reinvent OLAP (Long-Version)"
-authors: "Vassiliadis, Panos; Marcel, Patrick; Rizzi, Stefano"
+authors: Vassiliadis, Panos; Marcel, Patrick; Rizzi, Stefano
 year: 2019
 venue: "Information Systems 85, pp. 68–91 (PDF: arXiv 1812.07854v2, long version)"
-kind: journal   # journal | conference | preprint | book | misc
-status: candidate   # confirmed | candidate | rejected
-verified: false     # true = tvrzení ověřená proti PDF mnou
-precteno: ne         # ne | abstrakt | uvod-zaver | prolet | cele – jak daleko jsem paper četl (mění jen já)
+kind: journal
+status: candidate
+verified: true
+precteno: prolet
 chapters: []
-concepts: [intentional-analytics, olap, interestingness, guided-data-exploration, anomaly-detection]
+concepts:
+  - intentional-analytics
+  - olap
+  - interestingness
+  - guided-data-exploration
+  - anomaly-detection
 uroven: 1
 ---
 

@@ -5,7 +5,7 @@ authors: Gray, Alison; Adjlane, Noureddine; Arab, Alireza; Ballis, Alexis; et al
 year: 2022
 venue: Journal of Apicultural Research 62(2), pp. 204–210
 kind: journal
-status: candidate
+status: confirmed
 verified: true
 precteno: ne
 chapters: []

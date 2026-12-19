@@ -5,7 +5,7 @@ authors: Gu, Ken; Shang, Ruoxi; Althoff, Tim; Wang, Chenglong; Drucker, Steven M
 year: 2024
 venue: Proceedings of the CHI Conference on Human Factors in Computing Systems (CHI '24), ACM, s. 1–22
 kind: conference
-status: candidate
+status: confirmed
 verified: true
 precteno: prolet
 chapters: []
