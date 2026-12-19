@@ -1,6 +1,6 @@
 ---
 type: qc
-generated: 2026-11-05
+generated: 2026-12-19
 ---
 
 > Generováno `literature/tools/litqc.py`, needitovat ručně.
@@ -24,4 +24,5 @@ Zdroj: [[chatterjeeIoTAnomalyDetection2022]]
 | C3 | supported | 2 | 3/3 | 1.00 |  |
 | C4 | supported | 1, 12 | 2/2 | 0.89 |  |
 | C5 | supported | 12, 13 | 4/4 | 1.00 |  |
+| C6 | supported | 2 | 2/2 | 1.00 |  |
 

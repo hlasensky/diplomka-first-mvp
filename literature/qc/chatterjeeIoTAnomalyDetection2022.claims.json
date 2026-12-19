@@ -108,7 +108,23 @@
       "note": "",
       "fix": "",
       "claim_sha": "a6044863748f"
+    },
+    "C6": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Furthermore, data often contain noise, and when the signal-to-noise ratio is low, the magnitude of noise resembles true anomalies."
+        },
+        {
+          "page": 2,
+          "quote": "The complexity increases as the number of interconnected systems grows and the variety of input data types."
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "98b233de256c"
     }
   },
-  "stamped": "2026-11-05"
+  "stamped": "2026-12-19"
 }

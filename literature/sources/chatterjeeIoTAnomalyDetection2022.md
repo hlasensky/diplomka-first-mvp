@@ -24,6 +24,7 @@ Přehled [[anomaly-detection|detekce anomálií]] v [[internet-of-things|IoT]] n
 - C3: Anomálie jsou vzácné události, které se výrazně odchylují od běžného chování v jednom bodě, v určitém kontextu či časovém úseku (např. sezóna) nebo v celé datové sadě a vznikají z vnějších příčin, jako je porucha senzoru nebo útok; „normální“ chování se navíc v čase mění (např. změna obsazenosti domácnosti mění spotřebu). (s. 2, §1, §2.1)
 - C4: Většina publikací spadá do bezpečnosti sítí a infrastruktury, monitorování senzorů, chytré domácnosti a smart city; podle autorů neexistuje jeden nejlepší obecný algoritmus, ale řada metod specifických pro danou aplikaci. (s. 1, Abstract; s. 12, §5)
 - C5: Otevřené problémy: získat anotovaná data je drahé a ne vždy možné, proto jsou žádoucí samo-, polo- a neřízené online metody; integrace dat z více typů senzorů; drift dat a konceptu (model by se měl proaktivně přizpůsobovat) a augmentace dat tam, kde chybí dostatek dat. (s. 12, §5; s. 13, §5)
+- C6: Data často obsahují šum, a když je poměr signálu k šumu nízký, velikost šumu se podobá skutečným anomáliím; složitost roste s počtem propojených systémů a s rozmanitostí typů vstupních dat ([[anomaly-detection]]). (s. 2, §1)
 
 ## Vztah k mé práci
 
