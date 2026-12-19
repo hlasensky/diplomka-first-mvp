@@ -1,15 +1,20 @@
 ---
 citekey: liuLLMassistedConversationalNavigation2026
-title: "LLM-Assisted Conversational Navigation over Multidimensional Data Cubes"
-authors: "Liu, Xiufeng; Yang, Yanyan"
+title: LLM-Assisted Conversational Navigation over Multidimensional Data Cubes
+authors: Liu, Xiufeng; Yang, Yanyan
 year: 2026
-venue: "Expert Systems with Applications 328, 132958"
-kind: journal   # journal | conference | preprint | book | misc
-status: candidate   # confirmed | candidate | rejected
-verified: false     # true = tvrzení ověřená proti PDF mnou
-precteno: ne         # ne | abstrakt | uvod-zaver | prolet | cele – jak daleko jsem paper četl (mění jen já)
+venue: Expert Systems with Applications 328, 132958
+kind: journal
+status: confirmed
+verified: true
+precteno: cele
 chapters: []
-concepts: [conversational-olap, guided-data-exploration, olap, interestingness, llm-data-agents]
+concepts:
+  - conversational-olap
+  - guided-data-exploration
+  - olap
+  - interestingness
+  - llm-data-agents
 uroven: 1
 ---
 
@@ -27,6 +32,7 @@ NavLLM řeší doporučení dalšího pohledu při navigaci v OLAP kostce: kostk
 - C6: Výsledky (Tab. 3): NavLLM má nejvyšší striktní hit rate 0,525 (LLM-Only 0,300, BFS 0,350; vůči LLM-Only p = 0,041) a kumulativní zajímavost 13,21 proti 7,74 u LLM-Only (p = 0,002, +71 %), 6,88 u Heuristic-Nav a 5,96 u Random-Nav (obojí p < 0,001); abstrakt to uvádí jako +92 % proti čistě datovým heuristikám. V relaxed hit rate je NavLLM (0,800) pod LLM-Only (0,875) i Heuristic-Nav (0,950), vůči Random-Nav není rozdíl v hit rate signifikantní (p = 0,194). Redundance 55,4 % vs. 66,5 % u LLM-Only. (s. 1, abstrakt; s. 11, §7.2.1, Tab. 3; s. 12, §7.2.2, §7.2.4, Tab. 4, Tab. 6)
 - C7: Ablace a robustnost: bez I_pref klesne hit rate z 0,53 na 0,36, bez I_data na 0,40 (ale s nejvyšším pokrytím 12,7 a kumulativní zajímavostí 11,3), bez I_div na 0,30 s redundancí 0,72 (Tab. 7). I_data a I_pref se na top-1 kandidátovi neshodnou v 66,1 % ze 112 kroků; v 74 konfliktech zasáhne cíl kandidát preferovaný I_pref v 35,1 %, I_data v 13,5 % a hybrid v 27,0 %. Parafráze promluv nemění kumulativní zajímavost (p > 0,63; Welchův test je uveden jen pro kumulativní zajímavost, striktní hit rate kolísá 0,100–0,275), záměna DeepSeek-V3 za GPT-4o nedává signifikantní rozdíl (p > 0,29) a pět opakovaných běhů dává 11,18 ± 0,42; tyto robustnostní experimenty ale vycházejí z jiné úrovně než Tab. 3 (NavLLM/DeepSeek-V3: striktní hit rate 0,275, CI 11,32 vs. 0,525 a 13,21) a článek rozdíl nevysvětluje. (s. 12, §7.3; s. 13, Tab. 7, Tab. 9, Tab. 10, §7.5.1–7.5.4; s. 14, Tab. 11; s. 11, Tab. 3)
 - C8: Omezení podle autorů: jen kostky s malým počtem dimenzí (3–4) a měr (2–5), in-memory engine do 30M řádků, cílové pohledy odrážejí operacionalizaci autorů, automatické simulace s předem danými promluvami místo studie se skutečnými analytiky, jediný LLM v hlavních experimentech, kvalita vysvětlení nebyla formálně hodnocena, nutnost čistého star schématu s hierarchiemi a citlivost LLM na formulaci promptu a pořadí kandidátů. Na ManufacturingCube vede datová heuristika (Heuristic-Nav, hit rate 0,667). (s. 12, §7.2.3; s. 15, §8.1, §8.3; s. 16, §8.3)
+- C9: Kvalitativní analýza chyb baseline LLM-Only (bez uvedených počtů) uvádí tři slabiny: doslovnost a „tunelové vidění“ (na obecnou otázku typu „sales performance“ LLM-Only často doporučuje vysoké agregace nebo očividné drill-downy, např. podle času, které otázce sémanticky odpovídají, ale nemusí být informativní, kdežto NavLLM pomocí I_data rozpozná dimenzi s vysokou variancí, např. Region, a navede průzkum tam), slepotu k datům (doporučuje podle sémantické věrohodnosti bez znalosti rozdělení dat, často drill-down do řídkých nebo uniformních segmentů s nízkou zajímavostí) a redundantní průzkum (bez I_div často cyklí mezi sémanticky podobnými pohledy, např. přepínáním souvisejících filtrů, aniž by šlo hlouběji do kostky). Závěr autorů: LLM jsou silné v rozpoznání záměru, ale bez kontextu rozdělení dat nejsou efektivní samostatní navigátoři ([[llm-data-agents]], [[guided-data-exploration]]). (s. 14, §7.7)
 
 ## Vztah k mé práci
 

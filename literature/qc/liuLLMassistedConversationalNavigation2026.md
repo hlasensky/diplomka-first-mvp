@@ -1,6 +1,6 @@
 ---
 type: qc
-generated: 2026-12-01
+generated: 2026-12-19
 ---
 
 > Generováno `literature/tools/litqc.py`, needitovat ručně.
@@ -40,4 +40,5 @@ Zdroj: [[liuLLMassistedConversationalNavigation2026]]
 | C6 | supported | 1, 11, 12 | 4/4 | 1.00 |  |
 | C7 | supported | 11, 12, 13, 14 | 4/4 | 1.00 |  |
 | C8 | supported | 12, 15, 16 | 4/4 | 0.82 |  |
+| C9 | supported | 14 | 4/4 | 0.94 |  |
 

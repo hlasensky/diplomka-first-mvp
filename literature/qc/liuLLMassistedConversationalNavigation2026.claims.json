@@ -192,7 +192,31 @@
       "note": "",
       "fix": "",
       "claim_sha": "9fc2191a4ce4"
+    },
+    "C9": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 14,
+          "quote": "often recommends high-level aggregations or obvious drill-downs (e.g., by Time) that semantically match the query but may be uninformative. In contrast, NavLLM uses 𝐼data to detect that a specific dimension (e.g., Region) has high variance and steers the exploration"
+        },
+        {
+          "page": 14,
+          "quote": "LLM-Only recommends views based on semantic plausibility without awareness of the underlying data distribution. It frequently suggests drilling down into segments that turn out to be sparse or uniform (low interestingness)."
+        },
+        {
+          "page": 14,
+          "quote": "LLM-Only often cycles between semantically similar views (e.g., switching between related filters) without progressing deeper into the cube."
+        },
+        {
+          "page": 14,
+          "quote": "These observations confirm that while LLMs are powerful intent parsers, they lack the necessary context of data distribution to be effective independent navigators."
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "addfb56075ae"
     }
   },
-  "stamped": "2026-12-01"
+  "stamped": "2026-12-19"
 }
