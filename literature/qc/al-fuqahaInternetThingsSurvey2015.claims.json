@@ -192,7 +192,31 @@
       "note": "",
       "fix": "",
       "claim_sha": "2a158a61abfa"
+    },
+    "C9": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "The IoT communication technologies connect heterogeneous objects together to deliver specific smart services."
+        },
+        {
+          "page": 4,
+          "quote": "Typically, the IoT nodes should operate using low power in the presence of lossy and noisy communication links."
+        },
+        {
+          "page": 4,
+          "quote": "Examples of communication protocols used for the IoT are WiFi, Bluetooth, IEEE 802.15.4, Z-wave, and LTE-Advanced."
+        },
+        {
+          "page": 4,
+          "quote": "Another communication technology is WiFi that uses radio waves to exchange data amongst things within 100 m range"
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "d758eb7c10f6"
     }
   },
-  "stamped": "2026-10-05"
+  "stamped": "2026-12-19"
 }

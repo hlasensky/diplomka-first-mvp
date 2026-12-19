@@ -1,6 +1,6 @@
 ---
 type: qc
-generated: 2026-11-05
+generated: 2026-12-19
 ---
 
 > Generováno `literature/tools/litqc.py`, needitovat ručně.
@@ -35,4 +35,5 @@ Zdroj: [[al-fuqahaInternetThingsSurvey2015]]
 | C6 | supported | 10 | 4/4 | 1.00 |  |
 | C7 | supported | 3, 5, 6 | 4/4 | 1.00 |  |
 | C8 | supported | 16, 18, 26 | 4/4 | 1.00 |  |
+| C9 | supported | 4 | 4/4 | 1.00 |  |
 
