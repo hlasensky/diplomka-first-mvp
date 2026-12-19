@@ -1,6 +1,6 @@
 ---
 type: qc
-generated: 2026-11-15
+generated: 2026-12-19
 ---
 
 > Generováno `literature/tools/litqc.py`, needitovat ručně.
@@ -71,4 +71,5 @@ Zdroj: [[hyndmanForecastingPrinciplesPractice2021]]
 | C5 | supported | 84, 85 | 3/3 | 0.90 |  |
 | C6 | supported | 92 | 4/4 | 1.00 |  |
 | C7 | supported | 99 | 3/3 | 1.00 |  |
+| C8 | supported | 44, 45, 47, 48 | 4/4 | 1.00 |  |
 

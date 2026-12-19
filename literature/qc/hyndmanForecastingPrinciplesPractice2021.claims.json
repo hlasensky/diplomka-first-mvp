@@ -156,7 +156,31 @@
       "note": "",
       "fix": "",
       "claim_sha": "d03e6cde9a6f"
+    },
+    "C8": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 44,
+          "quote": "The purpose of these adjustments and transformations is to simplify the patterns in the historical data by removing known sources of variation, or by making the pattern more consistent across the whole data set."
+        },
+        {
+          "page": 45,
+          "quote": "possible for the total number of beds to increase, but the number of beds per thousand people to decrease."
+        },
+        {
+          "page": 47,
+          "quote": "This is actually a modified Box-Cox transformation, discussed in Bickel & Doksum (1981), which allows for negative values of"
+        },
+        {
+          "page": 48,
+          "quote": "which makes the size of the seasonal variation about the same across the whole series, as that makes the forecasting model simpler."
+        }
+      ],
+      "note": "",
+      "fix": "",
+      "claim_sha": "ae7a79315996"
     }
   },
-  "stamped": "2026-11-15"
+  "stamped": "2026-12-19"
 }

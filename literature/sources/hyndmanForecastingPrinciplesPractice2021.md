@@ -1,15 +1,17 @@
 ---
 citekey: hyndmanForecastingPrinciplesPractice2021
 title: "Forecasting: Principles and Practice"
-authors: "Hyndman, Rob J.; Athanasopoulos, George"
+authors: Hyndman, Rob J.; Athanasopoulos, George
 year: 2021
-venue: "OTexts, Melbourne, 3. vydání"
-kind: book   # journal | conference | preprint | book | misc
-status: candidate   # confirmed | candidate | rejected
-verified: false     # true = tvrzení ověřená proti PDF mnou
-precteno: ne         # ne | abstrakt | uvod-zaver | prolet | cele – jak daleko jsem paper četl (mění jen já)
+venue: OTexts, Melbourne, 3. vydání
+kind: book
+status: confirmed
+verified: true
+precteno: prolet
 chapters: []
-concepts: [time-series-analysis, anomaly-detection]
+concepts:
+  - time-series-analysis
+  - anomaly-detection
 uroven: 1
 ---
 
@@ -26,6 +28,7 @@ Volně dostupná učebnice předpovídání časových řad. Pro práci jsou pod
 - C5: Jako referenční (benchmark) metody kniha používá jednoduché předpovědi, mezi nimi naivní (všechny předpovědi = poslední pozorování) a sezónní naivní (předpověď = poslední pozorovaná hodnota ze stejné sezóny, např. stejného měsíce předchozího roku). (s. 84–85, §5.2)
 - C6: Dobrá předpovědní metoda má rezidua nekorelovaná a s nulovým průměrem (jinak v nich zbývá informace, resp. předpovědi jsou vychýlené); užitečné, ale ne nutné je, aby měla konstantní rozptyl a normální rozdělení. (s. 92–93, §5.4)
 - C7: Predikční interval udává interval, ve kterém s danou pravděpodobností očekáváme budoucí hodnotu; při normálním rozdělení je 95% interval pro předpověď h kroků dopředu ŷ ± 1,96 σ̂_h, kde σ̂_h je odhad směrodatné odchylky rozdělení předpovědi. (s. 99, §5.5)
+- C8: Úpravy historických dat mají zjednodušit vzory v řadě odstraněním známých zdrojů variability nebo tím, že vzor bude konzistentnější v celé řadě; kniha uvádí čtyři: kalendářní úpravu (např. průměrné tržby na obchodní den místo celkových měsíčních tržeb, protože měsíce mají různý počet obchodních dní), úpravu na velikost populace (data na osobu, resp. na tisíc obyvatel; celkový počet lůžek může růst, zatímco počet na tisíc obyvatel klesá), inflační úpravu cenovým indexem a matematické transformace. Když variabilita roste nebo klesá s úrovní řady, může být užitečná transformace, často logaritmus, jehož změny odpovídají relativním (procentním) změnám na původní škále; pro nulové nebo záporné hodnoty logaritmus nelze použít. Box-Coxovy transformace s parametrem λ zahrnují logaritmus (λ = 0) i mocninné transformace; uvedená modifikovaná verze (Bickel a Doksum) připouští záporné hodnoty, pokud λ > 0. Dobré λ je takové, při kterém je velikost sezónních výkyvů přibližně stejná v celé řadě. ([[time-series-analysis]]) (s. 44–48, §3.1)
 
 ## Vztah k mé práci
 
