@@ -1,0 +1,87 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+ "description": "Horizontový graf: srovnání mnoha řad na malé ploše; pásma spočítaná předem.",
+ "usermeta": {
+  "data": {
+   "pasma": {
+    "columns": {
+     "datum": "temporal",
+     "rada": "nominal",
+     "hodnota": "quantitative",
+     "pasmo": "nominal",
+     "y": "quantitative"
+    }
+   }
+  }
+ },
+ "data": {
+  "name": "pasma"
+ },
+ "facet": {
+  "row": {
+   "field": "rada",
+   "header": {
+    "labelAlign": "right",
+    "labelAngle": 0,
+    "labelPadding": 4
+   },
+   "title": null,
+   "type": "nominal"
+  }
+ },
+ "spec": {
+  "mark": {
+   "type": "area",
+   "interpolate": "monotone"
+  },
+  "encoding": {
+   "color": {
+    "field": "pasmo",
+    "scale": {
+     "domain": [
+      "+1",
+      "+2",
+      "−1",
+      "−2"
+     ],
+     "range": [
+      "#9ecae1",
+      "#2171b5",
+      "#fdae6b",
+      "#d94801"
+     ]
+    },
+    "title": "pásmo",
+    "type": "nominal"
+   },
+   "x": {
+    "axis": {
+     "format": "%b",
+     "labelAngle": 0,
+     "tickCount": {
+      "interval": "month",
+      "step": 3
+     },
+     "title": null
+    },
+    "field": "datum",
+    "type": "temporal"
+   },
+   "y": {
+    "axis": null,
+    "field": "y",
+    "scale": {
+     "domain": [
+      0,
+      5.1773579584558265
+     ]
+    },
+    "stack": null,
+    "type": "quantitative"
+   }
+  },
+  "height": 8,
+  "width": 105
+ },
+ "spacing": 2
+}

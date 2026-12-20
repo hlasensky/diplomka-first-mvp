@@ -1,0 +1,77 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+ "description": "Dlaždicová mapa: hodnota dne v mřížce den v týdnu × týden, hodnotu nese barva.",
+ "usermeta": {
+  "data": {
+   "mrizka": {
+    "columns": {
+     "datum": "temporal",
+     "hodnota": "quantitative",
+     "den": "quantitative",
+     "tyden": "quantitative"
+    }
+   }
+  }
+ },
+ "data": {
+  "name": "mrizka"
+ },
+ "mark": {
+  "type": "rect",
+  "stroke": "white",
+  "strokeWidth": 0.4
+ },
+ "encoding": {
+  "color": {
+   "field": "hodnota",
+   "legend": {
+    "gradientLength": 50,
+    "gradientThickness": 8
+   },
+   "scale": {
+    "scheme": "viridis"
+   },
+   "title": "hodnota",
+   "type": "quantitative"
+  },
+  "x": {
+   "axis": {
+    "domain": false,
+    "labelAngle": 0,
+    "labelExpr": "{\"0\": \"led\", \"5\": \"úno\", \"9\": \"bře\", \"13\": \"dub\", \"18\": \"kvě\", \"22\": \"čvn\", \"26\": \"čvc\", \"31\": \"srp\", \"35\": \"zář\", \"39\": \"říj\", \"44\": \"lis\", \"48\": \"pro\"}[datum.value]",
+    "labelFontSize": 7,
+    "ticks": false,
+    "values": [
+     0,
+     5,
+     9,
+     13,
+     18,
+     22,
+     26,
+     31,
+     35,
+     39,
+     44,
+     48
+    ]
+   },
+   "field": "tyden",
+   "title": null,
+   "type": "ordinal"
+  },
+  "y": {
+   "axis": {
+    "domain": false,
+    "labelExpr": "[\"po\", \"út\", \"st\", \"čt\", \"pá\", \"so\", \"ne\"][datum.value]",
+    "labelFontSize": 7,
+    "ticks": false
+   },
+   "field": "den",
+   "title": null,
+   "type": "ordinal"
+  }
+ },
+ "height": 52,
+ "width": 300
+}

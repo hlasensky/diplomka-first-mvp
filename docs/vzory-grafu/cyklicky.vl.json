@@ -1,0 +1,120 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+ "description": "Cyklický graf / graf sezónních podřad: vývoj napříč roky pro každý měsíc a průměr měsíce.",
+ "usermeta": {
+  "data": {
+   "pozice": {
+    "columns": {
+     "datum": "temporal",
+     "hodnota": "quantitative",
+     "rok": "quantitative",
+     "mesic": "quantitative",
+     "x": "quantitative"
+    }
+   },
+   "prumery": {
+    "columns": {
+     "mesic": "quantitative",
+     "hodnota": "quantitative",
+     "x0": "quantitative",
+     "x1": "quantitative"
+    }
+   }
+  }
+ },
+ "layer": [
+  {
+   "data": {
+    "name": "prumery"
+   },
+   "mark": {
+    "type": "rule",
+    "color": "#f58518",
+    "strokeWidth": 1.2
+   },
+   "encoding": {
+    "x": {
+     "axis": {
+      "grid": false,
+      "labelAngle": 0,
+      "labelExpr": "[\"led\", \"úno\", \"bře\", \"dub\", \"kvě\", \"čvn\", \"čvc\", \"srp\", \"zář\", \"říj\", \"lis\", \"pro\"][round((datum.value - 2.5) / 8)]",
+      "labelOverlap": false,
+      "ticks": false,
+      "title": null,
+      "values": [
+       2.5,
+       18.5,
+       34.5,
+       50.5,
+       66.5,
+       82.5
+      ]
+     },
+     "field": "x0",
+     "type": "quantitative"
+    },
+    "x2": {
+     "field": "x1"
+    },
+    "y": {
+     "field": "hodnota",
+     "type": "quantitative"
+    }
+   }
+  },
+  {
+   "data": {
+    "name": "pozice"
+   },
+   "mark": {
+    "type": "line",
+    "color": "#4c78a8",
+    "point": {
+     "color": "#4c78a8",
+     "size": 6
+    },
+    "strokeWidth": 1
+   },
+   "encoding": {
+    "detail": {
+     "field": "mesic",
+     "type": "nominal"
+    },
+    "x": {
+     "axis": {
+      "grid": false,
+      "labelAngle": 0,
+      "labelExpr": "[\"led\", \"úno\", \"bře\", \"dub\", \"kvě\", \"čvn\", \"čvc\", \"srp\", \"zář\", \"říj\", \"lis\", \"pro\"][round((datum.value - 2.5) / 8)]",
+      "labelOverlap": false,
+      "ticks": false,
+      "title": null,
+      "values": [
+       2.5,
+       18.5,
+       34.5,
+       50.5,
+       66.5,
+       82.5
+      ]
+     },
+     "field": "x",
+     "scale": {
+      "domain": [
+       -1,
+       94
+      ],
+      "nice": false
+     },
+     "type": "quantitative"
+    },
+    "y": {
+     "field": "hodnota",
+     "title": "hodnota",
+     "type": "quantitative"
+    }
+   }
+  }
+ ],
+ "height": 68,
+ "width": 165
+}

@@ -1,0 +1,126 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+ "description": "Čárový graf: průběh v čase, mezera v datech (pás bez čáry) a zvýrazněná odlehlá hodnota.",
+ "usermeta": {
+  "data": {
+   "rada": {
+    "columns": {
+     "datum": "temporal",
+     "hodnota": "quantitative"
+    }
+   },
+   "mezery": {
+    "columns": {
+     "od": "temporal",
+     "do": "temporal"
+    }
+   },
+   "odlehle": {
+    "columns": {
+     "datum": "temporal",
+     "hodnota": "quantitative"
+    }
+   }
+  }
+ },
+ "layer": [
+  {
+   "data": {
+    "name": "mezery"
+   },
+   "mark": {
+    "type": "rect",
+    "color": "#eeeeee"
+   },
+   "encoding": {
+    "x": {
+     "field": "od",
+     "type": "temporal"
+    },
+    "x2": {
+     "field": "do"
+    }
+   }
+  },
+  {
+   "data": {
+    "name": "mezery"
+   },
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "top",
+    "color": "#777",
+    "dx": 3,
+    "dy": 6,
+    "fontSize": 7,
+    "text": "chybí data"
+   },
+   "encoding": {
+    "x": {
+     "field": "do",
+     "type": "temporal"
+    },
+    "y": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "data": {
+    "name": "rada"
+   },
+   "mark": {
+    "type": "line",
+    "color": "#4c78a8",
+    "strokeWidth": 1
+   },
+   "encoding": {
+    "x": {
+     "axis": {
+      "format": "%b",
+      "labelAngle": 0,
+      "tickCount": {
+       "interval": "month",
+       "step": 2
+      },
+      "title": null
+     },
+     "field": "datum",
+     "type": "temporal"
+    },
+    "y": {
+     "field": "hodnota",
+     "scale": {
+      "zero": false
+     },
+     "title": "hodnota",
+     "type": "quantitative"
+    }
+   }
+  },
+  {
+   "data": {
+    "name": "odlehle"
+   },
+   "mark": {
+    "type": "point",
+    "color": "#d62728",
+    "size": 40,
+    "strokeWidth": 1.2
+   },
+   "encoding": {
+    "x": {
+     "field": "datum",
+     "type": "temporal"
+    },
+    "y": {
+     "field": "hodnota",
+     "type": "quantitative"
+    }
+   }
+  }
+ ],
+ "height": 68,
+ "width": 165
+}

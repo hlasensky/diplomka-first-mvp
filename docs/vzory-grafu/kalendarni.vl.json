@@ -1,0 +1,157 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+ "description": "Kalendářní zobrazení: průměrné průběhy shluků dnů a kalendář obarvený podle shluku.",
+ "usermeta": {
+  "data": {
+   "profily": {
+    "columns": {
+     "hodina": "quantitative",
+     "shluk": "nominal",
+     "hodnota": "quantitative"
+    }
+   },
+   "dny": {
+    "columns": {
+     "datum": "temporal",
+     "shluk": "nominal",
+     "den": "quantitative",
+     "tyden": "quantitative"
+    }
+   }
+  }
+ },
+ "hconcat": [
+  {
+   "data": {
+    "name": "profily"
+   },
+   "mark": {
+    "type": "line",
+    "strokeWidth": 1.2
+   },
+   "encoding": {
+    "color": {
+     "field": "shluk",
+     "legend": {
+      "orient": "right"
+     },
+     "scale": {
+      "domain": [
+       "pracovní den",
+       "volný den",
+       "bez dat"
+      ],
+      "range": [
+       "#4c78a8",
+       "#f58518",
+       "#e0e0e0"
+      ]
+     },
+     "title": null,
+     "type": "nominal"
+    },
+    "x": {
+     "axis": {
+      "values": [
+       0,
+       6,
+       12,
+       18
+      ]
+     },
+     "field": "hodina",
+     "scale": {
+      "domain": [
+       0,
+       23
+      ],
+      "nice": false
+     },
+     "title": "hodina",
+     "type": "quantitative"
+    },
+    "y": {
+     "field": "hodnota",
+     "title": "odchylka",
+     "type": "quantitative"
+    }
+   },
+   "height": 52,
+   "title": "průměrné průběhy",
+   "width": 60
+  },
+  {
+   "data": {
+    "name": "dny"
+   },
+   "mark": {
+    "type": "rect",
+    "stroke": "white",
+    "strokeWidth": 0.6
+   },
+   "encoding": {
+    "color": {
+     "field": "shluk",
+     "legend": {
+      "orient": "right"
+     },
+     "scale": {
+      "domain": [
+       "pracovní den",
+       "volný den",
+       "bez dat"
+      ],
+      "range": [
+       "#4c78a8",
+       "#f58518",
+       "#e0e0e0"
+      ]
+     },
+     "title": null,
+     "type": "nominal"
+    },
+    "x": {
+     "axis": {
+      "domain": false,
+      "labelAngle": 0,
+      "labelExpr": "{\"0\": \"led\", \"5\": \"úno\", \"9\": \"bře\", \"13\": \"dub\", \"18\": \"kvě\", \"22\": \"čvn\", \"26\": \"čvc\", \"31\": \"srp\", \"35\": \"zář\", \"39\": \"říj\", \"44\": \"lis\", \"48\": \"pro\"}[datum.value]",
+      "labelFontSize": 7,
+      "ticks": false,
+      "values": [
+       0,
+       5,
+       9,
+       13,
+       18,
+       22,
+       26,
+       31,
+       35,
+       39,
+       44,
+       48
+      ]
+     },
+     "field": "tyden",
+     "title": null,
+     "type": "ordinal"
+    },
+    "y": {
+     "axis": {
+      "domain": false,
+      "labelExpr": "[\"po\", \"út\", \"st\", \"čt\", \"pá\", \"so\", \"ne\"][datum.value]",
+      "labelFontSize": 7,
+      "ticks": false
+     },
+     "field": "den",
+     "title": null,
+     "type": "ordinal"
+    }
+   },
+   "height": 52,
+   "title": "kalendář 2023",
+   "width": 230
+  }
+ ],
+ "spacing": 12
+}

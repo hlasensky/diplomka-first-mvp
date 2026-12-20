@@ -1,0 +1,136 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+ "description": "Spirálový graf: stejná data při dvou délkách cyklu; souřadnice spirály spočítané předem.",
+ "usermeta": {
+  "data": {
+   "spirala_28": {
+    "columns": {
+     "datum": "temporal",
+     "pocet": "quantitative",
+     "x": "quantitative",
+     "y": "quantitative",
+     "cyklus": "nominal"
+    }
+   },
+   "spirala_24": {
+    "columns": {
+     "datum": "temporal",
+     "pocet": "quantitative",
+     "x": "quantitative",
+     "y": "quantitative",
+     "cyklus": "nominal"
+    }
+   }
+  }
+ },
+ "hconcat": [
+  {
+   "data": {
+    "name": "spirala_28"
+   },
+   "mark": {
+    "type": "circle",
+    "opacity": 1,
+    "size": 7
+   },
+   "encoding": {
+    "color": {
+     "field": "pocet",
+     "legend": {
+      "gradientLength": 50,
+      "gradientThickness": 8
+     },
+     "scale": {
+      "scheme": "viridis"
+     },
+     "title": "počet",
+     "type": "quantitative"
+    },
+    "x": {
+     "axis": null,
+     "field": "x",
+     "scale": {
+      "domain": [
+       -10.633333333333335,
+       10.633333333333335
+      ],
+      "nice": false
+     },
+     "type": "quantitative"
+    },
+    "y": {
+     "axis": null,
+     "field": "y",
+     "scale": {
+      "domain": [
+       -10.633333333333335,
+       10.633333333333335
+      ],
+      "nice": false
+     },
+     "type": "quantitative"
+    }
+   },
+   "height": 76,
+   "title": "délka cyklu 28 dní",
+   "width": 76
+  },
+  {
+   "data": {
+    "name": "spirala_24"
+   },
+   "mark": {
+    "type": "circle",
+    "opacity": 1,
+    "size": 7
+   },
+   "encoding": {
+    "color": {
+     "field": "pocet",
+     "legend": {
+      "gradientLength": 50,
+      "gradientThickness": 8
+     },
+     "scale": {
+      "scheme": "viridis"
+     },
+     "title": "počet",
+     "type": "quantitative"
+    },
+    "x": {
+     "axis": null,
+     "field": "x",
+     "scale": {
+      "domain": [
+       -10.633333333333335,
+       10.633333333333335
+      ],
+      "nice": false
+     },
+     "type": "quantitative"
+    },
+    "y": {
+     "axis": null,
+     "field": "y",
+     "scale": {
+      "domain": [
+       -10.633333333333335,
+       10.633333333333335
+      ],
+      "nice": false
+     },
+     "type": "quantitative"
+    }
+   },
+   "height": 76,
+   "title": "délka cyklu 24 dní",
+   "width": 76
+  }
+ ],
+ "resolve": {
+  "scale": {
+   "color": "shared"
+  }
+ },
+ "spacing": 8
+}
