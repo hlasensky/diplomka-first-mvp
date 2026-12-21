@@ -1,6 +1,6 @@
 ---
 type: qc
-generated: 2026-12-12
+generated: 2026-12-21
 ---
 
 > Generováno `literature/tools/litqc.py`, needitovat ručně.
@@ -13,6 +13,5 @@ generated: 2026-12-12
 
 | citekey | rok | venue | stránky | DOI | ověřeno v |
 |---|---|---|---|---|---|
-| amershiGuidelinesHumanAIInteraction2019 | 2019 | Proceedings of the 2019 {{CHI Conference | 1-13 | 10.1145/3290605.3300233 | Crossref, Semantic Scholar |
-| guHowAnalystsUnderstand2024 | 2024 | Proceedings of the {{CHI Conference}} on | 1-22 | 10.1145/3613904.3642497 | Crossref, Semantic Scholar |
+| sterbentzSatyrnPlatformAnalytics2024a | 2024 | Proceedings of the 2024 {{Conference}} o | 6360-6385 | 10.18653/v1/2024.emnlp-main.365 | Crossref, Semantic Scholar |
 

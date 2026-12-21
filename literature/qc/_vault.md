@@ -1,6 +1,6 @@
 ---
 type: qc
-generated: 2026-12-19
+generated: 2026-12-21
 ---
 
 > Generováno `literature/tools/litqc.py`, needitovat ručně.

@@ -1,13 +1,13 @@
 ---
 type: qc
-generated: 2026-12-12
+generated: 2026-12-21
 ---
 
 > Generováno `literature/tools/litqc.py`, needitovat ručně.
 
 # Seznam literatury × Zotero × vault
 
-**QC: PASS s varováními** – 0 chyb, 4 varování
+**QC: PASS s varováními** – 0 chyb, 5 varování
 
 | úroveň | kód | nález |
 |---|---|---|
@@ -15,23 +15,24 @@ generated: 2026-12-12
 | WARN | NOT_IN_PLAN | ollamaToolsModels: je v Zoteru, ale ne v seznamu (vyřazeno? jinak doplň do seznamu DOI) |
 | WARN | NOT_IN_PLAN | openrouterAutoRouter: je v Zoteru, ale ne v seznamu (vyřazeno? jinak doplň do seznamu DOI) |
 | WARN | NOT_IN_PLAN | openrouterProviderRouting: je v Zoteru, ale ne v seznamu (vyřazeno? jinak doplň do seznamu DOI) |
+| WARN | NOT_IN_PLAN | sterbentzSatyrnPlatformAnalytics2024: je v Zoteru, ale ne v seznamu (vyřazeno? jinak doplň do seznamu DOI) |
 
 ### Stav podle úrovní
 
 | úroveň | položek | v Zoteru | poznámka | čteno víc než abstrakt | čteno celé | ověřeno |
 |---|---|---|---|---|---|---|
-| 1 povinné | 25 | 24 | 24 | 5 | 1 | 5 |
+| 1 povinné | 25 | 24 | 24 | 10 | 2 | 9 |
 | 2 důležité | 63 | 26 | 25 | 1 | 0 | 2 |
-| 3 doplňkové | 26 | 10 | 10 | 0 | 0 | 0 |
-| nástroje a data | 29 | 20 | 20 | 1 | 0 | 1 |
+| 3 doplňkové | 26 | 10 | 10 | 0 | 0 | 1 |
+| nástroje a data | 29 | 20 | 20 | 1 | 0 | 2 |
 
 ### Úroveň 1 povinné (25)
 
 | č. | položka | citekey | stav |
 |---|---|---|---|
 | 1 | Sarawagi, S., Agrawal, R., Megiddo, N. — Discovery-Driven Exploration of OLAP Data Cubes E… | [[sarawagiDiscoverydrivenExplorationOLAP1998]] | ✅ ověřeno · čteno: cele · QC PASS s varováními |
-| 2 | Vassiliadis, P., Marcel, P., Rizzi, S. — Beyond Roll-Up's and Drill-Down's: An Intentional… | [[vassiliadisRollUpsDrillDownsIntentional2019]] | candidate · čteno: ne · QC PASS |
-| 3 | Sarawagi, S. — Explaining Differences in Multidimensional Aggregates VLDB 1999, s. 42–53 Z… | [[sarawagiExplainingDifferencesMultidimensional]] | candidate · čteno: ne · QC PASS |
+| 2 | Vassiliadis, P., Marcel, P., Rizzi, S. — Beyond Roll-Up's and Drill-Down's: An Intentional… | [[vassiliadisRollUpsDrillDownsIntentional2019]] | candidate · čteno: prolet · QC PASS |
+| 3 | Sarawagi, S. — Explaining Differences in Multidimensional Aggregates VLDB 1999, s. 42–53 Z… | [[sarawagiExplainingDifferencesMultidimensional]] | ✅ ověřeno · čteno: prolet · QC PASS |
 | 4 | Francia, M., Rizzi, S., Marcel, P. — Explaining Cube Measures Through Intentional Analytic… | [[franciaExplainingCubeMeasures2024]] | candidate · čteno: ne · QC PASS |
 | 5 | Wu, E., Madden, S. — Scorpion: Explaining Away Outliers in Aggregate Queries PVLDB 6(8):55… | [[wuScorpionExplainingAway2013]] | candidate · čteno: ne · QC PASS |
 | 6 | Zhou, Z., Yu, R. — Can LLMs Understand Time Series Anomalies? ICLR 2025 arXiv: https://arx… | [[zhouCanLLMsUnderstand2025]] | candidate · čteno: ne · QC PASS s varováními |
@@ -40,12 +41,12 @@ generated: 2026-12-12
 | 9 | John, P. — Optimising processes in IoT [NOVÉ, rev. 4] Pojednání o tématu disertační práce,… | – | chybí v Zoteru |
 | 10 | Senger, D., Gruber, C., Kluss, T., Johannsen, C. — Weight, Temperature and Humidity Sensor… | [[sengerWeightTemperatureHumidity2024]] | ✅ ověřeno · čteno: prolet · QC PASS s varováními |
 | 11 | Al-Fuqaha, A. et al. — Internet of Things: A Survey on Enabling Technologies, Protocols, a… | [[al-fuqahaInternetThingsSurvey2015]] | candidate · čteno: ne · QC PASS s varováními |
-| 12 | Hyndman, R. J., Athanasopoulos, G. — Forecasting: Principles and Practice, 3. vydání [NOVÉ… | [[hyndmanForecastingPrinciplesPractice2021]] | candidate · čteno: ne · QC PASS s varováními |
+| 12 | Hyndman, R. J., Athanasopoulos, G. — Forecasting: Principles and Practice, 3. vydání [NOVÉ… | [[hyndmanForecastingPrinciplesPractice2021]] | ✅ ověřeno · čteno: prolet · QC PASS s varováními |
 | 13 | Blázquez-García, A. et al. — A Review on Outlier/Anomaly Detection in Time Series Data [PO… | [[blazquez-garciaReviewOutlierAnomaly2021]] | candidate · čteno: ne · QC PASS |
 | 14 | Jensen, S. K., Pedersen, T. B., Thomsen, C. — Time Series Management Systems: A Survey IEE… | [[jensenTimeSeriesManagement2017]] | candidate · čteno: ne · QC PASS |
 | 15 | Francia, M., Gallinucci, E., Golfarelli, M. — COOL: A Framework for Conversational OLAP, I… | [[franciaCOOLFrameworkConversational2022]] | ✅ ověřeno · čteno: prolet · QC PASS s varováními |
-| 16 | VOOL — přirozenojazyková vokalizace výsledků OLAP sessions Information Systems, 2025 https… | [[franciaVOOLModularInsightbased2025]] | candidate · čteno: ne · QC PASS |
-| 17 | Liu, X., Yang, Y. — LLM-Assisted Conversational Navigation over Multidimensional Data Cube… | [[liuLLMassistedConversationalNavigation2026]] | candidate · čteno: ne · QC PASS s varováními |
+| 16 | VOOL — přirozenojazyková vokalizace výsledků OLAP sessions Information Systems, 2025 https… | [[franciaVOOLModularInsightbased2025]] | ✅ ověřeno · čteno: prolet · QC PASS |
+| 17 | Liu, X., Yang, Y. — LLM-Assisted Conversational Navigation over Multidimensional Data Cube… | [[liuLLMassistedConversationalNavigation2026]] | ✅ ověřeno · čteno: cele · QC PASS s varováními |
 | 18 | ChartInsighter — redukce halucinací při shrnutí grafů časových řad IEEE TVCG 31(6):3733–37… | [[wangChartInsighterApproachMitigating2025]] | ✅ ověřeno · čteno: prolet · QC FAIL |
 | 19 | Yao, S. et al. — ReAct: Synergizing Reasoning and Acting in Language Models ICLR 2023 arXi… | [[yaoReActSynergizingReasoning2023a]] | candidate · čteno: ne · QC PASS s varováními |
 | 20 | BIRD — benchmark pro Text-to-SQL nad rozsáhlými reálnými databázemi NeurIPS 2023 https://a… | [[liCanLLMAlready2023a]] | candidate · čteno: ne · QC PASS s varováními |
@@ -143,7 +144,7 @@ generated: 2026-12-12
 | 80 | Sun, Y. et al. — HotSpot: Anomaly Localization for Additive KPIs with Multi-Dimensional At… | – | chybí v Zoteru |
 | 81 | Text-to-MDX — generování MDX dotazů z přirozeného jazyka pomocí GPT-4o ER 2025 https://lin… | – | chybí v Zoteru |
 | 82 | Kwon, W. et al. — Efficient Memory Management for Large Language Model Serving with PagedA… | – | chybí v Zoteru |
-| 92 | Gray, A. et al. — Honey Bee Colony Loss Rates in 37 Countries Using the COLOSS Survey for … | [[grayHoneyBeeColony2022]] | candidate · čteno: ne · QC PASS |
+| 92 | Gray, A. et al. — Honey Bee Colony Loss Rates in 37 Countries Using the COLOSS Survey for … | [[grayHoneyBeeColony2022]] | ✅ ověřeno · čteno: ne · QC PASS |
 | 93 | DLR Westerwald-Osteifel, Fachzentrum Bienen und Imkerei Mayen — Infobrief Bienen@Imkerei 2… | [[Infobrief2020_29Jahresruckblick]] | candidate · čteno: ne · QC PASS s varováními |
 | 94 | DLR Westerwald-Osteifel, Fachzentrum Bienen und Imkerei Mayen — Infobrief Bienen@Imkerei 2… | [[Infobrief2021_28Jahresruckblick]] | candidate · čteno: ne · QC PASS |
 | 95 | DLR Westerwald-Osteifel, Fachzentrum Bienen und Imkerei Mayen — Infobrief Bienen@Imkerei 2… | [[Infobrief2022_10Honigernte]] | candidate · čteno: ne · QC PASS |
@@ -167,7 +168,7 @@ generated: 2026-12-12
 | 89 | Olist Brazilian E-Commerce Public Dataset [rev. 4: podmíněně] https://www.kaggle.com/datas… | – | chybí v Zoteru |
 | 90 | Použité a srovnávané nástroje — dokumentace, URL a datum přístupu Implementace: LangGraph:… | – | chybí v Zoteru |
 | 91 | Metabase https://www.metabase.com/ Produktová stránka — pouze zmínka o existujícím nástroj… | – | chybí v Zoteru |
-| 110 | Senger, D., Gruber, C., Kluss, T., Johannsen, C. — Weight, Temperature and Humidity Sensor… | [[sengerWeightTemperatureHumidity2023]] | candidate · čteno: ne · QC – |
+| 110 | Senger, D., Gruber, C., Kluss, T., Johannsen, C. — Weight, Temperature and Humidity Sensor… | [[sengerWeightTemperatureHumidity2023]] | ✅ ověřeno · čteno: ne · QC – |
 | 111 | Zippenfenig, P. — Open-Meteo.com Weather API [software] [NOVÉ, 6. 11. 2026] Zenodo, 2024, … | [[zippenfenigOpenMeteocomWeatherAPI2024]] | candidate · čteno: ne · QC – |
 | 112 | FAO — FAOSTAT: Crops and Livestock Products (QCL) [dataset] [NOVÉ, 6. 11. 2026] https://ww… | [[foodandagricultureorganizationoftheunitednationsFAOSTATCropsLivestock]] | candidate · čteno: ne · QC – |
 | 113 | Statistische Ämter des Bundes und der Länder — Regionaldatenbank Deutschland, tabulky 4114… | [[statistischeaemterdesbundesundderlaenderRegionaldatenbankDeutschlandTabellen]] | candidate · čteno: ne · QC – |
