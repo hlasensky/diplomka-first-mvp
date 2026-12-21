@@ -1,0 +1,121 @@
+{
+  "citekey": "sterbentzSatyrnPlatformAnalytics2024a",
+  "claims": {
+    "C1": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "This has motivated the development of methods in which an LLM invokes tools and external computation engines for deriving information from structured data"
+        },
+        {
+          "page": 1,
+          "quote": "these approaches let the LLMs decide when to call these tools and write the queries required to derive the information"
+        },
+        {
+          "page": 1,
+          "quote": "an inherently non-deterministic procedure that can make them unreliable in producing the set of information to communicate in a report"
+        },
+        {
+          "page": 1,
+          "quote": "This separation of the analysis and generation steps along with the deterministic nature of the analysis planning improves factual accuracy compared to existing solutions like Code Interpreter."
+        }
+      ],
+      "note": "",
+      "claim_sha": "c242f6984a31"
+    },
+    "C2": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "It deterministically produces the analysis plans required to satisfy the informational needs of a report, generates templated language describing the results, and then uses a language model to generate the final report."
+        },
+        {
+          "page": 4,
+          "quote": "A SQR plan is represented as a directed acyclic graph that specifies an ordered series of steps to carry out, wherein operations are chained together in order to retrieve and analyze data."
+        },
+        {
+          "page": 4,
+          "quote": "The output of the SQL query derived from a SQR plan is a set of raw result tuples that lack contextual information, making it difficult for an LLM to parse. To address this issue, the analysis engine can produce statements"
+        },
+        {
+          "page": 5,
+          "quote": "The resulting SQR plans will be executed and their results are inserted into the prompt to form the input to the LLM."
+        }
+      ],
+      "note": "",
+      "claim_sha": "04b08c25eed7"
+    },
+    "C3": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "a Ranking report that ranks an entity’s performance amongst its cohort, a Time over Time report that compares an entity’s performance at two time periods, and a Comparative Benchmark report that compares an entity’s performance with a benchmark value."
+        },
+        {
+          "page": 6,
+          "quote": "For determining the accuracy, we manually examine each report to find the percentage of claims made that are supported by facts derived from the data."
+        },
+        {
+          "page": 6,
+          "quote": "Each report was evaluated by two of the authors, and we computed an interannotator agreement score with Krippendorff’s α (Hayes and Krippendorff, 2007) using the ratio of factual to total claims, resulting in an α of 0.86."
+        },
+        {
+          "page": 7,
+          "quote": "Code Interpreter only evaluated on five of the eight domains due to data file size constraints."
+        }
+      ],
+      "note": "",
+      "claim_sha": "de67c8b0077e"
+    },
+    "C4": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "The two baselines, Unaugmented GPT-4 and Code Interpreter, had 48% and 57% factual accuracy respectively."
+        },
+        {
+          "page": 6,
+          "quote": "factual statements are replaced by tables containing the results of executing the underlying SQL query"
+        },
+        {
+          "page": 6,
+          "quote": "the differences in accuracy between the small and large models vanish entirely. Mistral-7B benefits the most with an increase of 34 points from its performance in the ablation."
+        },
+        {
+          "page": 7,
+          "quote": "Table 1: Average accuracy, fluency, and coherence scores for all models and generation modes used in the evaluation."
+        }
+      ],
+      "note": "",
+      "claim_sha": "93ffac41b306"
+    },
+    "C5": {
+      "verdict": "supported",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "On the other hand, Code Interpreter is often unable to correctly derive information from the data, resulting in refuted claims."
+        },
+        {
+          "page": 9,
+          "quote": "The input to SATYRN is currently a structured information request containing the type of report to generate"
+        },
+        {
+          "page": 9,
+          "quote": "our reliance on the LLM to encode the structure of the report type rather than controlling for this ourselves"
+        },
+        {
+          "page": 9,
+          "quote": "Automatic fact extraction and claim verification is an active area of research (Min et al., 2023; Wei et al., 2024; Song et al., 2024). Measuring the factual accuracy of the reports generated in our experiments involved us manually labeling"
+        }
+      ],
+      "note": "",
+      "claim_sha": "54dc5a9daf64"
+    }
+  },
+  "stamped": "2026-12-21"
+}
