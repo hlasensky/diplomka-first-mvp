@@ -7,21 +7,28 @@ generated: 2026-12-21
 
 # QC celého vaultu
 
-**QC: PASS s varováními** – 0 chyb, 20 varování
+**QC: PASS s varováními** – 0 chyb, 30 varování
 
 | úroveň | kód | nález |
 |---|---|---|
+| WARN | BIB_NO_YEAR | anthropicCreateEditFiles: bib záznam nemá rok (citekey se může změnit) |
 | WARN | BIB_NO_YEAR | apachesoftwarefoundationApacheDataFusionDocumentation: bib záznam nemá rok (citekey se může změnit) |
 | WARN | BIB_NO_YEAR | artificialanalysisIntelligenceBenchmarkingMethodology: bib záznam nemá rok (citekey se může změnit) |
 | WARN | BIB_NO_YEAR | artificialanalysisLLMLeaderboardComparison: bib záznam nemá rok (citekey se může změnit) |
 | WARN | BIB_NO_YEAR | duckdbfoundationJOINClausesDuckDB: bib záznam nemá rok (citekey se může změnit) |
 | WARN | BIB_NO_YEAR | foodandagricultureorganizationoftheunitednationsFAOSTATCropsLivestock: bib záznam nemá rok (citekey se může změnit) |
+| WARN | BIB_NO_YEAR | googleCollaborateGeminiGoogle: bib záznam nemá rok (citekey se může změnit) |
+| WARN | BIB_NO_YEAR | googlecloudConversationalAnalyticsLooker: bib záznam nemá rok (citekey se může změnit) |
+| WARN | BIB_NO_YEAR | googlecloudQueryExploreNatural: bib záznam nemá rok (citekey se může změnit) |
+| WARN | BIB_NO_YEAR | grafanalabsDashboards: bib záznam nemá rok (citekey se může změnit) |
+| WARN | BIB_NO_YEAR | grafanalabsIntroductionGrafanaAssistant: bib záznam nemá rok (citekey se může změnit) |
 | WARN | CONFIRMED_UNREAD | grayHoneyBeeColony2022: confirmed, ale precteno: ne |
 | WARN | BIB_NO_YEAR | ibisprojectIbisPortablePython: bib záznam nemá rok (citekey se může změnit) |
 | WARN | BIB_NO_YEAR | influxdataSQLReferenceDocumentation: bib záznam nemá rok (citekey se může změnit) |
 | WARN | BIB_NO_YEAR | liquidaiLFM317BModel: bib záznam nemá rok (citekey se může změnit) |
 | WARN | BIB_NO_YEAR | nvidiaNVIDIANemotron3: bib záznam nemá rok (citekey se může změnit) |
 | WARN | BIB_NO_YEAR | ollamaToolsModels: bib záznam nemá rok (citekey se může změnit) |
+| WARN | BIB_NO_YEAR | openaiDataAnalysisChatGPT: bib záznam nemá rok (citekey se může změnit) |
 | WARN | BIB_NO_YEAR | openrouterAutoRouter: bib záznam nemá rok (citekey se může změnit) |
 | WARN | BIB_NO_YEAR | openrouterModelsPricingContext: bib záznam nemá rok (citekey se může změnit) |
 | WARN | BIB_NO_YEAR | openrouterProviderRouting: bib záznam nemá rok (citekey se může změnit) |
@@ -29,7 +36,10 @@ generated: 2026-12-21
 | WARN | CONFIRMED_UNREAD | sengerWeightTemperatureHumidity2023: confirmed, ale precteno: ne |
 | WARN | BIB_NO_YEAR | sqlglotSqlglotPythonSQL: bib záznam nemá rok (citekey se může změnit) |
 | WARN | BIB_NO_YEAR | statistischeaemterdesbundesundderlaenderRegionaldatenbankDeutschlandTabellen: bib záznam nemá rok (citekey se může změnit) |
+| WARN | BIB_NO_YEAR | tableauAskQuestionsDiscover: bib záznam nemá rok (citekey se může změnit) |
+| WARN | BIB_NO_YEAR | tableauInsightsPlatformInsight: bib záznam nemá rok (citekey se může změnit) |
 | WARN | BIB_NO_YEAR | thinkingmachinesInkling2Mini: bib záznam nemá rok (citekey se může změnit) |
+| WARN | BIB_NO_YEAR | thoughtspotValidateSpotter: bib záznam nemá rok (citekey se může změnit) |
 | WARN | CONFIRMED_UNREAD | zacepinsChallengesDevelopmentPrecision2015: confirmed, ale precteno: ne |
 | INFO | TO_INGEST | nielsenHeuristicEvaluationUser1990: v bibu, ale bez poznámky (`/ingest nielsenHeuristicEvaluationUser1990`) |
 | INFO | NO_CITE_FOR | franciaCOOLFrameworkConversational2022: confirmed, ale „Citovat pro“ je prázdné |
