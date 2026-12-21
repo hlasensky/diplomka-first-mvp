@@ -28,4 +28,4 @@ Knihovna Ibis: dotaz zapsaný v Pythonu překládá do SQL pro různé databáze
 ## Pozor
 - URL: https://ibis-project.org/ – přístup 3. 12. 2026.
 - Překlad do dialektu DataFusion a odmítnutí ASOF JOIN ověřeno v kódu 2026-11-13 (Ibis 12, DataFusion 55), docs/decisions.md 2026-11-13; dokumentace backendu: https://ibis-project.org/backends/datafusion.
-- BBT exportuje URL do `howpublished` a datum přístupu do `urldate`; styl czplain čte `url` a `cited` (viz nastavení exportu).
+- Export opraven 21. 12. 2026 postscriptem BBT: `howpublished = [online]`, URL v poli `url`, datum přístupu v `cited` (styl czplain je čte).

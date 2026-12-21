@@ -30,4 +30,4 @@ uroven: nastroje
 - Index platí pro konkrétní úroveň uvažování modelu (např. Claude Sonnet 5.5 max 54,7, low 25,6) – ve vyhodnocení nastavit stejnou úroveň.
 - Data stažena z HTML stránky (pole intelligenceIndex) 3. 12. 2026; hodnoty se průběžně mění – v práci uvádět datum.
 - Agregátory (BenchLM, Requesty) přebírají čísla z různých zdrojů a liší se – citovat jen tento oficiální žebříček.
-- BBT exportuje URL do `howpublished` a datum přístupu do `urldate`; styl czplain čte `url` a `cited` – viz otevřený bod v docs/fit-pozadavky.md / poznámka k exportu.
+- Export opraven 21. 12. 2026 postscriptem BBT: `howpublished = [online]`, URL v poli `url`, datum přístupu v `cited` (styl czplain je čte).

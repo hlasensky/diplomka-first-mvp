@@ -29,4 +29,4 @@ Knihovna Ollama filtrovaná na modely s podporou volání nástrojů; u modelů 
 - URL: https://ollama.com/search?c=tools – přístup 3. 12. 2026.
 - Velikost ke stažení a kontext odpovídají výchozí kvantizaci a nastavení v Ollamě, ne původnímu modelu.
 - Licence a přesné počty parametrů jsou z Hugging Face API (karty modelů) – karty jednotlivých modelů zatím nejsou v Zoteru; doplnit po finálním výběru lokálních modelů (podle GPU).
-- BBT exportuje URL do `howpublished` a datum přístupu do `urldate`; styl czplain čte `url` a `cited` – viz otevřený bod v docs/fit-pozadavky.md / poznámka k exportu.
+- Export opraven 21. 12. 2026 postscriptem BBT: `howpublished = [online]`, URL v poli `url`, datum přístupu v `cited` (styl czplain je čte).

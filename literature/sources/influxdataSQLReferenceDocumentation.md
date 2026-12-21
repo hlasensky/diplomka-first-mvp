@@ -28,4 +28,4 @@ Dokumentace SQL v InfluxDB 3 Core: „InfluxDB 3 Core uses the Apache Arrow Data
 ## Pozor
 - URL: https://docs.influxdata.com/influxdb3/core/reference/sql/ – přístup 3. 12. 2026.
 - Citát ověřen ze stránky 3. 12. 2026. Dokumentace je pro edici InfluxDB 3 Core; pro jiné edice (Enterprise) ověřit zvlášť.
-- BBT exportuje URL do `howpublished` a datum přístupu do `urldate`; styl czplain čte `url` a `cited` (viz nastavení exportu).
+- Export opraven 21. 12. 2026 postscriptem BBT: `howpublished = [online]`, URL v poli `url`, datum přístupu v `cited` (styl czplain je čte).

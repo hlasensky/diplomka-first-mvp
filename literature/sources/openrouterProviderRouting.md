@@ -29,4 +29,4 @@ Dokumentace výběru poskytovatele: jak OpenRouter směruje požadavky na tentý
 - URL: https://openrouter.ai/docs/guides/routing/provider-selection – přístup 3. 12. 2026.
 - Názvy parametrů API pro fixaci poskytovatele zatím nečteny – ověřit před implementací.
 - Starší URL https://openrouter.ai/docs/features/provider-routing vede na stejný obsah.
-- BBT exportuje URL do `howpublished` a datum přístupu do `urldate`; styl czplain čte `url` a `cited` – viz otevřený bod v docs/fit-pozadavky.md / poznámka k exportu.
+- Export opraven 21. 12. 2026 postscriptem BBT: `howpublished = [online]`, URL v poli `url`, datum přístupu v `cited` (styl czplain je čte).

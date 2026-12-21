@@ -28,4 +28,4 @@ Knihovna sqlglot: rozbor SQL a překlad mezi dialekty. V práci kontrola volnéh
 ## Pozor
 - URL: https://github.com/tobymao/sqlglot – přístup 3. 12. 2026.
 - API dokumentace: https://sqlglot.com/sqlglot.html. Zda sqlglot umí dialekt DataFusion, je otevřené (decisions.md 2026-12-01).
-- BBT exportuje URL do `howpublished` a datum přístupu do `urldate`; styl czplain čte `url` a `cited` (viz nastavení exportu).
+- Export opraven 21. 12. 2026 postscriptem BBT: `howpublished = [online]`, URL v poli `url`, datum přístupu v `cited` (styl czplain je čte).

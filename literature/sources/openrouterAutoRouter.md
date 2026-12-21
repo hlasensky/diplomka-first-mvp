@@ -28,4 +28,4 @@ Automatický směrovač openrouter/auto, který pro každý požadavek vybírá 
 ## Pozor
 - URL: https://openrouter.ai/openrouter/auto – přístup 3. 12. 2026.
 - Popis v textu vychází z popisu modelu v katalogu OpenRouter API (3. 12. 2026); podpora tools a structured_outputs podle supported_parameters.
-- BBT exportuje URL do `howpublished` a datum přístupu do `urldate`; styl czplain čte `url` a `cited` – viz otevřený bod v docs/fit-pozadavky.md / poznámka k exportu.
+- Export opraven 21. 12. 2026 postscriptem BBT: `howpublished = [online]`, URL v poli `url`, datum přístupu v `cited` (styl czplain je čte).

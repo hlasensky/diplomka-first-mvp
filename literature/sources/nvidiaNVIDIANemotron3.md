@@ -29,4 +29,4 @@ Karta modelu Nemotron 3 Nano 4B: licence NVIDIA Nemotron Open Model License, 4,0
 - URL: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16 – přístup 3. 12. 2026; licence a počet parametrů z Hugging Face API (cardData.license, safetensors.total).
 - BBT vytvořil zkrácený klíč `nvidiaNVIDIANemotron3` (bez „Nano 4B“) – v Zoteru případně upravit název, jinak se klíč může při změně posunout.
 - Licence je „other“ s názvem nvidia-nemotron-open-model-license; text licence nečten.
-- BBT exportuje URL do `howpublished` a datum přístupu do `urldate`; styl czplain čte `url` a `cited` (viz nastavení exportu).
+- Export opraven 21. 12. 2026 postscriptem BBT: `howpublished = [online]`, URL v poli `url`, datum přístupu v `cited` (styl czplain je čte).

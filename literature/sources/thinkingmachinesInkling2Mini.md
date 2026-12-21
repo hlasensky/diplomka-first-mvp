@@ -28,4 +28,4 @@ Karta modelu Inkling 2 Mini: licence Apache 2.0, 26,4 mld. parametrů (safetenso
 ## Pozor
 - URL: https://huggingface.co/thinkingmachines/Inkling-2-Mini – přístup 3. 12. 2026; licence a počet parametrů z Hugging Face API (cardData.license, safetensors.total).
 - Počet aktivních parametrů (5 mld.) je z názvu tagu v Ollamě (26b-a5b), ne z karty – ověřit v kartě.
-- BBT exportuje URL do `howpublished` a datum přístupu do `urldate`; styl czplain čte `url` a `cited` (viz nastavení exportu).
+- Export opraven 21. 12. 2026 postscriptem BBT: `howpublished = [online]`, URL v poli `url`, datum přístupu v `cited` (styl czplain je čte).

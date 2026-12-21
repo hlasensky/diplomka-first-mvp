@@ -28,4 +28,4 @@ Karta modelu LFM3 1.7B: licence LFM Open License 1.0, 1,7 mld. parametrů (safet
 ## Pozor
 - URL: https://huggingface.co/LiquidAI/LFM3-1.7B – přístup 3. 12. 2026; licence a počet parametrů z Hugging Face API (cardData.license, safetensors.total).
 - Licence „other“ s názvem lfm1.0; podmínky (např. omezení komerčního užití) nečteny.
-- BBT exportuje URL do `howpublished` a datum přístupu do `urldate`; styl czplain čte `url` a `cited` (viz nastavení exportu).
+- Export opraven 21. 12. 2026 postscriptem BBT: `howpublished = [online]`, URL v poli `url`, datum přístupu v `cited` (styl czplain je čte).

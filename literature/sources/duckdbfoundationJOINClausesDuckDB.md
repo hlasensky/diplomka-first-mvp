@@ -28,4 +28,4 @@ Dokumentace DuckDB ke klauzulím FROM a JOIN včetně ASOF JOIN (spojení s nejb
 ## Pozor
 - URL: https://duckdb.org/docs/2.0/sql/query_syntax/from.html – přístup 3. 12. 2026.
 - Verze dokumentace 2.0 (URL /docs/stable přesměrovává na aktuální verzi). Citační klíč BBT zkrátil (chybí „FROM“).
-- BBT exportuje URL do `howpublished` a datum přístupu do `urldate`; styl czplain čte `url` a `cited` (viz nastavení exportu).
+- Export opraven 21. 12. 2026 postscriptem BBT: `howpublished = [online]`, URL v poli `url`, datum přístupu v `cited` (styl czplain je čte).
